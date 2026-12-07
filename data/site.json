@@ -427,19 +427,23 @@
         "pl": "Wyraziste tulipany, które wnoszą do domu kolor i wiosenną energię.",
         "en": "Bright tulips that bring colour and springtime energy into your home."
       },
-      "price": 85,
+      "price": 95,
       "quantity_variants": [
         {
-          "count": 30,
-          "price": 120
+          "count": 10,
+          "price": 95
         },
         {
-          "count": 60,
-          "price": 240
+          "count": 30,
+          "price": 160
+        },
+        {
+          "count": 40,
+          "price": 230
         },
         {
           "count": 101,
-          "price": 480
+          "price": 520
         }
       ],
       "currency": "zł",
@@ -603,7 +607,7 @@
         "pl": "Bukiet 10 białych tulipanów w eleganckim opakowaniu. Ręcznie układany na zamówienie, idealny na wyjątkowe okazje i jako subtelny wyraz pięknych uczuć.",
         "en": "A bouquet of 10 white tulips in elegant packaging. Arranged by hand to order, it is perfect for special occasions and serves as a subtle expression of beautiful sentiments."
       },
-      "price": 50,
+      "price": 60,
       "currency": "zł",
       "image": "/media/7 tulip.png",
       "alt": {
