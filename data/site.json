@@ -441,8 +441,8 @@
       "currency": "zł",
       "image": "/media/Елегантний букет білих тюльпанів.png",
       "alt": {
-        "pl": "Czerwone tulipany",
-        "en": "Red tulips"
+        "pl": "Białe tulipany",
+        "en": "White tulips"
       },
       "badge": {
         "pl": "Nowość",
@@ -451,10 +451,10 @@
       "palette": [
         {
           "name": {
-            "pl": "Czerwony",
-            "en": "Red"
+            "pl": "Biały",
+            "en": "White"
           },
-          "hex": "#bd3446"
+          "hex": "#f5f1e9"
         },
         {
           "name": {
