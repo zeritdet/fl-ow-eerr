@@ -353,6 +353,10 @@
       "price": 55,
       "quantity_variants": [
         {
+          "count": 10,
+          "price": 55
+        },
+        {
           "count": 20,
           "price": 90
         },
@@ -506,20 +510,6 @@
             "en": "White"
           },
           "hex": "#f5f1e9"
-        },
-        {
-          "name": {
-            "pl": "Lawendowy",
-            "en": "Lavender"
-          },
-          "hex": "#9b88b5"
-        },
-        {
-          "name": {
-            "pl": "Żółty",
-            "en": "Yellow"
-          },
-          "hex": "#e4c568"
         }
       ]
     },
@@ -538,6 +528,10 @@
       },
       "price": 55,
       "quantity_variants": [
+        {
+          "count": 10,
+          "price": 55
+        },
         {
           "count": 20,
           "price": 85
@@ -641,6 +635,10 @@
       },
       "price": 159,
       "quantity_variants": [
+        {
+          "count": 20,
+          "price": 159
+        },
         {
           "count": 30,
           "price": 210
