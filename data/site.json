@@ -469,31 +469,25 @@
             "en": "Yellow"
           },
           "hex": "#e4c568"
-        },
-        {
-          "name": {
-            "pl": "Fioletowy",
-            "en": "Purple"
-          },
-          "hex": "#7861a8"
         }
       ]
     },
     {
       "name": {
-        "pl": "Poranek w ogrodzie",
-        "en": "Morning in the garden"
+        "pl": "Winter vibe",
+        "en": "Winter vibe"
       },
       "subtitle": {
         "pl": "Sezonowy bukiet · min. 17 kwiatów",
         "en": "Seasonal mix · 17+ stems"
       },
       "description": {
-        "pl": "Lekka, naturalna kompozycja inspirowana ogrodem o poranku. Każdy bukiet jest nieco inny.",
-        "en": "An airy, natural arrangement inspired by a garden at sunrise. Every bouquet is one of a kind."
+        "pl": "Lekka, naturalna kompozycja z true winter vibe:)\nKażdy bukiet jest nieco inny.",
+        "en": "A light, natural arrangement with a true winter vibe :)\nEach bouquet is slightly different."
       },
-      "price": 280,
+      "price": 299,
       "currency": "zł",
+      "image": "/media/Зимовий букет із білими трояндами та ягодами.png",
       "alt": {
         "pl": "Polny bukiet w pastelowych odcieniach",
         "en": "A pastel wildflower bouquet"
