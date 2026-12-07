@@ -141,7 +141,6 @@
         "pl": "Ręcznie układane · od 190 zł",
         "en": "Hand-arranged · from 190 zł"
       },
-      "image": "/assets/images/bukiety autorskie.png",
       "alt": {
         "pl": "Autorska kompozycja kwiatowa",
         "en": "Signature floral arrangement"
@@ -189,7 +188,6 @@
         "pl": "Romantyczne bukiety na dzień zakochanych.",
         "en": "Romantic bouquets for Valentine’s Day."
       },
-      "image": "assets/images/Роскошный букет алых роз с бордовой лентой.png",
       "alt": {
         "pl": "Walentynki",
         "en": "Valentine’s Day"
@@ -205,7 +203,6 @@
         "pl": "Kwiaty, które wyrażają wdzięczność i uznanie.",
         "en": "Flowers to express gratitude and appreciation."
       },
-      "image": "assets/images/Pierwszy-pocalunek.png",
       "alt": {
         "pl": "Dzień Kobiet",
         "en": "Women's Day"
@@ -221,7 +218,6 @@
         "pl": "Kolorowe bukiety na urodziny i małe wielkie święta.",
         "en": "Colourful bouquets for birthdays and special celebrations."
       },
-      "image": "assets/images/rozowa-chmurka.png",
       "alt": {
         "pl": "Urodziny",
         "en": "Birthdays"
@@ -237,7 +233,6 @@
         "pl": "Eleganckie kompozycje na wyjątkowe wspólne chwile.",
         "en": "Elegant arrangements for your most meaningful moments."
       },
-      "image": "assets/images/Cicha-delikatnosc.png",
       "alt": {
         "pl": "Ślub i rocznica",
         "en": "Weddings & anniversaries"
@@ -253,7 +248,6 @@
         "pl": "Bukiety inspirowane kwiatami i kolorami aktualnego sezonu.",
         "en": "Bouquets inspired by the flowers and colours of the season."
       },
-      "image": "assets/images/Poranek-w-ogrodzie.png",
       "alt": {
         "pl": "Kolekcja sezonowa",
         "en": "Seasonal collection"
@@ -445,7 +439,6 @@
         }
       ],
       "currency": "zł",
-      "image": "/assets/images/Pierwszy-pocalunek.png",
       "alt": {
         "pl": "Czerwone tulipany",
         "en": "Red tulips"
@@ -500,7 +493,6 @@
       },
       "price": 280,
       "currency": "zł",
-      "image": "/assets/images/Poranek-w-ogrodzie.png",
       "alt": {
         "pl": "Polny bukiet w pastelowych odcieniach",
         "en": "A pastel wildflower bouquet"
@@ -569,7 +561,6 @@
         }
       ],
       "currency": "zł",
-      "image": "/assets/images/Student Classic.png",
       "alt": {
         "pl": "Elegancki bukiet 10 białych róż, ozdobiony delikatnym papierem i satynową wstążką. Idealny na wyjątkowe okazje i jako wyraz pięknych uczuć.",
         "en": "An elegant bouquet of 10 white roses, adorned with delicate paper and a satin ribbon. Perfect for special occasions and as an expression of beautiful sentiments."
@@ -636,6 +627,92 @@
             "en": "White"
           },
           "hex": "#ffeddb"
+        }
+      ]
+    },
+    {
+      "name": {
+        "pl": "Urocza randka",
+        "en": "Cute date "
+      },
+      "subtitle": {
+        "pl": "Bukiet z 20 gałązek różowej gipsówki, pełen setek drobnych kwiatuszków. ",
+        "en": "A bouquet of 20 sprigs of gypsophila, filled with hundreds of tiny blooms. "
+      },
+      "description": {
+        "pl": "Pastelowy róż/niebieski/ biały, eleganckie jasne opakowanie i satynowa kokarda tworzą razem wyjątkowo romantyczną kompozycję.\nIdealny na urodziny, randkę, rocznicę albo po prostu po to, żeby sprawić komuś uśmiech - bez specjalnej okazji.\n",
+        "en": "The pastel pink/blue/white, elegant light-colored wrapping, and satin bow come together to create an exceptionally romantic arrangement.\nPerfect for a birthday, a date, an anniversary, or just to make someone smile - no special occasion needed."
+      },
+      "price": 159,
+      "quantity_variants": [
+        {
+          "count": 30,
+          "price": 210
+        },
+        {
+          "count": 40,
+          "price": 260
+        }
+      ],
+      "currency": "zlt",
+      "image": "/media/photo_2026-12-07_20-06-27.jpg",
+      "alt": {
+        "pl": "Bukiet gipsówki z 20 gałązek ",
+        "en": "A bouquet of gypsophila with 20 sprigs"
+      },
+      "palette": [
+        {
+          "name": {
+            "pl": "Niebieski",
+            "en": "Blue"
+          },
+          "hex": "#87CEEB",
+          "image": "/media/photo_2026-12-07_20-40-19.jpg"
+        },
+        {
+          "name": {
+            "pl": "Różowy",
+            "en": "Pink"
+          },
+          "hex": "#ffafc1",
+          "image": "/media/photo_2026-12-07_20-06-27-1.jpg"
+        },
+        {
+          "name": {
+            "pl": "Biały",
+            "en": "White"
+          },
+          "hex": "#f5f1e9",
+          "image": "/media/Пишний букет білої гіпсофіли в крафтовому папері.png"
+        }
+      ]
+    },
+    {
+      "name": {
+        "pl": "Pink Harmony — Bukiet różowych goździków i białej gipsówki ",
+        "en": "Pink Harmony — Pink Carnations & White Baby's Breath Bouquet "
+      },
+      "subtitle": {
+        "pl": "10 goździków + 10 gałązek gipsówki",
+        "en": "10 Pink Carnations + 10 Stems of White Baby's Breath"
+      },
+      "description": {
+        "pl": "Trochę romantyzmu, trochę delikatności i mnóstwo uroku! Pink Harmony to bukiet z 10 pasteloworóżowych goździków i 10 gałązek białej gipsówki, otulony eleganckim beżowym papierem i przewiązany satynową wstążką.\n\nIdealny, gdy chcesz wywołać uśmiech — bez wielkiej okazji. ",
+        "en": "A little romance, a touch of softness, and plenty of charm! Pink Harmony combines 10 pastel pink carnations with 10 stems of delicate white baby's breath, wrapped in elegant beige paper and finished with a satin ribbon.\n\nA lovely way to make someone's day — no special occasion needed."
+      },
+      "price": 159,
+      "currency": "złt",
+      "alt": {
+        "pl": "10 goździków + 10 gałązek gipsówki",
+        "en": "10 Pink Carnations + 10 sprigs of gypsophila"
+      },
+      "palette": [
+        {
+          "name": {
+            "pl": "Różowy",
+            "en": "Pink"
+          },
+          "hex": "#EFA7B5"
         }
       ]
     }
