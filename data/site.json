@@ -300,8 +300,8 @@
         "en": "A bouquet of pink peon roses in soft blush tones"
       },
       "badge": {
-        "pl": "Bestseller",
-        "en": "Bestseller"
+        "pl": "-15%",
+        "en": "-15%"
       },
       "palette": [
         {
@@ -379,6 +379,10 @@
       "alt": {
         "pl": "Jasna kompozycja z białych kwiatów",
         "en": "A light arrangement of white flowers"
+      },
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
       },
       "palette": [
         {
@@ -501,6 +505,10 @@
         "pl": "Polny bukiet w pastelowych odcieniach",
         "en": "A pastel wildflower bouquet"
       },
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
+      },
       "palette": [
         {
           "name": {
@@ -560,6 +568,10 @@
         "pl": "Elegancki bukiet 10 białych róż, ozdobiony delikatnym papierem i satynową wstążką. Idealny na wyjątkowe okazje i jako wyraz pięknych uczuć.",
         "en": "An elegant bouquet of 10 white roses, adorned with delicate paper and a satin ribbon. Perfect for special occasions and as an expression of beautiful sentiments."
       },
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
+      },
       "palette": [
         {
           "name": {
@@ -615,6 +627,10 @@
         "pl": "Elegancki bukiet 10 białych tulipanów, ozdobiony delikatnym papierem i satynową wstążką. Subtelny, ponadczasowy i pełen uroku — idealny, by wywołać uśmiech, wyrazić wdzięczność lub po prostu sprawić komuś małą, piękną niespodziankę.",
         "en": "An elegant bouquet of 10 white tulips, wrapped in delicate paper and finished with a satin ribbon. Subtle, timeless, and full of charm—perfect for bringing a smile to someone’s face, expressing gratitude, or simply offering a lovely little surprise."
       },
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
+      },
       "palette": [
         {
           "name": {
@@ -658,6 +674,10 @@
       "alt": {
         "pl": "Bukiet gipsówki z 20 gałązek ",
         "en": "A bouquet of gypsophila with 20 sprigs"
+      },
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
       },
       "palette": [
         {
@@ -705,6 +725,10 @@
       "alt": {
         "pl": "10 goździków + 10 gałązek gipsówki",
         "en": "10 pink carnations + 10 stems of white gypsophila"
+      },
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
       },
       "palette": [
         {
