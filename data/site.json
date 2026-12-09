@@ -536,30 +536,30 @@
         "en": "Roses · 10 stems"
       },
       "description": {
-        "pl": "Bukiet białych róż w eleganckim opakowaniu. Ręcznie układany na zamówienie.",
-        "en": "A bouquet of white roses in elegant packaging. Hand-arranged to order."
+        "pl": "Bukiet róż w eleganckim opakowaniu. Ręcznie układany na zamówienie.",
+        "en": "A bouquet of roses in elegant packaging. Hand-arranged to order."
       },
-      "price": 55,
+      "price": 85,
       "quantity_variants": [
         {
           "count": 10,
-          "price": 55
-        },
-        {
-          "count": 20,
           "price": 85
         },
         {
+          "count": 20,
+          "price": 160
+        },
+        {
           "count": 30,
-          "price": 120
+          "price": 320
         },
         {
           "count": 60,
-          "price": 240
+          "price": 640
         },
         {
           "count": 101,
-          "price": 480
+          "price": 1279
         }
       ],
       "currency": "zł",
@@ -573,14 +573,6 @@
         "en": "-15%"
       },
       "palette": [
-        {
-          "name": {
-            "pl": "Czerwony",
-            "en": "Red"
-          },
-          "hex": "#5e091a",
-          "image": "/media/сzerwony roze-2.png"
-        },
         {
           "name": {
             "pl": "Różowy",
