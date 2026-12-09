@@ -539,27 +539,27 @@
         "pl": "Bukiet róż w eleganckim opakowaniu. Ręcznie układany na zamówienie.",
         "en": "A bouquet of roses in elegant packaging. Hand-arranged to order."
       },
-      "price": 85,
+      "price": 55,
       "quantity_variants": [
         {
           "count": 10,
-          "price": 85
+          "price": 120
         },
         {
           "count": 20,
-          "price": 160
+          "price": 240
         },
         {
           "count": 30,
-          "price": 320
+          "price": 480
         },
         {
           "count": 60,
-          "price": 640
+          "price": 960
         },
         {
-          "count": 101,
-          "price": 1279
+          "count": 100,
+          "price": 1920
         }
       ],
       "currency": "zł",
@@ -729,6 +729,62 @@
             "en": "Pink"
           },
           "hex": "#EFA7B5"
+        }
+      ]
+    },
+    {
+      "name": {
+        "pl": "Czerwone róże",
+        "en": "Red rose"
+      },
+      "subtitle": {
+        "pl": "Prosty bukiet czerwonych róż. Klasyka, która mówi wszystko bez słów.",
+        "en": "A simple bouquet of red roses. A classic that says it all without words."
+      },
+      "description": {
+        "pl": "Prosty, elegancki bukiet z czerwonych róż. Bez zbędnych dodatków, bo najpiękniejsze są tu same kwiaty. To klasyczny wybór na rocznicę, walentynki, urodziny lub po prostu na każdą okazję, gdy chcesz powiedzieć „dziękuję\" albo „kocham\".\n\nBukiet układamy ze świeżych róż i starannie pakujemy, aby dotarł do adresata w idealnym stanie. Do zamówienia możemy dołączyć kartkę z życzeniami.",
+        "en": "A simple, elegant bouquet of red roses. No unnecessary extras, because the flowers are beautiful enough on their own. A classic choice for an anniversary, Valentine's Day, a birthday, or any moment when you want to say \"thank you\" or \"I love you\".\n\nThe bouquet is made from fresh roses and carefully wrapped so it arrives in perfect condition. We can include a greeting card with your order."
+      },
+      "price": 85,
+      "quantity_variants": [
+        {
+          "count": 10,
+          "price": 85
+        },
+        {
+          "count": 20,
+          "price": 160
+        },
+        {
+          "count": 30,
+          "price": 320
+        },
+        {
+          "count": 40,
+          "price": 640
+        },
+        {
+          "count": 50,
+          "price": 1280
+        },
+        {
+          "count": 100,
+          "price": 2560
+        }
+      ],
+      "currency": "zł",
+      "image": "/media/Роскошный букет из десяти красных роз.png",
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
+      },
+      "palette": [
+        {
+          "name": {
+            "pl": "Czerwony",
+            "en": "Red"
+          },
+          "hex": "#FA003F"
         }
       ]
     }
