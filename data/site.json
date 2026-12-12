@@ -267,30 +267,30 @@
         "en": "Peony roses · 10 stemp."
       },
       "description": {
-        "pl": "Bukiet róż piwoniowych o miękkich, pudrowych odcieniach. ",
-        "en": "A hand-tied bouquet of peonies and roses in soft blush tones."
+        "pl": "Bukiet róż piwoniowych o miękkich, pudrowych odcieniach. \nRozmiar: 40 sm",
+        "en": "A hand-tied bouquet of peonies and roses in soft blush tones.\nSize: 40 sm"
       },
-      "price": 55,
+      "price": 85,
       "quantity_variants": [
         {
           "count": 10,
-          "price": 55
+          "price": 85
         },
         {
           "count": 20,
-          "price": 90
-        },
-        {
-          "count": 30,
           "price": 120
         },
         {
+          "count": 30,
+          "price": 160
+        },
+        {
           "count": 60,
-          "price": 240
+          "price": 250
         },
         {
           "count": 101,
-          "price": 480
+          "price": 550
         }
       ],
       "currency": "zł",
@@ -300,8 +300,8 @@
         "en": "A bouquet of pink peon roses in soft blush tones"
       },
       "badge": {
-        "pl": "-15%",
-        "en": "-15%"
+        "pl": "Bestseller",
+        "en": "Bestseller"
       },
       "palette": [
         {
@@ -380,10 +380,6 @@
         "pl": "Jasna kompozycja z białych kwiatów",
         "en": "A light arrangement of white flowers"
       },
-      "badge": {
-        "pl": "-15%",
-        "en": "-15%"
-      },
       "palette": [
         {
           "name": {
@@ -458,8 +454,8 @@
         "en": "White tulips"
       },
       "badge": {
-        "pl": "-15%",
-        "en": "-15%"
+        "pl": "Nowość",
+        "en": "New"
       },
       "palette": [
         {
@@ -505,10 +501,6 @@
         "pl": "Polny bukiet w pastelowych odcieniach",
         "en": "A pastel wildflower bouquet"
       },
-      "badge": {
-        "pl": "-15%",
-        "en": "-15%"
-      },
       "palette": [
         {
           "name": {
@@ -536,30 +528,30 @@
         "en": "Roses · 10 stems"
       },
       "description": {
-        "pl": "Bukiet róż w eleganckim opakowaniu. Ręcznie układany na zamówienie.",
-        "en": "A bouquet of roses in elegant packaging. Hand-arranged to order."
+        "pl": "Bukiet białych róż w eleganckim opakowaniu. Ręcznie układany na zamówienie.",
+        "en": "A bouquet of white roses in elegant packaging. Hand-arranged to order."
       },
       "price": 55,
       "quantity_variants": [
         {
           "count": 10,
-          "price": 120
+          "price": 55
         },
         {
           "count": 20,
-          "price": 240
+          "price": 85
         },
         {
           "count": 30,
-          "price": 480
+          "price": 120
         },
         {
           "count": 60,
-          "price": 960
+          "price": 240
         },
         {
-          "count": 100,
-          "price": 1920
+          "count": 101,
+          "price": 480
         }
       ],
       "currency": "zł",
@@ -568,11 +560,15 @@
         "pl": "Elegancki bukiet 10 białych róż, ozdobiony delikatnym papierem i satynową wstążką. Idealny na wyjątkowe okazje i jako wyraz pięknych uczuć.",
         "en": "An elegant bouquet of 10 white roses, adorned with delicate paper and a satin ribbon. Perfect for special occasions and as an expression of beautiful sentiments."
       },
-      "badge": {
-        "pl": "-15%",
-        "en": "-15%"
-      },
       "palette": [
+        {
+          "name": {
+            "pl": "Czerwony",
+            "en": "Red"
+          },
+          "hex": "#5e091a",
+          "image": "/media/сzerwony roze-2.png"
+        },
         {
           "name": {
             "pl": "Różowy",
@@ -619,10 +615,6 @@
         "pl": "Elegancki bukiet 10 białych tulipanów, ozdobiony delikatnym papierem i satynową wstążką. Subtelny, ponadczasowy i pełen uroku — idealny, by wywołać uśmiech, wyrazić wdzięczność lub po prostu sprawić komuś małą, piękną niespodziankę.",
         "en": "An elegant bouquet of 10 white tulips, wrapped in delicate paper and finished with a satin ribbon. Subtle, timeless, and full of charm—perfect for bringing a smile to someone’s face, expressing gratitude, or simply offering a lovely little surprise."
       },
-      "badge": {
-        "pl": "-15%",
-        "en": "-15%"
-      },
       "palette": [
         {
           "name": {
@@ -661,15 +653,11 @@
           "price": 260
         }
       ],
-      "currency": "zł",
+      "currency": "zlt",
       "image": "/media/photo_2026-12-07_20-06-27.jpg",
       "alt": {
         "pl": "Bukiet gipsówki z 20 gałązek ",
         "en": "A bouquet of gypsophila with 20 sprigs"
-      },
-      "badge": {
-        "pl": "-15%",
-        "en": "-15%"
       },
       "palette": [
         {
@@ -712,15 +700,11 @@
         "en": "A little romance, a touch of softness, and plenty of charm! Pink Harmony combines 10 pastel pink carnations withstems of white white gypsophila, wrapped in elegant beige paper and finished with a satin ribbon.\n\nA lovely way to make someone's day — no special occasion needed."
       },
       "price": 159,
-      "currency": "zł",
+      "currency": "złt",
       "image": "/media/Ніжний букет рожевих гвоздик із гіпсофілою-1.png",
       "alt": {
         "pl": "10 goździków + 10 gałązek gipsówki",
         "en": "10 pink carnations + 10 stems of white gypsophila"
-      },
-      "badge": {
-        "pl": "-15%",
-        "en": "-15%"
       },
       "palette": [
         {
@@ -729,62 +713,6 @@
             "en": "Pink"
           },
           "hex": "#EFA7B5"
-        }
-      ]
-    },
-    {
-      "name": {
-        "pl": "Czerwone róże",
-        "en": "Red rose"
-      },
-      "subtitle": {
-        "pl": "Prosty bukiet czerwonych róż. Klasyka, która mówi wszystko bez słów.",
-        "en": "A simple bouquet of red roses. A classic that says it all without words."
-      },
-      "description": {
-        "pl": "Prosty, elegancki bukiet z czerwonych róż. Bez zbędnych dodatków, bo najpiękniejsze są tu same kwiaty. To klasyczny wybór na rocznicę, walentynki, urodziny lub po prostu na każdą okazję, gdy chcesz powiedzieć „dziękuję\" albo „kocham\".\n\nBukiet układamy ze świeżych róż i starannie pakujemy, aby dotarł do adresata w idealnym stanie. Do zamówienia możemy dołączyć kartkę z życzeniami.",
-        "en": "A simple, elegant bouquet of red roses. No unnecessary extras, because the flowers are beautiful enough on their own. A classic choice for an anniversary, Valentine's Day, a birthday, or any moment when you want to say \"thank you\" or \"I love you\".\n\nThe bouquet is made from fresh roses and carefully wrapped so it arrives in perfect condition. We can include a greeting card with your order."
-      },
-      "price": 85,
-      "quantity_variants": [
-        {
-          "count": 10,
-          "price": 85
-        },
-        {
-          "count": 20,
-          "price": 160
-        },
-        {
-          "count": 30,
-          "price": 320
-        },
-        {
-          "count": 40,
-          "price": 640
-        },
-        {
-          "count": 50,
-          "price": 1280
-        },
-        {
-          "count": 100,
-          "price": 2560
-        }
-      ],
-      "currency": "zł",
-      "image": "/media/Роскошный букет из десяти красных роз.png",
-      "badge": {
-        "pl": "-15%",
-        "en": "-15%"
-      },
-      "palette": [
-        {
-          "name": {
-            "pl": "Czerwony",
-            "en": "Red"
-          },
-          "hex": "#891A1A"
         }
       ]
     }
