@@ -436,7 +436,7 @@
         },
         {
           "count": 20,
-          "price": 1
+          "price": 129
         },
         {
           "count": 30,
@@ -483,7 +483,9 @@
           },
           "hex": "#e4c568"
         }
-      ]
+      ],
+      "product_key": "Pierwszy pocałunek",
+      "availability": "available"
     },
     {
       "name": {
