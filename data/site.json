@@ -602,14 +602,14 @@
     {
       "name": {
         "pl": "Urocza randka",
-        "en": "Cute date "
+        "en": "Cute date"
       },
       "subtitle": {
-        "pl": "Bukiet z 20 gałązek różowej gipsówki, pełen setek drobnych kwiatuszków. ",
-        "en": "A bouquet of 20 sprigs of gypsophila, filled with hundreds of tiny blooms. "
+        "pl": "Bukiet z 20 gałązek różowej gipsówki, pełen setek drobnych kwiatuszków.",
+        "en": "A bouquet of 20 sprigs of gypsophila, filled with hundreds of tiny blooms."
       },
       "description": {
-        "pl": "Pastelowy róż/niebieski/ biały, eleganckie jasne opakowanie i satynowa kokarda tworzą razem wyjątkowo romantyczną kompozycję.\nIdealny na urodziny, randkę, rocznicę albo po prostu po to, żeby sprawić komuś uśmiech - bez specjalnej okazji.\n",
+        "pl": "Pastelowy róż/niebieski/ biały, eleganckie jasne opakowanie i satynowa kokarda tworzą razem wyjątkowo romantyczną kompozycję.\nIdealny na urodziny, randkę, rocznicę albo po prostu po to, żeby sprawić komuś uśmiech - bez specjalnej okazji.",
         "en": "The pastel pink/blue/white, elegant light-colored wrapping, and satin bow come together to create an exceptionally romantic arrangement.\nPerfect for a birthday, a date, an anniversary, or just to make someone smile - no special occasion needed."
       },
       "price": 159,
@@ -627,10 +627,10 @@
           "price": 260
         }
       ],
-      "currency": "zlt",
+      "currency": "zł",
       "image": "/media/photo_2026-12-07_20-06-27.jpg",
       "alt": {
-        "pl": "Bukiet gipsówki z 20 gałązek ",
+        "pl": "Bukiet gipsówki z 20 gałązek",
         "en": "A bouquet of gypsophila with 20 sprigs"
       },
       "palette": [
@@ -639,7 +639,7 @@
             "pl": "Niebieski",
             "en": "Blue"
           },
-          "hex": "#87CEEB",
+          "hex": "#87ceeb",
           "image": "/media/photo_2026-12-07_20-40-19.jpg"
         },
         {
@@ -658,23 +658,25 @@
           "hex": "#f5f1e9",
           "image": "/media/Пишний букет білої гіпсофіли в крафтовому папері.png"
         }
-      ]
+      ],
+      "product_key": "Urocza randka",
+      "availability": "available"
     },
     {
       "name": {
-        "pl": "Pink Harmony — Bukiet różowych goździków i białej gipsówki ",
-        "en": "Pink Harmony —  A bouquet of pink carnations and white gypsophila"
+        "pl": "Pink Harmony",
+        "en": "Pink Harmony"
       },
       "subtitle": {
         "pl": "10 goździków + 10 gałązek gipsówki",
         "en": "10 carnations + 10 stems of white white gypsophila"
       },
       "description": {
-        "pl": "Trochę romantyzmu, trochę delikatności i mnóstwo uroku! Pink Harmony to bukiet z 10 pasteloworóżowych goździków i 10 gałązek białej gipsówki, otulony eleganckim beżowym papierem i przewiązany satynową wstążką.\n\nIdealny, gdy chcesz wywołać uśmiech — bez wielkiej okazji. ",
+        "pl": "Trochę romantyzmu, trochę delikatności i mnóstwo uroku! Pink Harmony to bukiet z 10 pasteloworóżowych goździków i 10 gałązek białej gipsówki, otulony eleganckim beżowym papierem i przewiązany satynową wstążką.\n\nIdealny, gdy chcesz wywołać uśmiech — bez wielkiej okazji.",
         "en": "A little romance, a touch of softness, and plenty of charm! Pink Harmony combines 10 pastel pink carnations withstems of white white gypsophila, wrapped in elegant beige paper and finished with a satin ribbon.\n\nA lovely way to make someone's day — no special occasion needed."
       },
       "price": 159,
-      "currency": "złt",
+      "currency": "zł",
       "image": "/media/Ніжний букет рожевих гвоздик із гіпсофілою-1.png",
       "alt": {
         "pl": "10 goździków + 10 gałązek gipsówki",
@@ -686,9 +688,11 @@
             "pl": "Różowy",
             "en": "Pink"
           },
-          "hex": "#EFA7B5"
+          "hex": "#efa7b5"
         }
-      ]
+      ],
+      "product_key": "Pink Harmony — Bukiet różowych goździków i białej gipsówki",
+      "availability": "available"
     }
   ],
   "story": {
