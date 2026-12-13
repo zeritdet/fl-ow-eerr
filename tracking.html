@@ -3,28 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7eeee">
+<meta name="theme-color" content="#f8f2f0">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
 <title>Śledź zamówienie — Gent Flowers</title>
-<link rel="stylesheet" href="./css/tracking.css">
+<link rel="stylesheet" href="./css/tracking.css?v=2">
 </head>
 <body>
 <main class="tracking-shell">
-<a class="tracking-brand" href="./index.html">GENT <span>FLOWERS</span></a>
-<p class="eyebrow">PANEL KLIENTA</p>
+<header class="tracking-header"><a class="tracking-brand" href="./index.html">GENT <span>FLOWERS</span></a><div class="languages" aria-label="Language"><button type="button" data-lang="pl" aria-pressed="true">PL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></header>
 <section class="tracking-card">
-<p class="eyebrow">GENT FLOWERS</p>
-<h1>Śledź swoje zamówienie</h1>
-<p class="intro">Wpisz numer zamówienia i numer telefonu podany podczas składania zamówienia, aby sprawdzić aktualny status.</p>
-<form id="trackingForm">
-<label>Numer zamówienia<input name="orderId" required placeholder="GF-..." autocomplete="off"></label>
-<label>Numer telefonu<input name="phone" type="tel" required placeholder="+48 ..." autocomplete="tel"></label>
-<button type="submit" id="trackButton">Sprawdź status <span>→</span></button>
+<p class="eyebrow" data-t="eyebrow">PANEL KLIENTA</p>
+<h1 data-t="title">Twoje zamówienia</h1>
+<p class="intro" data-t="intro">Sprawdź, na jakim etapie jest Twój bukiet.</p>
+<section id="savedSection" class="saved-section" hidden>
+<div class="section-heading"><h2 data-t="savedTitle">Zapisane zamówienia</h2><button class="text-button" id="forgetAll" type="button" data-t="forgetAll">Usuń wszystkie</button></div>
+<p class="muted" data-t="savedHint">Wybierz zamówienie, aby sprawdzić aktualny status.</p>
+<div id="savedList" class="saved-list"></div>
+</section>
 <p id="trackingMessage" role="status" aria-live="polite"></p>
-</form>
 <section id="trackingResult" class="tracking-result" hidden aria-live="polite"></section>
-<a class="back-link" href="./index.html">← Wróć na stronę główną</a>
+<section class="search-section">
+<h2 id="searchTitle" data-t="searchTitle">Znajdź zamówienie</h2>
+<form id="trackingForm">
+<label><span data-t="orderLabel">Numer zamówienia</span><input name="orderId" required placeholder="GF-..." autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="65"></label>
+<label><span data-t="phoneLabel">Numer telefonu</span><input name="phone" type="tel" required placeholder="+48 ..." autocomplete="tel" maxlength="30"></label>
+<label class="remember"><input name="remember" type="checkbox"><span><strong data-t="remember">Zapamiętaj zamówienie na tym urządzeniu</strong><small data-t="privacy">Na 30 dni. Tylko na prywatnym urządzeniu — zapisuje numer telefonu i zamówienia.</small></span></label>
+<button type="submit" id="trackButton" class="primary" data-t="check">Sprawdź status →</button>
+</form>
+</section>
+<a class="back-link" href="./index.html" data-t="back">← Wróć na stronę główną</a>
 </section>
 </main>
-<script src="./js/tracking-page.js" defer></script>
+<script src="./js/tracking-page.js?v=2" defer></script>
 </body>
 </html>

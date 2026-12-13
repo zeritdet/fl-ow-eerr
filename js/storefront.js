@@ -167,7 +167,7 @@
     confirmationPanel.hidden = true;
     confirmationPanel.setAttribute("role", "status");
     confirmationPanel.setAttribute("aria-live", "polite");
-    confirmationPanel.innerHTML = `<div class="order-confirmation-icon" aria-hidden="true">✓</div><h3>${text("Dziękujemy za zamówienie!", "Thank you for your order!")}</h3><p>${text("Twoje zamówienie zostało wysłane. Zachowaj numer zamówienia, aby śledzić jego status.", "Your order has been sent. Keep your order number to track its status.")}</p><p class="order-confirmation-number-label">${text("Twój numer zamówienia:", "Your order number:")}</p><p class="order-confirmation-number" id="confirmationOrderNumber"></p><p class="order-confirmation-hint">${text("Zapisz ten numer — będzie potrzebny do śledzenia zamówienia.", "Save this number — you will need it to track your order.")}</p><button class="order-copy-number" id="copyOrderNumber" type="button">${text("Kopiuj numer", "Copy order number")}</button><a class="button order-track-link" href="./tracking.html">${text("Śledź zamówienie", "Track your order")} →</a>`;
+    confirmationPanel.innerHTML = `<div class="order-confirmation-icon" aria-hidden="true">✓</div><h3>${text("Dziękujemy za zamówienie!", "Thank you for your order!")}</h3><p>${text("Twoje zamówienie zostało wysłane. Status możesz sprawdzić bez ponownego wpisywania danych.", "Your order has been sent. You can check its status without re-entering your details.")}</p><p class="order-confirmation-number-label">${text("Twój numer zamówienia:", "Your order number:")}</p><p class="order-confirmation-number" id="confirmationOrderNumber"></p><p class="order-confirmation-hint">${text("Na innym urządzeniu użyj numeru zamówienia i telefonu.", "On another device, use your order number and phone.")}</p><button class="order-copy-number" id="copyOrderNumber" type="button">${text("Kopiuj numer", "Copy order number")}</button><a class="button order-track-link" href="./tracking.html?latest=1">${text("Śledź zamówienie", "Track your order")} →</a>`;
     cartDrawer.append(confirmationPanel);
   }
   confirmationPanel?.addEventListener("click", async event => {
@@ -362,6 +362,15 @@
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) throw new Error(result.error || text("Nie udało się wysłać zamówienia. Spróbuj ponownie.", "Could not submit the order. Please try again."));
+      // Keep only the latest order in this browser tab for immediate tracking.
+      // Persistent storage is optional and managed on the tracking page.
+      try {
+        const id = String(result.orderId || "").trim().toUpperCase();
+        const phone = payload.customer.phone.replace(/[^0-9]/g, "");
+        if (/^GF-[A-Z0-9]{1,37}$/.test(id) && phone.length >= 6 && phone.length <= 30) {
+          sessionStorage.setItem("gf-track-latest-v1", JSON.stringify({id, phone, savedAt: Date.now()}));
+        } else sessionStorage.removeItem("gf-track-latest-v1");
+      } catch {}
       resetCheckoutTurnstile();
       cart = buyNowBackup ? buyNowBackup : [];
       buyNowBackup = null;
@@ -374,7 +383,7 @@
       if (emptyNode) emptyNode.hidden = true;
       if (confirmationPanel) {
         const number = $("#confirmationOrderNumber", confirmationPanel);
-        if (number) number.textContent = `${text("Numer zamówienia:", "Order number:")} ${result.orderId}`;
+        if (number) number.textContent = String(result.orderId || "");
         confirmationPanel.hidden = false;
       }
       toast(text("Zamówienie wysłane! Dziękujemy.", "Order sent! Thank you."));
