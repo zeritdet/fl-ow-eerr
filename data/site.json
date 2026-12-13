@@ -351,27 +351,19 @@
         "pl": "Delikatne jaskry w jasnej palecie — elegancki wybór na wyjątkowy dzień.",
         "en": "Delicate ranunculus in a light palette — an elegant choice for a special day."
       },
-      "price": 55,
+      "price": 135,
       "quantity_variants": [
         {
           "count": 10,
-          "price": 55
+          "price": 135
         },
         {
           "count": 20,
-          "price": 90
+          "price": 185
         },
         {
           "count": 30,
-          "price": 120
-        },
-        {
-          "count": 60,
-          "price": 240
-        },
-        {
-          "count": 101,
-          "price": 480
+          "price": 255
         }
       ],
       "currency": "zł",
@@ -413,7 +405,9 @@
           "hex": "#f5f1e9",
           "image": "/media/Елегантний букет білих ранункулюсів з евкаліптом.png"
         }
-      ]
+      ],
+      "product_key": "Cicha delikatność",
+      "availability": "available"
     },
     {
       "name": {
