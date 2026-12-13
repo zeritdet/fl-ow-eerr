@@ -715,46 +715,6 @@
           "hex": "#EFA7B5"
         }
       ]
-    },
-    {
-      "currency": "zł",
-      "name": {
-        "pl": "1",
-        "en": "1"
-      },
-      "subtitle": {
-        "pl": "1",
-        "en": "1"
-      },
-      "description": {
-        "pl": "1",
-        "en": "1"
-      },
-      "alt": {
-        "pl": "1",
-        "en": "1"
-      },
-      "badge": {
-        "pl": "1",
-        "en": "1"
-      },
-      "price": 1,
-      "image": "/media/Букет із білих садових троянд у мереживному пакуванні.png",
-      "quantity_variants": [
-        {
-          "count": 12,
-          "price": 22
-        }
-      ],
-      "palette": [
-        {
-          "name": {
-            "pl": "ыыы",
-            "en": "ыы"
-          },
-          "hex": "#e9d8bd"
-        }
-      ]
     }
   ],
   "story": {
