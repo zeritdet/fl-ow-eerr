@@ -42,16 +42,16 @@
     render();
   }
   function renderDelivery() {
-    const date = warsawDay(deliveryDay==='tomorrow'?1:0);
-    const list = orders.filter(o=>!['CANCELLED','COMPLETED'].includes(o.status) && (deliveryDay==='all'?o.delivery_date>=date:o.delivery_date===date)).sort((a,b)=>(a.delivery_date+' '+a.delivery_time).localeCompare(b.delivery_date+' '+b.delivery_time));
+    const date = deliveryDay==='date' ? $('#scheduleDate').value : warsawDay(deliveryDay==='tomorrow'?1:0);
+    const list = orders.filter(o=>!o.archived_at && !['CANCELLED','COMPLETED'].includes(o.status) && (deliveryDay==='all'?o.delivery_date>=date:o.delivery_date===date)).sort((a,b)=>(a.delivery_date+' '+a.delivery_time).localeCompare(b.delivery_date+' '+b.delivery_time));
     $('#deliveryList').innerHTML = list.length?list.map(o=>`<article class="panel delivery-card"><div><strong>${esc(o.delivery_date)} · ${esc(o.delivery_time)}</strong><p class="muted">${esc(o.id)} · ${esc(labels[o.status]||o.status)}</p></div><div><strong>${esc(o.customer_name)}</strong><p>${esc(o.customer_address)}</p><a href="tel:${esc(String(o.customer_phone||'').replace(/[^+0-9]/g,''))}">${esc(o.customer_phone)}</a></div><button type="button" class="secondary" data-open-order="${esc(o.id)}">Открыть заказ →</button></article>`).join(''):'<div class="panel empty">Нет активных доставок на этот период.</div>';
   }
   function renderStats() {
     const active = orders.filter(o => o.status !== "CANCELLED");
     const revenue = active.reduce((sum, o) => sum + Number(o.total || 0), 0);
     const today = warsawDay();
-    const todayOrders = orders.filter(o => { return o.delivery_date === today && !["COMPLETED","CANCELLED"].includes(o.status); }).length;
-    const newOrders = orders.filter(o => o.status === "NEW").length;
+    const todayOrders = orders.filter(o => { return !o.archived_at && o.delivery_date === today && !["COMPLETED","CANCELLED"].includes(o.status); }).length;
+    const newOrders = orders.filter(o => !o.archived_at && o.status === "NEW").length;
     const completed = orders.filter(o => o.status === "COMPLETED").length;
     const stats = [
       ["Всего заказов", orders.length], ["Новые заказы", newOrders],
@@ -75,9 +75,9 @@
     renderDelivery();
     const q = $('#orderSearch').value.trim().toLowerCase(), date = $('#deliveryDate').value;
     const digits = q.replace(/\D/g,'');
-    const visible = orders.filter(o => (filter === "ALL" || (filter === "IN_PROGRESS" ? ["CONFIRMED","PREPARING","DELIVERING"].includes(o.status) : o.status === filter)) && (!date || o.delivery_date===date) && (!q || [o.id,o.customer_name,o.customer_phone].some(v=>String(v||'').toLowerCase().includes(q)) || (digits.length>=3 && /^[+\d\s()-]+$/.test(q) && String(o.customer_phone||'').replace(/\D/g,'').includes(digits))));
+    const visible = orders.filter(o => (filter === "ARCHIVE" ? !!o.archived_at : !o.archived_at && (filter === "ALL" || (filter === "IN_PROGRESS" ? ["CONFIRMED","PREPARING","DELIVERING"].includes(o.status) : o.status === filter))) && (!date || o.delivery_date===date) && (!q || [o.id,o.customer_name,o.customer_phone].some(v=>String(v||'').toLowerCase().includes(q)) || (digits.length>=3 && /^[+\d\s()-]+$/.test(q) && String(o.customer_phone||'').replace(/\D/g,'').includes(digits))));
     $("#count").textContent = view === "orders" ? `Всего заказов: ${orders.length} · Показано: ${visible.length}` : view === "catalog" ? "Управление ассортиментом через Pages CMS" : view === "delivery" ? "Активные доставки · время Варшавы" : `Всего заказов: ${orders.length}`;
-    $("#orders").innerHTML = visible.length ? visible.map(o => `<article class="order" data-status="${esc(o.status)}"><div class="order-top"><div><h2>${esc(o.id)}</h2><div class="muted">${esc(o.ordered_at || o.created_at || "")}</div></div><div class="order-summary"><span class="status-chip">${esc(labels[o.status]||o.status)}</span><strong>${Number(o.total).toFixed(2)} zł</strong></div></div><div class="order-grid"><p><b>Клиент:</b> ${esc(o.customer_name)}<br><b>Телефон:</b> <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a></p><p><b>Адрес:</b> ${esc(o.customer_address)}<br><b>Доставка:</b> ${esc(o.delivery_date)} · ${esc(o.delivery_time)}</p></div><b>Товары:</b><ul>${(o.items || []).map(i => `<li>${esc(i.name)} — ${Number(i.quantity)} × ${Number(i.price).toFixed(2)} zł</li>`).join("")}</ul>${o.notes ? `<p><b>Комментарий:</b> ${esc(o.notes)}</p>` : ""}<div class="order-bottom"><label class="status-label">Статус<select class="status" data-id="${esc(o.id)}">${Object.entries(labels).map(([v,l]) => `<option value="${v}" ${o.status === v ? "selected" : ""}>${l}</option>`).join("")}</select></label><div class="order-actions"><button class="secondary history-toggle" data-id="${esc(o.id)}">История статусов</button><button class="danger delete-order" data-id="${esc(o.id)}" type="button">Удалить заказ</button></div></div><div class="history" id="history-${esc(o.id)}" hidden></div></article>`).join("") : '<div class="panel">Заказов в этой категории пока нет.</div>';
+    $("#orders").innerHTML = visible.length ? visible.map(o => `<article class="order" data-status="${esc(o.status)}"><div class="order-top"><div><h2>${esc(o.id)}</h2><div class="muted">${esc(o.ordered_at || o.created_at || "")}</div></div><div class="order-summary"><span class="status-chip">${esc(labels[o.status]||o.status)}</span><strong>${Number(o.total).toFixed(2)} zł</strong></div></div><div class="order-grid"><p><b>Клиент:</b> ${esc(o.customer_name)}<br><b>Телефон:</b> <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a></p><p><b>Адрес:</b> ${esc(o.customer_address)}<br><b>Доставка:</b> ${esc(o.delivery_date)} · ${esc(o.delivery_time)}</p></div><p class="muted">Источник: ${esc(sourceNames[o.source]||o.source||"Сайт")}</p><b>Товары:</b><ul>${(o.items || []).map(i => `<li>${esc(i.name)} — ${Number(i.quantity)} × ${Number(i.price).toFixed(2)} zł</li>`).join("")}</ul>${o.notes ? `<p><b>Комментарий:</b> ${esc(o.notes)}</p>` : ""}<div class="order-bottom"><label class="status-label">Статус<select class="status" ${o.archived_at?"disabled":""} data-id="${esc(o.id)}">${Object.entries(labels).map(([v,l]) => `<option value="${v}" ${o.status === v ? "selected" : ""}>${l}</option>`).join("")}</select></label><div class="order-actions"><button class="secondary history-toggle" data-id="${esc(o.id)}">История статусов</button>${o.archived_at?"":`<button class="secondary edit-order" data-id="${esc(o.id)}">Редактировать</button>`}<button class="secondary archive-order" data-id="${esc(o.id)}" type="button">${o.archived_at?"Восстановить":"В архив"}</button></div></div><div class="history" id="history-${esc(o.id)}" hidden></div></article>`).join("") : '<div class="panel">Заказов в этой категории пока нет.</div>';
   }
   async function load() { $("#notice").textContent = "Загружаем заказы…"; const data = await api("/api/admin/orders"); orders = data.orders || []; render(); $("#notice").textContent = ""; await loadCatalog(); }
   document.querySelectorAll('[data-view],[data-jump]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view||b.dataset.jump)));
@@ -86,6 +86,7 @@
   function resetFilters(){filter='ALL';$('#orderSearch').value='';$('#deliveryDate').value='';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='ALL'));}
   $('#clearFilters').addEventListener('click',()=>{resetFilters();render();});
   document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{deliveryDay=b.dataset.day;document.querySelectorAll('[data-day]').forEach(x=>x.classList.toggle('active',x===b));renderDelivery();}));
+  $('#scheduleDate').addEventListener('change',()=>{if(!$('#scheduleDate').value)return;deliveryDay='date';document.querySelectorAll('[data-day]').forEach(x=>x.classList.remove('active'));renderDelivery();});
   $('#deliveryList').addEventListener('click',e=>{const b=e.target.closest('[data-open-order]');if(!b)return;resetFilters();$('#orderSearch').value=b.dataset.openOrder;setView('orders');});
   $("#login-form").addEventListener("submit", async event => { event.preventDefault(); $("#login-error").textContent = ""; const form = new FormData(event.currentTarget); try { const token = form.get("cf-turnstile-response");
       if (!token) throw new Error("Пройдите проверку безопасности.");
@@ -97,22 +98,29 @@
   document.querySelectorAll("[data-filter]").forEach(button => button.addEventListener("click", () => { filter = button.dataset.filter; document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === button)); render(); }));
   $("#orders").addEventListener("change", async event => { if (!event.target.matches("select[data-id]")) return; const select = event.target; select.disabled = true; try { await api(`/api/admin/orders/${encodeURIComponent(select.dataset.id)}/status`, {method:"PATCH", body:JSON.stringify({status:select.value})}); const order = orders.find(o => o.id === select.dataset.id); if (order) order.status = select.value; $("#notice").textContent = "Статус заказа обновлён."; render(); } catch (error) { $("#notice").textContent = error.message; await load(); } });
   $("#orders").addEventListener("click", async event => {
-    const deleteButton = event.target.closest(".delete-order");
-    if (deleteButton) {
-      const id = deleteButton.dataset.id;
-      if (!confirm(`Удалить заказ ${id}? Это действие нельзя отменить.`)) return;
-      deleteButton.disabled = true;
-      try {
-        await api(`/api/admin/orders/${encodeURIComponent(id)}`, { method:"DELETE" });
-        orders = orders.filter(order => order.id !== id);
-        render();
-        $("#notice").textContent = `Заказ ${id} удалён.`;
-      } catch (error) {
-        $("#notice").textContent = error.message;
-        deleteButton.disabled = false;
-      }
-      return;
+    const edit=event.target.closest(".edit-order"); if(edit){openEditor(orders.find(o=>o.id===edit.dataset.id));return;}
+    const archive=event.target.closest(".archive-order"); if(archive){
+      const o=orders.find(x=>x.id===archive.dataset.id); if(!o||!confirm(o.archived_at?"Восстановить заказ?":"Перенести заказ в архив?"))return;
+      archive.disabled=true;try{await api(`/api/admin/orders/${encodeURIComponent(o.id)}/archive`,{method:"PATCH",body:JSON.stringify({archived:!o.archived_at})});await load();}catch(e){$("#notice").textContent=e.message;archive.disabled=false;}return;
     }
     const button = event.target.closest(".history-toggle"); if (!button) return; const target = document.getElementById(`history-${button.dataset.id}`); if (!target.hidden) { target.hidden = true; return; } target.hidden = false; target.textContent = "Загружаем историю…"; try { const data = await api(`/api/admin/orders/${encodeURIComponent(button.dataset.id)}/history`); target.innerHTML = data.history.length ? `<ul>${data.history.map(h => `<li>${esc(labels[h.new_status] || h.new_status)} <span class="muted">${esc(h.changed_at)}</span></li>`).join("")}</ul>` : "История пока пуста."; } catch (error) { target.textContent = error.message; } });
+
+  const sourceNames={website:"Сайт",instagram:"Instagram",telegram:"Telegram",phone:"Телефон",other:"Другой"};
+  let editing=null;
+  const form=$('#orderForm'), editor=$('#orderEditor');
+  function updateTotal(){let total=0;$('#editorItems').querySelectorAll('.editor-item').forEach(r=>{total+=Number(r.querySelector('[data-field=quantity]').value)*Number(r.querySelector('[data-field=price]').value);});$('#editorTotal').textContent='Итого: '+total.toFixed(2)+' zł';}
+  function addItem(i={}){
+    const row=document.createElement('div');row.className='editor-item';
+    row.innerHTML=`<label class="wide">Букет<input data-field="name" list="productNames" required maxlength="120" value="${esc(i.name||'')}"></label><label>Количество<input data-field="quantity" type="number" min="1" max="50" required value="${esc(i.quantity||1)}"></label><label>Цена за букет, zł<input data-field="price" type="number" min="0.01" max="100000" step="0.01" required value="${esc(i.price??'')}"></label><label>Количество цветов<input data-field="flowerCount" type="number" min="0" max="10000" value="${esc(i.flowerCount||0)}"></label><label>Цвет<input data-field="bouquetColor" maxlength="60" value="${esc(i.bouquetColor||'')}"></label><label>Упаковка<input data-field="celofan" maxlength="40" value="${esc(i.celofan||'Transparentny')}"></label><button type="button" class="secondary remove-item">Убрать</button>`;
+    row.querySelector('[data-field=name]').addEventListener('change',e=>{const p=catalogProducts.find(p=>p.name?.pl===e.target.value||p.name?.en===e.target.value);if(p){row.querySelector('[data-field=price]').value=p.price;updateTotal();}});
+    row.querySelector('.remove-item').addEventListener('click',()=>{row.remove();updateTotal();});row.addEventListener('input',updateTotal);$('#editorItems').append(row);updateTotal();
+  }
+  function openEditor(o=null){editing=o;form.reset();$('#editorError').textContent='';$('#editorTitle').textContent=o?'Редактировать '+o.id:'Создать заказ';$('#editorItems').replaceChildren();$('#productNames').innerHTML=catalogProducts.map(p=>`<option value="${esc(p.name?.pl||p.name?.en||'')}"></option>`).join('');
+    const values=o?{name:o.customer_name,phone:o.customer_phone,address:o.customer_address,date:o.delivery_date,time:o.delivery_time,source:o.source||'website',language:o.language||'pl',notes:o.notes||''}:{date:warsawDay(),source:'instagram'};
+    Object.entries(values).forEach(([k,v])=>form.elements.namedItem(k).value=v);(o?.items?.length?o.items:[{}]).forEach(addItem);editor.showModal();
+  }
+  $('#createOrder').addEventListener('click',()=>openEditor());$('#closeEditor').addEventListener('click',()=>editor.close());$('#addItem').addEventListener('click',()=>{if($('#editorItems').children.length<30)addItem();});
+  form.addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(form)),items=[...$('#editorItems').children].map(r=>Object.fromEntries([...r.querySelectorAll('[data-field]')].map(x=>[x.dataset.field,x.value])));if(!items.length){$('#editorError').textContent='Добавьте букет.';return;}const button=$('#saveOrder');button.disabled=true;$('#editorError').textContent='';try{const result=await api(editing?`/api/admin/orders/${encodeURIComponent(editing.id)}`:'/api/admin/orders',{method:editing?'PATCH':'POST',body:JSON.stringify({customer:{name:v.name,phone:v.phone,address:v.address,deliveryDate:v.date,deliveryTime:v.time,notes:v.notes},source:v.source,language:v.language,items,expectedUpdatedAt:editing?.updated_at})});editor.close();try{await load();resetFilters();setView('orders');$('#notice').textContent='Заказ сохранён.'+(result.notificationPending?' Telegram не подтвердил отправку.':'');}catch{ $('#notice').textContent='Заказ сохранён, но список не обновился. Нажмите Обновить.'; }}catch(err){$('#editorError').textContent=err.message;}finally{button.disabled=false;}});
+
   api("/api/admin/me").then(() => { showDashboard(); return load(); }).catch(showLogin);
 })();
