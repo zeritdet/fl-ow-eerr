@@ -20,7 +20,7 @@
   async function api(path, options = {}) {
     const response = await fetch(API + path, { ...options, credentials:"include", headers:{ "Content-Type":"application/json", ...(options.headers||{}) } });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || "Błąd połączenia z serwerem.");
+    if (!response.ok) { const error = new Error(data.error || "Błąd połączenia z serwerem."); error.status = response.status; throw error; }
     return data;
   }
   function esc(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -136,32 +136,121 @@
   $('#createOrder').addEventListener('click',()=>openEditor());$('#closeEditor').addEventListener('click',()=>editor.close());$('#addItem').addEventListener('click',()=>{if($('#editorItems').children.length<30)addItem();});
   form.addEventListener('submit',async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(form)),items=[...$('#editorItems').children].map(r=>Object.fromEntries([...r.querySelectorAll('[data-field]')].map(x=>[x.dataset.field,x.value])));if(!items.length){$('#editorError').textContent='Добавьте букет.';return;}const button=$('#saveOrder');button.disabled=true;$('#editorError').textContent='';try{const result=await api(editing?`/api/admin/orders/${encodeURIComponent(editing.id)}`:'/api/admin/orders',{method:editing?'PATCH':'POST',body:JSON.stringify({customer:{name:v.name,phone:v.phone,address:v.address,deliveryDate:v.date,deliveryTime:v.time,notes:v.notes},source:v.source,language:v.language,items,expectedUpdatedAt:editing?.updated_at})});editor.close();try{await load();resetFilters();setView('orders');$('#notice').textContent='Заказ сохранён.'+(result.notificationPending?' Telegram не подтвердил отправку.':'');}catch{ $('#notice').textContent='Заказ сохранён, но список не обновился. Нажмите Обновить.'; }}catch(err){$('#editorError').textContent=err.message;}finally{button.disabled=false;}});
 
-  let draft=null, catalogSha=null, dirty=false, busy=false;
+  let draft=null, catalogSha=null, catalogBase=null, dirty=false, busy=false;
+  const catalogEditing=CatalogEditing;
+  const draftPrefix='gent-flowers-draft-v1:';
+  let draftId=sessionStorage.getItem(draftPrefix);
+  if(!draftId){draftId=crypto.randomUUID();sessionStorage.setItem(draftPrefix,draftId);}
+  function persistDraft(){
+    try {
+      localStorage.setItem(draftPrefix+draftId,JSON.stringify({base:catalogBase,products:draft,sha:catalogSha,updated:new Date().toISOString()}));
+      return true;
+    } catch { catalogMsg('Не удалось сохранить черновик в браузере. Скачайте черновик перед закрытием страницы.'); return false; }
+  }
+  function restoreDraft(id){
+    const raw=localStorage.getItem(draftPrefix+id);if(!raw)return false;
+    const saved=JSON.parse(raw);
+    if(!Array.isArray(saved.base)||!Array.isArray(saved.products)||!saved.sha)throw Error('Повреждён локальный черновик.');
+    catalogBase=saved.base;draft=saved.products;catalogSha=saved.sha;dirty=!catalogEditing.equal(catalogBase,draft);
+    persistDraft();return true;
+  }
+  function refreshSavedDrafts(){
+    const select=$('#savedDrafts');select.replaceChildren(new Option('Восстановить черновик…',''));
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i);if(!key.startsWith(draftPrefix))continue;
+      try{const saved=JSON.parse(localStorage.getItem(key));if(!catalogEditing.equal(saved.base,saved.products))select.add(new Option(new Date(saved.updated).toLocaleString('ru-RU')+' · '+saved.products.length+' карточек',key.slice(draftPrefix.length)));}catch{catalogMsg('Один из локальных черновиков не удалось прочитать.');}
+    }
+  }
+  $('#savedDrafts').onchange=()=>{const id=$('#savedDrafts').value;if(!id||busy)return;if(dirty&&!confirm('Заменить текущий черновик выбранным?'))return;try{restoreDraft(id);drawDraft();catalogMsg('Черновик восстановлен в этой вкладке.');}catch(e){catalogMsg(e.message);}};
   const photoPreviews=new Map(); let uploading=false;
   const catalogMsg = msg => $('#catalogMessage').textContent=msg;
   const clone = x => JSON.parse(JSON.stringify(x));
-  function draftState(){ $('#publishCatalog').disabled=busy||!dirty||!draft; $('#newProduct').disabled=busy||!draft; $('#reloadCatalog').disabled=busy; }
+  function draftState(){ $('#publishCatalog').disabled=busy||!dirty||!draft; $('#newProduct').disabled=busy||!draft; $('#reloadCatalog').disabled=busy; $('#savedDrafts').disabled=busy; }
   function drawDraft(){
     const node=$('#adminProducts');node.replaceChildren();
     if(!draft)return;
     draft.forEach((p,i)=>{const card=document.createElement('article');card.className='admin-product catalog-card';
       const img=document.createElement('img'); if(/^\/(media|assets\/images)\//.test(p.image||'')&&!p.image.startsWith('//'))img.src=photoPreviews.get(p.image)||p.image;img.alt='';card.append(img);
-      const info=document.createElement('div'); const title=document.createElement('strong');title.textContent=p.name?.pl||'Без названия';const sub=document.createElement('span');sub.textContent=(p.name?.en||'')+' · '+p.price+' zł · '+({available:'В наличии',out:'Нет в наличии',hidden:'Скрыт'}[p.availability||'available']||'Неизвестно');info.append(title,sub);card.append(info);
-      const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Редактировать';edit.disabled=busy;edit.onclick=()=>openProduct(i);card.append(edit);node.append(card);
+      const info=document.createElement('div'); const title=document.createElement('strong');title.textContent=p.name?.pl||'Без названия';const sub=document.createElement('span');sub.textContent=(catalogEditing.issue(p)?'Черновик: '+catalogEditing.issue(p)+' · ':'')+(p.name?.en||'')+' · '+p.price+' zł · '+({available:'В наличии',out:'Нет в наличии',hidden:'Скрыт'}[p.availability||'available']||'Неизвестно');info.append(title,sub);card.append(info);
+      const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Редактировать';edit.disabled=busy;edit.onclick=()=>openProduct(i);card.append(edit);
+      if(!catalogEditing.equal(p,catalogBase?.find(old=>catalogEditing.key(old)===catalogEditing.key(p)))){
+        const reset=document.createElement('button');reset.type='button';reset.className='secondary';reset.style.gridColumn='2 / -1';reset.textContent='Отменить мои изменения';reset.disabled=busy;reset.onclick=()=>resetProduct(p);card.append(reset);
+      }
+      node.append(card);
     });if(!draft.length)node.textContent='Каталог пуст.';draftState();
   }
-  async function reloadDraft(){if(busy)return;if(dirty&&!confirm('Отменить неопубликованные изменения?'))return;busy=true;draftState();catalogMsg('Загрузка актуального каталога из GitHub…');try{const d=await api('/api/admin/catalog');if(!Array.isArray(d.products)||!d.sha)throw Error('Некорректный ответ');draft=clone(d.products);catalogSha=d.sha;dirty=false;catalogMsg('Каталог загружен. Изменения сохраняются только после публикации.');}catch(e){catalogMsg(e.message);}finally{busy=false;drawDraft();draftState();}}
+  async function resetProduct(product){
+    if(busy||!confirm('Отменить ваши изменения только этого букета и взять опубликованную версию?'))return;
+    busy=true;draftState();drawDraft();
+    try{
+      const latest=await api('/api/admin/catalog');if(!Array.isArray(latest.products)||!latest.sha)throw Error('Некорректный ответ каталога');
+      const id=catalogEditing.key(product), current=latest.products.find(p=>catalogEditing.key(p)===id);
+      for(const list of [draft,catalogBase]){const i=list.findIndex(p=>catalogEditing.key(p)===id);if(i>=0){if(current)list[i]=clone(current);else list.splice(i,1);}else if(current)list.push(clone(current));}
+      dirty=!catalogEditing.equal(draft,catalogBase);
+      if(persistDraft())catalogMsg('Изменения этого букета отменены. Остальные черновики сохранены.');
+    }catch(e){catalogMsg(e.message);}finally{busy=false;drawDraft();}
+  }
+  async function reloadDraft(){
+    if(busy)return;
+    if(!draft){try{if(restoreDraft(draftId)&&dirty){drawDraft();refreshSavedDrafts();catalogMsg('Восстановлен черновик из этого браузера.');return;}}catch(e){catalogMsg(e.message);return;}}
+    busy=true;draftState();catalogMsg('Загрузка актуального каталога из GitHub…');
+    try{
+      const d=await api('/api/admin/catalog');if(!Array.isArray(d.products)||!d.sha)throw Error('Некорректный ответ');
+      const next=dirty?catalogEditing.merge(catalogBase,draft,d.products):clone(d.products);
+      draft=next;catalogBase=clone(d.products);catalogSha=d.sha;dirty=!catalogEditing.equal(draft,catalogBase);
+      if(persistDraft())catalogMsg('Каталог обновлён. Черновики автоматически сохраняются в этом браузере.');
+      refreshSavedDrafts();
+    }catch(e){catalogMsg(e.message);}finally{busy=false;drawDraft();draftState();}
+  }
   let productIndex=-1, productBase=null;
   const pf=$('#productForm'), pd=$('#productEditor');
-  function addVariant(v={}){const row=document.createElement('div');row.className='catalog-option';row.innerHTML=`<label>Цветов<input type="number" min="1" max="10000" required data-count value="${esc(v.count??'')}"></label><label>Цена, zł<input type="number" min="0.01" max="100000" step="0.01" required data-price value="${esc(v.price??'')}"></label><button type="button" class="secondary">Убрать</button>`;row.querySelector('button').onclick=()=>row.remove();$('#productVariants').append(row);}
-  function addColor(v={}){const row=document.createElement('div');row.className='catalog-option color-option';row.innerHTML=`<label>Цвет PL<input required maxlength="60" data-pl value="${esc(v.name?.pl||'')}"></label><label>Цвет EN<input required maxlength="60" data-en value="${esc(v.name?.en||'')}"></label><label>HEX<input type="color" data-hex value="${esc(/^#[0-9a-f]{6}$/i.test(v.hex||'')?v.hex:'#e9d8bd')}"></label><label>Путь фото (необязательно)<input data-image value="${esc(v.image||'')}"></label><button type="button" class="secondary">Убрать</button>`;row.querySelector('button').onclick=()=>row.remove();$('#productColors').append(row);attachPhoto(row.querySelector('[data-image]'));}
-  function openProduct(i){if(busy||!draft)return;productIndex=i;productBase=i<0?{currency:'zł'}:clone(draft[i]);pf.reset();$('#productError').textContent='';$('#productTitle').textContent=i<0?'Новый букет':'Редактирование букета';$('#removeProduct').hidden=i<0;
+  function addVariant(v={}){const row=document.createElement('div');row.className='catalog-option';row.innerHTML=`<label>Цветов<input type="number" min="1" max="10000" required data-count value="${esc(v.count??'')}"></label><label>Цена, zł<input type="number" min="0.01" max="100000" step="0.01" required data-price value="${esc(v.price??'')}"></label><button type="button" class="secondary">Убрать</button>`;row.querySelector('button').onclick=()=>{row.remove();saveProduct();};$('#productVariants').append(row);}
+  function addColor(v={}){const row=document.createElement('div');row.className='catalog-option color-option';row.innerHTML=`<label>Цвет PL<input required maxlength="60" data-pl value="${esc(v.name?.pl||'')}"></label><label>Цвет EN<input required maxlength="60" data-en value="${esc(v.name?.en||'')}"></label><label>HEX<input type="color" data-hex value="${esc(/^#[0-9a-f]{6}$/i.test(v.hex||'')?v.hex:'#e9d8bd')}"></label><label>Путь фото (необязательно)<input data-image value="${esc(v.image||'')}"></label><button type="button" class="secondary">Убрать</button>`;row.querySelector('button').onclick=()=>{row.remove();saveProduct();};$('#productColors').append(row);attachPhoto(row.querySelector('[data-image]'));}
+  function openProduct(i){if(busy||!draft)return;productIndex=i;productBase=i<0?{currency:'zł',product_key:crypto.randomUUID()}:clone(draft[i]);pf.reset();$('#productError').textContent='';$('#productTitle').textContent=i<0?'Новый букет':'Редактирование букета';$('#removeProduct').hidden=i<0;
     for(const key of ['name','subtitle','description','alt','badge'])for(const lang of ['pl','en'])pf.elements.namedItem(key+'_'+lang).value=productBase[key]?.[lang]||'';
     pf.elements.namedItem('availability').value=productBase.availability||'available';pf.elements.namedItem('price').value=productBase.price??'';pf.elements.namedItem('image').value=productBase.image||'';$('#productVariants').replaceChildren();$('#productColors').replaceChildren();(productBase.quantity_variants||[]).forEach(addVariant);(productBase.palette||[]).forEach(addColor);pd.showModal();pf.elements.namedItem('image').dispatchEvent(new Event('input'));}
-  $('#addVariant').onclick=()=>addVariant();$('#addColor').onclick=()=>addColor();$('#closeProduct').onclick=()=>pd.close();$('#newProduct').onclick=()=>openProduct(-1);$('#reloadCatalog').onclick=reloadDraft;
-  $('#removeProduct').onclick=()=>{if(productIndex>=0&&confirm('Убрать букет из каталога? Старые заказы сохранятся. Изменение вступит в силу после публикации.')){draft.splice(productIndex,1);dirty=true;pd.close();drawDraft();catalogMsg('Букет удалён из черновика.');}};
-  pf.addEventListener('submit',e=>{e.preventDefault();if(uploading)return;const p=clone(productBase);const f=new FormData(pf);p.product_key=p.product_key||p.name?.pl?.trim().slice(0,120)||crypto.randomUUID();p.availability=f.get('availability');for(const key of ['name','subtitle','description','alt','badge'])p[key]={...(p[key]||{}),pl:f.get(key+'_pl').trim(),en:f.get(key+'_en').trim()};if(!p.badge.pl&&!p.badge.en)delete p.badge;p.price=Number(f.get('price'));p.currency='zł';p.image=f.get('image').trim();p.quantity_variants=[...$('#productVariants').children].map(r=>({count:Number(r.querySelector('[data-count]').value),price:Number(r.querySelector('[data-price]').value)}));p.palette=[...$('#productColors').children].map(r=>({name:{pl:r.querySelector('[data-pl]').value.trim(),en:r.querySelector('[data-en]').value.trim()},hex:r.querySelector('[data-hex]').value,...(r.querySelector('[data-image]').value.trim()?{image:r.querySelector('[data-image]').value.trim()}:{})}));if(!p.quantity_variants.length)delete p.quantity_variants;if(!p.palette.length)delete p.palette;if(productIndex<0)draft.push(p);else draft[productIndex]=p;dirty=true;pd.close();drawDraft();catalogMsg('Черновик изменён. Проверьте карточки и нажмите Опубликовать.');});
-  $('#publishCatalog').onclick=async()=>{if(busy||!dirty||!draft||!confirm('Опубликовать изменения каталога на сайте?'))return;busy=true;draftState();drawDraft();try{const d=await api('/api/admin/catalog',{method:'PATCH',body:JSON.stringify({sha:catalogSha,products:draft})});if(!d.success||!d.sha)throw Error('Сохранение не подтверждено. Проверьте GitHub.');catalogSha=d.sha;dirty=false;catalogMsg('Изменения сохранены в GitHub. Дождитесь публикации Cloudflare Pages и проверьте магазин.');}catch(e){catalogMsg(e.message);}finally{busy=false;drawDraft();}};
+  $('#addVariant').onclick=()=>{addVariant();saveProduct();};$('#addColor').onclick=()=>{addColor();saveProduct();};$('#closeProduct').onclick=()=>pd.close();$('#newProduct').onclick=()=>openProduct(-1);$('#reloadCatalog').onclick=reloadDraft;
+  $('#removeProduct').onclick=()=>{if(productIndex>=0&&confirm('Убрать букет из каталога? Старые заказы сохранятся. Изменение вступит в силу после публикации.')){draft.splice(productIndex,1);dirty=true;persistDraft();pd.close();drawDraft();catalogMsg('Букет удалён из черновика.');}};
+  function saveProduct(){
+    if(uploading||!pd.open)return false;
+    const p=clone(productBase);const f=new FormData(pf);p.product_key=p.product_key||p.name?.pl?.trim().slice(0,120)||crypto.randomUUID();p.availability=f.get('availability');for(const key of ['name','subtitle','description','alt','badge'])p[key]={...(p[key]||{}),pl:f.get(key+'_pl').trim(),en:f.get(key+'_en').trim()};if(!p.badge.pl&&!p.badge.en)delete p.badge;p.price=f.get('price')===''?'':Number(f.get('price'));p.currency='zł';p.image=f.get('image').trim();p.quantity_variants=[...$('#productVariants').children].map(r=>({count:r.querySelector('[data-count]').value===''?'':Number(r.querySelector('[data-count]').value),price:r.querySelector('[data-price]').value===''?'':Number(r.querySelector('[data-price]').value)}));p.palette=[...$('#productColors').children].map(r=>({name:{pl:r.querySelector('[data-pl]').value.trim(),en:r.querySelector('[data-en]').value.trim()},hex:r.querySelector('[data-hex]').value,...(r.querySelector('[data-image]').value.trim()?{image:r.querySelector('[data-image]').value.trim()}:{})}));if(!p.quantity_variants.length)delete p.quantity_variants;if(!p.palette.length)delete p.palette;
+    if(productIndex<0){productIndex=draft.length;draft.push(p);}else draft[productIndex]=p;
+    productBase=p;dirty=!catalogEditing.equal(draft,catalogBase);$('#removeProduct').hidden=false;
+    const saved=persistDraft();drawDraft();
+    $('#productError').textContent=saved?'Черновик сохранён в браузере.'+(catalogEditing.issue(p)?' Для публикации: '+catalogEditing.issue(p)+'.':''):'Не удалось сохранить в браузере. Скачайте черновик перед закрытием.';
+    return saved;
+  }
+  pf.addEventListener('input',()=>saveProduct());
+  pf.addEventListener('change',()=>saveProduct());
+  pf.addEventListener('submit',e=>{e.preventDefault();if(saveProduct()){pd.close();catalogMsg('Черновик сохранён в браузере. Готовые карточки можно опубликовать.');}});
+  $('#publishCatalog').onclick=async()=>{
+    if(busy||!dirty||!draft||!confirm('Опубликовать готовые изменения? Незавершённые карточки останутся в черновиках.'))return;
+    busy=true;draftState();drawDraft();
+    try{
+      const {products,pending}=catalogEditing.ready(catalogBase,draft);
+      if(catalogEditing.equal(products,catalogBase))throw Error('Нет готовых изменений. '+pending.map(p=>(p.name?.pl||'Без названия')+': '+catalogEditing.issue(p)).join('; '));
+      for(let attempt=0;attempt<3;attempt++){
+        const latest=await api('/api/admin/catalog');
+        if(!Array.isArray(latest.products)||!latest.sha)throw Error('Некорректный ответ каталога');
+        const merged=catalogEditing.merge(catalogBase,products,latest.products);catalogEditing.validate(merged);
+        try{
+          const d=catalogEditing.equal(merged,latest.products)?{success:true,sha:latest.sha}:await api('/api/admin/catalog',{method:'PATCH',body:JSON.stringify({sha:latest.sha,products:merged})});
+          if(!d.success||!d.sha)throw Error('Сохранение не подтверждено. Черновик сохранён; повторите публикацию для проверки.');
+          catalogSha=d.sha;
+          // Retain the old base for incomplete edits, so a colleague's edit still conflicts later.
+          const oldBase=new Map(catalogBase.map(p=>[catalogEditing.key(p),p]));
+          const pendingKeys=new Set(pending.map(catalogEditing.key));
+          catalogBase=merged.filter(p=>!pendingKeys.has(catalogEditing.key(p)));
+          for(const p of pending){const old=oldBase.get(catalogEditing.key(p));if(old)catalogBase.push(old);}
+          draft=[...merged.filter(p=>!pendingKeys.has(catalogEditing.key(p))),...pending];
+          dirty=!catalogEditing.equal(catalogBase,draft);
+          if(persistDraft())catalogMsg('Готовые изменения сохранены в GitHub. Дождитесь публикации Cloudflare Pages.'+(pending.length?' Незавершённых черновиков: '+pending.length+'.':''));
+          refreshSavedDrafts();break;
+        }catch(e){if(e.status!==409||attempt===2)throw e;}
+      }
+    }catch(e){catalogMsg(e.message);}finally{busy=false;drawDraft();}
+  };
+
 
   function attachPhoto(input){
     const box=document.createElement('div');box.className='photo-box';
@@ -176,12 +265,12 @@
     input.addEventListener('input',show);show();
     choose.onclick=()=>{if(!uploading)file.click();};
     library.onclick=async()=>{if(uploading)return;library.disabled=true;try{const d=await api('/api/admin/media');select.replaceChildren(new Option('Выберите фотографию…',''));for(const f of d.files||[])select.add(new Option(f.path.split('/').pop(),f.path));select.hidden=false;}catch(e){msg.textContent=e.message;}finally{library.disabled=false;}};
-    select.onchange=()=>{if(select.value&&!uploading){input.value=select.value;show();}};
+    select.onchange=()=>{if(select.value&&!uploading){input.value=select.value;show();input.dispatchEvent(new Event('input',{bubbles:true}));}};
     async function upload(f){
       if(!f||uploading)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>20000000){msg.textContent='Выберите JPG, PNG или WebP до 20 МБ.';return;}
       if(!confirm('Загрузить фотографию в медиатеку? Она будет сохранена в GitHub сразу, а карточка изменится только после публикации каталога.'))return;
       uploading=true;const controls=[...pf.querySelectorAll('button,input,select,textarea')].filter(e=>!e.disabled);controls.forEach(e=>e.disabled=true);msg.textContent='Оптимизация и загрузка…';let bitmap;
-      try{bitmap=await createImageBitmap(f);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.85));if(!blob||blob.type!=='image/webp'||blob.size>2000000)throw Error('Не удалось оптимизировать фото до 2 МБ');const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});const result=await api('/api/admin/media',{method:'POST',body:JSON.stringify({content:data.split(',')[1]})});if(!result.success||!/^\/media\/gf-[a-f0-9-]+\.webp$/.test(result.path))throw Error('Загрузка не подтверждена');photoPreviews.set(result.path,data);input.value=result.path;show();msg.textContent='Фото загружено. Сохраните черновик, затем опубликуйте каталог.';}catch(e){msg.textContent=e.message||'Ошибка загрузки';}finally{bitmap?.close();controls.forEach(e=>e.disabled=false);uploading=false;file.value='';}
+      try{bitmap=await createImageBitmap(f);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.85));if(!blob||blob.type!=='image/webp'||blob.size>2000000)throw Error('Не удалось оптимизировать фото до 2 МБ');const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});const result=await api('/api/admin/media',{method:'POST',body:JSON.stringify({content:data.split(',')[1]})});if(!result.success||!/^\/media\/gf-[a-f0-9-]+\.webp$/.test(result.path))throw Error('Загрузка не подтверждена');photoPreviews.set(result.path,data);input.value=result.path;show();msg.textContent='Фото загружено. Сохраните черновик, затем опубликуйте каталог.';}catch(e){msg.textContent=e.message||'Ошибка загрузки';}finally{bitmap?.close();controls.forEach(e=>e.disabled=false);uploading=false;file.value='';saveProduct();}
     }
     file.onchange=()=>upload(file.files[0]);box.ondragover=e=>{e.preventDefault();box.classList.add('dragging');};box.ondragleave=()=>box.classList.remove('dragging');box.ondrop=e=>{e.preventDefault();box.classList.remove('dragging');upload(e.dataTransfer.files[0]);};
   }
