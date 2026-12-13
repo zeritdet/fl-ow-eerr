@@ -695,6 +695,33 @@
       ],
       "product_key": "Pink Harmony — Bukiet różowych goździków i białej gipsówki",
       "availability": "available"
+    },
+    {
+      "currency": "zł",
+      "product_key": "6abeaa4f-1e37-42eb-991d-1300365a1af9",
+      "availability": "available",
+      "name": {
+        "pl": "1",
+        "en": "1"
+      },
+      "subtitle": {
+        "pl": "1",
+        "en": "1"
+      },
+      "description": {
+        "pl": "1",
+        "en": "1"
+      },
+      "alt": {
+        "pl": "1",
+        "en": "1"
+      },
+      "badge": {
+        "pl": "1",
+        "en": "1"
+      },
+      "price": 1,
+      "image": "/media/kremowy roze.png"
     }
   ],
   "story": {
