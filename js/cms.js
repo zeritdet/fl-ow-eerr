@@ -175,7 +175,7 @@
     setImage(img, item.image, item.alt);
     photo.append(img);
 
-    if (tr(item.badge)) {
+    if (tr(item.badge) && item.availability!=="out") {
       const badge = el("span", "tag", tr(item.badge));
       photo.append(badge);
     }
@@ -188,6 +188,7 @@
     const buyNow = el("button", "buy-now", lang === "en" ? "Buy now" : "Kup teraz");
     buyNow.type = "button";
     buyNow.dataset.action = "buy-now";
+    if(item.availability==='out'){quick.disabled=true;buyNow.disabled=true;quick.textContent=lang==='en'?'Out of stock':'Brak w magazynie';const tag=el('span','tag',lang==='en'?'Out of stock':'Brak w magazynie');photo.append(tag);} 
     quickActions.append(quick, buyNow);
     photo.append(quickActions);
     article.append(photo);
@@ -232,7 +233,7 @@
 
     grid.replaceChildren();
 
-    (data.products || []).forEach((item, i) => {
+    (data.products || []).filter(item=>item.availability!=="hidden").forEach((item, i) => {
       grid.append(productCard(item, i));
     });
 
@@ -256,7 +257,7 @@
       if (description) description.textContent = tr(collection.description || collection.subtitle);
       setImage(cover, collection.image, collection.alt);
       document.title = `${tr(collection.title)} — Gent Flowers`;
-      const matching = (data.products || []).filter(product => (product.collections || []).includes(collectionId));
+      const matching = (data.products || []).filter(product => product.availability!=="hidden" && (product.collections || []).includes(collectionId));
       if (grid) {
         grid.replaceChildren();
         matching.forEach((item, i) => grid.append(productCard(item, i)));
@@ -534,7 +535,7 @@
   if (modalBuyNowButton) modalBuyNowButton.textContent = lang === "en" ? "Buy now" : "Kup teraz";
   modalBuyNowButton?.addEventListener("click", () => {
     const item = activeCard?._productData;
-    if (!item) return;
+    if (!item || (item.availability && item.availability!=="available")) return;
     if (window.GentStore?.buyNow) {
       const selectedProduct = getSelectedProduct();
       closeProduct();
@@ -575,6 +576,8 @@
 
     activeCard = card;
     const item = card._productData || {};
+    const available=!item.availability||item.availability==='available';
+    if(modalAddButton){modalAddButton.disabled=!available;modalAddButton.textContent=available?addLabel():(lang==='en'?'Out of stock':'Brak w magazynie');}if(modalBuyNowButton)modalBuyNowButton.disabled=!available;
 
     modalImage.src = getImageUrl(item.image);
     modalImage.alt = tr(item.alt);
@@ -713,7 +716,7 @@
 
   function addToCart() {
     const item = activeCard?._productData;
-    if (!item) return;
+    if (!item || (item.availability && item.availability!=="available")) return;
     if (window.GentStore?.add) {
       window.GentStore.add(getSelectedProduct());
       closeProduct();
@@ -730,6 +733,7 @@
 
       const card = target?.closest(".product");
       if (!card) return;
+      if(card._productData?.availability && card._productData.availability!=="available" && target.closest("button"))return;
 
       const buyNow = target.closest("[data-action=\"buy-now\"]");
       if (buyNow) {

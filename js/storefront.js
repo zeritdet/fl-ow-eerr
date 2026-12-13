@@ -39,6 +39,7 @@
   }
   function add(product) {
     if (!product) return;
+    if(product.availability && product.availability!=="available"){toast(text("Bukiet niedostępny", "Bouquet unavailable"));return;}
     if (confirmationPanel) confirmationPanel.hidden = true;
     const id = productId(product);
     const wrap = product.celofan || {id:"transparentny",name:"Transparentny"};
@@ -52,6 +53,7 @@
   }
   function buyNow(product) {
     if (!product) return;
+    if(product.availability && product.availability!=="available"){toast(text("Bukiet niedostępny", "Bouquet unavailable"));return;}
     buyNowBackup = cart.map(item => ({ ...item }));
     const wrap = product.celofan || {id:"transparentny",name:"Transparentny"};
     const color = product.bouquetColor || null;
