@@ -12,7 +12,7 @@
   const normalize = s => String(s || "").toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").replace(/ß/g, "ss");
   const getData = card => card?._productData || null;
   const productId = p => String(p?.name?.pl || p?.name?.en || p?.image || "");
-  const save = () => { localStorage.setItem(KEY, JSON.stringify(cart)); updateCount(); };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(buyNowBackup || cart)); } catch {} updateCount(); };
   const countNode = $("#count");
   function updateCount() {
     const count = cart.reduce((n, item) => n + item.qty, 0);
@@ -20,6 +20,8 @@
       countNode.textContent = count;
       countNode.hidden = count === 0;
     }
+    const mobileCount = $("#mobileCartCount");
+    if (mobileCount) { mobileCount.textContent = count ? `${count} · ${money(cart.reduce((n,x)=>n+x.qty*x.product.price,0))}` : ""; }
     const cartButton = $(".tools .cart");
     if (cartButton) cartButton.setAttribute("aria-label", `${text("Koszyk", "Cart")}: ${count}`);
   }
@@ -46,6 +48,7 @@
     const color = product.bouquetColor || null;
     const lineId = `${id}::${wrap.id}::${color?.hex || "default"}::${product.flowerCount || "base"}`;
     const existing = cart.find(x => x.id === lineId);
+    if (existing && existing.qty >= 50) { toast(text("Maksymalnie 50 sztuk", "Maximum 50 items")); return; }
     if (existing) existing.qty += 1;
     else cart.push({ id: lineId, product: {...product, celofan:wrap, bouquetColor:color}, qty: 1 });
     save(); popCartCount(); renderCart();
@@ -88,10 +91,35 @@
   }
   const searchInput = $("#catalogSearchInput");
   const searchMeta = $("#catalogSearchMeta");
+  const grid = $("#productGrid");
+  let favorites = new Set();
+  try { const stored = JSON.parse(localStorage.getItem("gent-favorites-v1") || "[]"); if (Array.isArray(stored)) favorites = new Set(stored); } catch {}
+  const filters = document.createElement("div"); filters.className = "gf-filters";
+  filters.innerHTML = `<label><span data-gf-pl="Budżet" data-gf-en="Budget">Budżet</span><select id="gfMaxPrice"><option value="" data-gf-pl="Dowolny" data-gf-en="Any">Dowolny</option><option value="100">≤ 100 zł</option><option value="150">≤ 150 zł</option><option value="200">≤ 200 zł</option></select></label><label class="gf-check"><input id="gfAvailable" type="checkbox"><span data-gf-pl="Dostępne" data-gf-en="Available">Dostępne</span></label><label class="gf-check"><input id="gfFavorites" type="checkbox"><span data-gf-pl="Ulubione" data-gf-en="Favorites">Ulubione</span></label><span id="gfResults" role="status"></span>`;
+  if (grid) grid.before(filters);
+  const maxPrice = $("#gfMaxPrice"), onlyAvailable = $("#gfAvailable"), onlyFavorites = $("#gfFavorites");
+  if (onlyFavorites && new URLSearchParams(location.search).has("favorites")) onlyFavorites.checked = true;
+  function localizeExtras() { $$('[data-gf-pl]').forEach(n=>n.textContent=lang()==="en"?n.dataset.gfEn:n.dataset.gfPl); }
+  function enhanceCards() {
+    localizeExtras();
+    $$(".product", grid).forEach(card=>{
+      const p=getData(card); if(!p) return;
+      let button=$(".gf-favorite",card);
+      if(!button){ button=document.createElement("button"); button.type="button"; button.className="gf-favorite"; $(".product-photo",card)?.append(button);
+        button.addEventListener("click", e=>{e.stopPropagation(); const id=productId(p); if(favorites.has(id)) favorites.delete(id); else favorites.add(id); try{localStorage.setItem("gent-favorites-v1",JSON.stringify([...favorites]));}catch{} enhanceCards();});
+        button.addEventListener("keydown",e=>e.stopPropagation());
+      }
+      const selected=favorites.has(productId(p)); button.textContent=selected?"♥":"♡"; button.setAttribute("aria-pressed",String(selected)); button.setAttribute("aria-label",selected?text("Usuń z ulubionych","Remove from favorites"):text("Dodaj do ulubionych","Add to favorites"));
+    });
+    searchProducts();
+  }
+  if(grid){ new MutationObserver(enhanceCards).observe(grid,{childList:true}); filters.addEventListener("change",searchProducts); }
+
   function searchProducts() {
     const query = normalize(searchInput?.value).trim();
     const words = query.split(/\s+/).filter(Boolean);
-    const cards = $$(".product", $("#productGrid"));
+    if (!grid) return;
+    const cards = $$(".product", grid);
     let shown = 0;
     cards.forEach(card => {
       const p = getData(card);
@@ -99,13 +127,14 @@
         p?.name?.pl, p?.name?.en, p?.subtitle?.pl, p?.subtitle?.en,
         p?.description?.pl, p?.description?.en, p?.alt?.pl, p?.alt?.en
       ].join(" "));
-      const match = !words.length || words.some(word => corpus.includes(word));
+      const match = words.every(word => corpus.includes(word)) && (!maxPrice?.value || Number(p?.price) <= Number(maxPrice.value)) && (!onlyAvailable?.checked || !p?.availability || p.availability === "available") && (!onlyFavorites?.checked || favorites.has(productId(p)));
       card.hidden = !match;
       if (match) shown++;
     });
     if (searchMeta) searchMeta.textContent = query
       ? (shown ? text(`Znaleziono: ${shown}`, `Found: ${shown}`) : text("Nie znaleziono bukietów. Spróbuj innego słowa.", "No bouquets found. Try another word."))
       : text("Wyszukiwanie obejmuje nazwy, skład i opisy bukietów.", "Search includes bouquet names, flowers and descriptions.");
+    const results = $("#gfResults"); if(results) results.textContent = text(`Bukiety: ${shown}`, `Bouquets: ${shown}`);
     const empty = $("#catalogEmpty");
     if (empty) empty.hidden = shown !== 0;
   }
@@ -184,6 +213,7 @@
   }
   function changeQty(id, delta) {
     const item = cart.find(x => x.id === id); if (!item) return;
+    if (delta > 0 && item.qty >= 50) return;
     item.qty += delta; if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
     save(); renderCart();
   }
@@ -246,11 +276,11 @@
     months.forEach((item, index) => {
       const option = document.createElement("option");
       option.value = String(index);
-      option.textContent = item.label;
+      option.textContent = `${item.label} ${item.year}`;
       monthSelect.append(option);
     });
     const updateDays = () => {
-      const selectedMonth = months[Number(monthSelect.value)];
+      const selectedMonth = monthSelect.value === "" ? null : months[Number(monthSelect.value)];
       daySelect.replaceChildren(new Option(text("Dzień", "Day"), ""));
       dateInput.value = "";
       if (!selectedMonth) {
@@ -267,7 +297,7 @@
     };
     monthSelect.addEventListener("change", updateDays);
     daySelect.addEventListener("change", () => {
-      const selectedMonth = months[Number(monthSelect.value)];
+      const selectedMonth = monthSelect.value === "" ? null : months[Number(monthSelect.value)];
       dateInput.value = selectedMonth && daySelect.value
         ? `${selectedMonth.year}-${String(selectedMonth.month + 1).padStart(2, "0")}-${String(Number(daySelect.value)).padStart(2, "0")}`
         : "";
@@ -335,6 +365,7 @@
       buyNowBackup = null;
       save(); renderCart();
       checkoutForm.reset();
+      monthSelect?.dispatchEvent(new Event("change"));
       checkoutForm.hidden = true;
       checkoutOpen.hidden = false;
         $("#cartClear").hidden = false;
@@ -354,5 +385,13 @@
     }
   });
 
+  if (nav && cartButton) {
+    const bar=document.createElement("nav"); bar.className="gf-mobile-nav"; bar.setAttribute("aria-label",text("Szybka nawigacja","Quick navigation"));
+    const icons={home:'<path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/>',shop:'<path d="M4 7h16l-1 14H5zM8 8V6a4 4 0 0 1 8 0v2"/>',heart:'<path d="M12 21 4 13C-2 6 7 1 12 8c5-7 14-2 8 5z"/>',cart:'<path d="M3 5h2l3 11h11l3-9H6M9 20h.01M18 20h.01"/>'};
+    const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]}</svg>`;
+    bar.innerHTML=`<a href="./index.html">${icon('home')}<span data-gf-pl="Start" data-gf-en="Home">Start</span></a><a href="./shop.html">${icon('shop')}<span data-gf-pl="Katalog" data-gf-en="Shop">Katalog</span></a><a href="./shop.html?favorites=1#shop">${icon('heart')}<span data-gf-pl="Ulubione" data-gf-en="Favorites">Ulubione</span></a><button type="button" id="gfMobileCart">${icon('cart')}<span data-gf-pl="Koszyk" data-gf-en="Cart">Koszyk</span><small id="mobileCartCount"></small></button>`;
+    document.body.append(bar); $("#gfMobileCart").addEventListener("click",openCart); document.body.classList.add("gf-mobile-enabled");
+  }
+  if(grid) enhanceCards(); else localizeExtras();
   updateCount(); renderCart();
 })();
