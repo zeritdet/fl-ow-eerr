@@ -127,7 +127,9 @@
         p?.name?.pl, p?.name?.en, p?.subtitle?.pl, p?.subtitle?.en,
         p?.description?.pl, p?.description?.en, p?.alt?.pl, p?.alt?.en
       ].join(" "));
-      const match = words.every(word => corpus.includes(word)) && (!maxPrice?.value || Number(p?.price) <= Number(maxPrice.value)) && (!onlyAvailable?.checked || !p?.availability || p.availability === "available") && (!onlyFavorites?.checked || favorites.has(productId(p)));
+      const variantPrices = (Array.isArray(p?.quantity_variants)?p.quantity_variants:[]).filter(v=>Number.isInteger(Number(v.count))&&Number(v.count)>0&&Number.isFinite(Number(v.price))&&Number(v.price)>0).map(v=>Number(v.price));
+      const minPrice=variantPrices.length?Math.min(...variantPrices):Number(p?.price);
+      const match = words.every(word => corpus.includes(word)) && (!maxPrice?.value || minPrice <= Number(maxPrice.value)) && (!onlyAvailable?.checked || !p?.availability || p.availability === "available") && (!onlyFavorites?.checked || favorites.has(productId(p)));
       card.hidden = !match;
       if (match) shown++;
     });

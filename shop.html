@@ -10,7 +10,7 @@
  
   <link rel="stylesheet" href="./css/main.css"/>
   <link rel="stylesheet" href="./css/cms.css"/>
-  <link rel="stylesheet" href="./css/storefront.css?v=cx1"/>
+  <link rel="stylesheet" href="./css/storefront.css?v=cx2"/>
   <link rel="stylesheet" href="./css/motion.css"/>
  
   <meta name="description" content="Poznaj bukiety Gent Flowers: róże, tulipany, piwonie i sezonowe kompozycje. Wybierz bukiet i złóż zamówienie online z dostawą we Wrocławiu.">
@@ -400,38 +400,38 @@
       </a>
      </div></footer>
    <div aria-hidden="true" class="product-modal" id="productModal">
-    <div aria-labelledby="modalTitle" aria-modal="true" class="product-detail" role="dialog" tabindex="-1">
-     <button aria-label="Zamknij" class="modal-close" id="modalClose">
-      &times;
-     </button>
-     <img alt="" class="modal-image" id="modalImage"/>
-     <div class="modal-copy">
-      <div class="eyebrow" data-i18n="productDetails">
-       Szczeg&oacute;&lstrok;y bukietu
+  <div aria-labelledby="modalTitle" aria-modal="true" class="product-detail gf-product-detail" role="dialog" tabindex="-1">
+    <button aria-label="Zamknij" class="modal-close" id="modalClose" type="button">&times;</button>
+    <div class="gf-product-scroll">
+      <div class="gf-product-media">
+        <button class="gf-photo-button" id="modalZoom" type="button" aria-label="Powiększ zdjęcie">
+          <img alt="" class="modal-image" id="modalImage"/>
+          <span class="gf-photo-hint" id="modalZoomLabel">Powiększ zdjęcie</span>
+        </button>
       </div>
-      <h2 id="modalTitle">
-      </h2>
-      <p id="modalDescription">
-      </p>
-      <div class="modal-price" id="modalPrice">
+      <div class="modal-copy">
+        <div class="eyebrow">Szczegóły bukietu</div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDescription"></p>
+        <div id="modalConfig"></div>
+        <div class="swatches modal-swatches" id="modalSwatches" hidden></div>
       </div>
-      <div class="swatches modal-swatches" id="modalSwatches">
-      </div>
-      <button class="button modal-add" id="modalAdd">
-       <span data-i18n="add">
-        Dodaj do koszyka
-       </span>
-       <span>
-        &rarr;
-       </span>
-      </button>
-     </div>
     </div>
-   </div>
+    <div class="gf-product-actions">
+      <div class="gf-product-price"><span id="modalPriceLabel">Cena bukietu</span><div class="modal-price" id="modalPrice" aria-live="polite"></div></div>
+      <button class="button modal-add" id="modalAdd" type="button">Dodaj do koszyka</button>
+      <button class="button modal-buy-now" id="modalBuyNow" type="button">Kup teraz</button>
+    </div>
+    <div class="gf-photo-view" id="modalPhotoView" hidden>
+      <button class="modal-close" id="modalZoomClose" type="button" aria-label="Zamknij zdjęcie">&times;</button>
+      <img id="modalLargeImage" alt=""/>
+    </div>
+  </div>
+</div>
   </main>
-  <script defer="" src="./js/cms.js">
+  <script defer="" src="./js/cms.js?v=cx2">
   </script>
-  <script defer="" src="./js/storefront.js?v=cx1">
+  <script defer="" src="./js/storefront.js?v=cx2">
   </script>
 <script defer src="./js/motion.js"></script></body>
 </html>

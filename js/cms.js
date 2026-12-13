@@ -8,6 +8,9 @@
   const tr = value => value && typeof value === "object" ? (value[lang] ?? value.pl ?? value.en ?? "") : (value ?? "");
   const addLabel = () => lang === "en" ? "Add to cart" : "Dodaj do koszyka";
   const addedLabel = () => lang === "en" ? "Added to cart" : "Dodano do koszyka";
+  const formatPrice = n => `${Number(n).toLocaleString(lang === "en" ? "en-GB" : "pl-PL", {maximumFractionDigits:2})} zł`;
+  const validVariants = item => (Array.isArray(item.quantity_variants) ? item.quantity_variants : []).filter(v => Number.isInteger(Number(v.count)) && Number(v.count)>0 && Number.isFinite(Number(v.price)) && Number(v.price)>0);
+  const cardPrice = item => {const variants=validVariants(item); if(!variants.length)return formatPrice(item.price); const prices=variants.map(v=>Number(v.price)); return (Math.min(...prices)!==Math.max(...prices)?(lang==='en'?'From ':'Od '):'')+formatPrice(Math.min(...prices));};
   const safeUrl = value => /^(https?:\/\/|mailto:|tel:|\/|#|\.{1,2}\/)/i.test(String(value||"")) ? value : "#";
 
   const getImageUrl = value => {
@@ -181,10 +184,10 @@
     }
 
     const quickActions = el("div", "product-quick-actions");
-    const quick = el("button", "quick", addLabel());
+    const quick = el("button", "quick", lang === "en" ? "Choose options" : "Wybierz opcje");
     quick.type = "button";
     quick.dataset.price = item.price;
-    quick.dataset.label = addLabel();
+    quick.dataset.label = quick.textContent;
     const buyNow = el("button", "buy-now", lang === "en" ? "Buy now" : "Kup teraz");
     buyNow.type = "button";
     buyNow.dataset.action = "buy-now";
@@ -199,7 +202,7 @@
     const sub = el("div", "product-sub", tr(item.subtitle));
     head.append(name, sub);
 
-    const price = el("div", "price", `${item.price} ${item.currency || "zł"}`);
+    const price = el("div", "price", cardPrice(item));
     const desc = el("div", "product-description", tr(item.description));
     const options = el("div", "product-options");
 
@@ -531,6 +534,16 @@
   const modalSwatches = $("#modalSwatches");
   const modalAddButton = $("#modalAdd");
   const modalBuyNowButton = $("#modalBuyNow");
+  const modalConfig = $("#modalConfig");
+  const modalScroll = $(".gf-product-scroll", modal || document);
+  const zoom = $("#modalZoom"), zoomView = $("#modalPhotoView"), zoomImage = $("#modalLargeImage"), zoomClose = $("#modalZoomClose");
+  let lastFocus = null, priorOverflow = "";
+  function closeZoom(restore=true){ if(!zoomView)return; zoomView.hidden=true; if(restore)zoom?.focus(); }
+  zoom?.addEventListener("click",()=>{if(!zoomView||!zoomImage)return;zoomImage.src=modalImage.src;zoomImage.alt=modalImage.alt;zoomView.hidden=false;zoomClose?.focus();});
+  zoomClose?.addEventListener("click",()=>closeZoom());
+  zoomView?.addEventListener("click",e=>{if(e.target===zoomView)closeZoom();});
+  function localizeModal(){const en=lang==='en'; const hint=en?'View full photo':'Powiększ zdjęcie'; zoom?.setAttribute('aria-label',hint); if($('#modalZoomLabel'))$('#modalZoomLabel').textContent=hint; zoomClose?.setAttribute('aria-label',en?'Close photo':'Zamknij zdjęcie'); if($('#modalPriceLabel'))$('#modalPriceLabel').textContent=en?'Bouquet price':'Cena bukietu';}
+
   if (modalAddButton) modalAddButton.textContent = addLabel();
   if (modalBuyNowButton) modalBuyNowButton.textContent = lang === "en" ? "Buy now" : "Kup teraz";
   modalBuyNowButton?.addEventListener("click", () => {
@@ -574,7 +587,12 @@
       !modalSwatches
     ) return;
 
+    lastFocus = document.activeElement;
+    priorOverflow = document.body.style.overflow;
     activeCard = card;
+    localizeModal();
+    closeZoom(false);
+    modalConfig?.replaceChildren();
     const item = card._productData || {};
     const available=!item.availability||item.availability==='available';
     if(modalAddButton){modalAddButton.disabled=!available;modalAddButton.textContent=available?addLabel():(lang==='en'?'Out of stock':'Brak w magazynie');}if(modalBuyNowButton)modalBuyNowButton.disabled=!available;
@@ -583,14 +601,12 @@
     modalImage.alt = tr(item.alt);
     modalTitle.textContent = tr(item.name);
     modalDesc.textContent = tr(item.description);
-    modalPrice.textContent = `${item.price} ${item.currency || "zł"}`;
+    modalPrice.textContent = formatPrice(item.price);
 
     const oldQuantityPicker = $("#flowerQuantityPicker");
     if (oldQuantityPicker) oldQuantityPicker.remove();
     selectedQuantityVariant = null;
-    const quantityVariants = Array.isArray(item.quantity_variants)
-      ? item.quantity_variants.filter(v => Number.isInteger(Number(v.count)) && Number(v.count) > 0 && Number.isFinite(Number(v.price)) && Number(v.price) > 0)
-      : [];
+    const quantityVariants = validVariants(item);
     if (quantityVariants.length) {
       const quantityPicker = el("div", "flower-quantity-picker");
       quantityPicker.id = "flowerQuantityPicker";
@@ -602,19 +618,19 @@
         const button = el("button", "flower-quantity-option");
         button.type = "button";
         button.setAttribute("aria-pressed", String(index === 0));
-        button.textContent = String(Number(variant.count));
+        button.append(el("span", "gf-variant-count", `${Number(variant.count)} ${lang === "en" ? "flowers" : "kwiatów"}`), el("span", "gf-variant-price", formatPrice(variant.price)));
         button.addEventListener("click", () => {
           selectedQuantityVariant = variant;
           $$(".flower-quantity-option", segmented).forEach(option => option.setAttribute("aria-pressed", String(option === button)));
-          modalPrice.textContent = `${Number(variant.price)} ${item.currency || "zł"}`;
+          modalPrice.textContent = formatPrice(variant.price);
         });
         segmented.append(button);
       });
       selectedQuantityVariant = quantityVariants[0];
-      modalPrice.textContent = `${Number(selectedQuantityVariant.price)} ${item.currency || "zł"}`;
+      modalPrice.textContent = formatPrice(selectedQuantityVariant.price);
       segmented.querySelector(".flower-quantity-option")?.setAttribute("aria-pressed", "true");
       quantityPicker.append(quantityLabel, segmented);
-      modalPrice.after(quantityPicker);
+      modalConfig.append(quantityPicker);
     }
 
     const wrap = $("#celofanPicker");
@@ -659,7 +675,7 @@
       choices.append(button);
     });
     picker.append(choices);
-    modalPrice.after(picker);
+    modalConfig.append(picker);
     // Bouquet color picker styled consistently with the wrapping selector.
     const oldBouquetPicker = $("#bouquetColorPicker");
     if (oldBouquetPicker) oldBouquetPicker.remove();
@@ -688,7 +704,7 @@
       bouquetChoices.append(button);
     });
     bouquetPicker.append(bouquetChoices);
-    picker.after(bouquetPicker);
+    if(bouquetOptions.length)modalConfig.insertBefore(bouquetPicker,picker);
     updateVariantImage();
     modalSwatches.replaceChildren();
     window.GentSelectedCelofan = () => ({id:selectedWrap[0], name:selectedWrap[1]});
@@ -700,6 +716,7 @@
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    if(modalScroll)modalScroll.scrollTop=0;
     modalPanel.focus();
   }
 
@@ -709,9 +726,11 @@
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     selectedQuantityVariant = null;
-    document.body.style.overflow = "";
+    closeZoom(false);
+    document.body.style.overflow = priorOverflow;
 
-    if (activeCard?.isConnected) activeCard.focus();
+    if(lastFocus?.isConnected && activeCard?.contains(lastFocus))lastFocus.focus();
+    else if (activeCard?.isConnected) activeCard.focus();
   }
 
   function addToCart() {
@@ -735,36 +754,9 @@
       if (!card) return;
       if(card._productData?.availability && card._productData.availability!=="available" && target.closest("button"))return;
 
-      const buyNow = target.closest("[data-action=\"buy-now\"]");
-      if (buyNow) {
-        event.preventDefault();
-        event.stopPropagation();
-        if (window.GentStore?.buyNow) window.GentStore.buyNow(card._productData);
-        return;
-      }
-
-      const quick = target.closest(".quick");
-
-      if (quick) {
-        event.preventDefault();
-        event.stopPropagation();
-
-        if (window.GentStore?.add) {
-          window.GentStore.add(card._productData);
-        } else {
-          console.error("Gent Flowers cart is not ready: window.GentStore.add is unavailable");
-          return;
-        }
-
-        quick.textContent = addedLabel();
-
-        setTimeout(() => {
-          quick.textContent = quick.dataset.label || addLabel();
-        }, 1100);
-
-        return;
-      }
-
+      if(target.closest(".gf-favorite"))return;
+      if(target.closest(".quick, [data-action=buy-now]")){event.preventDefault();event.stopPropagation();}
+      // Configure the real flower count, color and wrapping before either purchase action.
       openProduct(card);
     });
 
@@ -772,7 +764,7 @@
       const card = event.target.closest(".product");
 
       if (
-        card &&
+        card && event.target === card &&
         (event.key === "Enter" || event.key === " ")
       ) {
         event.preventDefault();
@@ -788,11 +780,15 @@
   });
 
   document.addEventListener("keydown", event => {
-    if (
-      event.key === "Escape" &&
-      modal?.classList.contains("is-open")
-    ) {
-      closeProduct();
+    if (!modal?.classList.contains("is-open")) return;
+    if(event.key === "Escape"){event.preventDefault();if(zoomView && !zoomView.hidden)closeZoom();else closeProduct();}
+    if(event.key === "Tab"){
+      const scope=zoomView && !zoomView.hidden?zoomView:modalPanel;
+      const focusable=$$("button:not([disabled]), a[href], input:not([disabled]), [tabindex='0']",scope).filter(x=>x.getClientRects().length>0);
+      if(!focusable.length)return;
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(event.shiftKey && (document.activeElement===first || !focusable.includes(document.activeElement))){event.preventDefault();last.focus();}
+      else if(!event.shiftKey && (document.activeElement===last || !focusable.includes(document.activeElement))){event.preventDefault();first.focus();}
     }
   });
 
