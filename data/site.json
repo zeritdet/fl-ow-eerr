@@ -689,6 +689,29 @@
       ],
       "product_key": "Pink Harmony — Bukiet różowych goździków i białej gipsówki",
       "availability": "available"
+    },
+    {
+      "currency": "zł",
+      "product_key": "42fca4f3-9d37-4b9f-9197-7dd37465ed05",
+      "availability": "available",
+      "name": {
+        "pl": "Red love",
+        "en": "Red love"
+      },
+      "subtitle": {
+        "pl": "Róże · 10 szt.",
+        "en": "Roses · 10 stems"
+      },
+      "description": {
+        "pl": "",
+        "en": ""
+      },
+      "alt": {
+        "pl": "Bukiet 10 czerwonych róż",
+        "en": "10 Red Roses Bouquet"
+      },
+      "price": 1,
+      "image": "/media/gf-8210bb08-3536-4f15-8bac-5a617a1773fa.webp"
     }
   ],
   "story": {
