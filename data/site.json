@@ -703,15 +703,67 @@
         "en": "Roses · 10 stems"
       },
       "description": {
-        "pl": "",
-        "en": ""
+        "pl": "Red Love to połączenie romantyzmu, elegancji i prostoty. Dziesięć pięknych, czerwonych róż symbolizuje miłość, namiętność i szczere uczucia.\n\nKażdy bukiet przygotowujemy ręcznie, dbając o estetyczne ułożenie kwiatów i eleganckie wykończenie.\n\nIdealny na pierwszą randkę, rocznicę, Walentynki, urodziny lub po prostu wtedy, gdy chcesz pokazać komuś, jak wiele dla Ciebie znaczy.",
+        "en": "Red Love brings together passion, elegance, and simplicity in one beautiful bouquet.\n\nFeaturing 10 fresh red roses, carefully arranged and wrapped, this bouquet is the perfect way to express love, admiration, and affection.\n\nWhether it's your first date, an anniversary, Valentine's Day, or a spontaneous romantic surprise, Red Love makes every moment feel special."
       },
       "alt": {
         "pl": "Bukiet 10 czerwonych róż",
         "en": "10 Red Roses Bouquet"
       },
-      "price": 1,
-      "image": "/media/gf-8210bb08-3536-4f15-8bac-5a617a1773fa.webp"
+      "price": 95,
+      "image": "/media/gf-8210bb08-3536-4f15-8bac-5a617a1773fa.webp",
+      "badge": {
+        "pl": "Nowość",
+        "en": "New"
+      },
+      "quantity_variants": [
+        {
+          "count": 10,
+          "price": 95
+        },
+        {
+          "count": 20,
+          "price": 135
+        },
+        {
+          "count": 30,
+          "price": 175
+        },
+        {
+          "count": 50,
+          "price": 255
+        },
+        {
+          "count": 101,
+          "price": 495
+        }
+      ],
+      "palette": [
+        {
+          "name": {
+            "pl": "Red classic",
+            "en": "Red classic"
+          },
+          "hex": "#930101",
+          "image": "/media/gf-634c2624-c74a-4fb2-b30f-7d3c83d9feb7.webp"
+        },
+        {
+          "name": {
+            "pl": "Shiny red",
+            "en": "Shiny red"
+          },
+          "hex": "#b80000",
+          "image": "/media/gf-9e39cdb4-3777-405a-b903-c3fa280dff3f.webp"
+        },
+        {
+          "name": {
+            "pl": "Dark red",
+            "en": "Dark red"
+          },
+          "hex": "#700000",
+          "image": "/media/gf-ec5cefc2-8cd4-4c59-8a62-8f26a8227a56.webp"
+        }
+      ]
     }
   ],
   "story": {
