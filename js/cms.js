@@ -31,7 +31,9 @@
     if (node) node.textContent = tr(value);
   };
   const setImage = (node, src, alt) => {
-    if (node && src) {
+    if (node) {
+      node.hidden = !src;
+      if (!src) { node.removeAttribute('src'); return; }
       node.src = getImageUrl(src);
       node.alt = tr(alt);
     }
@@ -297,6 +299,7 @@
     : document.body.classList.contains("page-delivery") ? "delivery" : null;
   const pageData = pageKey ? data.pages?.[pageKey] : null;
   const pageSection = $(".page-extra");
+  function renderPageDetails() {
   if (pageData && pageSection) {
     const eyebrow = $(".section-head .eyebrow", pageSection);
     const title = $("[data-page-title]", pageSection);
@@ -312,12 +315,14 @@
         links.href = pageData.email ? `mailto:${pageData.email}` : "#";
       }
       const linkWrap = links?.parentElement;
+      linkWrap?.querySelectorAll("[data-page-telegram]").forEach(n=>n.remove());
       if (linkWrap && pageData.telegram) {
         const telegram = el("a", "text-link", tr(pageData.telegram_label));
+        telegram.dataset.pageTelegram="true";
         telegram.href = safeUrl(pageData.telegram);
         telegram.target = "_blank";
         telegram.rel = "noopener noreferrer";
-        linkWrap.append(el("span", "", " · "), telegram);
+        linkWrap.append(telegram);
       }
     } else {
       const copy = $(".page-extra-copy", pageSection);
@@ -330,6 +335,8 @@
         button.href = safeUrl(pageData.button_url);
       }
     }
+  }
+
   }
 
   setText(".footer [data-i18n='footerLine']", data.texts?.footerLine);
@@ -473,6 +480,11 @@
     const modalBuyNow = $("#modalBuyNow");
     if (modalBuyNow) modalBuyNow.textContent = lang === "en" ? "Buy now" : "Kup teraz";
 
+    renderPageDetails();
+    renderCollections();
+    PageContent.render(data,lang);
+    const heroPhoto=$(".hero-image img");if(heroPhoto)heroPhoto.alt=tr(data.hero?.image_alt);
+    const storyPhoto=$("#story > img");if(storyPhoto)storyPhoto.alt=tr(data.story?.alt);
     localStorage.setItem("gent-language", lang);
   }
 

@@ -33,14 +33,15 @@
     return d.toISOString().slice(0,10);
   }
   function setView(next) {
-    if (!['overview','orders','delivery','catalog','clients','analytics','finance','backup'].includes(next)) return;
+    if (!['overview','orders','delivery','catalog','pages','clients','analytics','finance','backup'].includes(next)) return;
     view = next;
-    const titles = {overview:'Обзор',orders:'Заказы',delivery:'Доставка',catalog:'Каталог',clients:'Клиенты',analytics:'Аналитика продаж',finance:'Финансы',backup:'Резервные копии'};
+    const titles = {overview:'Обзор',orders:'Заказы',delivery:'Доставка',catalog:'Каталог',pages:'Страницы',clients:'Клиенты',analytics:'Аналитика продаж',finance:'Финансы',backup:'Резервные копии'};
     $('#viewTitle').textContent = titles[next];
     for (const key of Object.keys(titles)) $('#'+key+'Panel').hidden = key !== next;
     document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===next;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
     render();
     if(next==='catalog'&&!draft&&!busy) reloadDraft();
+    if(next==='pages') AdminPages.open();
     if(next==='clients'||next==='analytics') loadReports();
     if(next==='finance') loadFinance();
   }
@@ -80,7 +81,7 @@
     const q = $('#orderSearch').value.trim().toLowerCase(), date = $('#deliveryDate').value;
     const digits = q.replace(/\D/g,'');
     const visible = orders.filter(o => (filter === "ARCHIVE" ? !!o.archived_at : !o.archived_at && (filter === "ALL" || (filter === "IN_PROGRESS" ? ["CONFIRMED","PREPARING","DELIVERING"].includes(o.status) : o.status === filter))) && (!date || o.delivery_date===date) && (!q || [o.id,o.customer_name,o.customer_phone].some(v=>String(v||'').toLowerCase().includes(q)) || (digits.length>=3 && /^[+\d\s()-]+$/.test(q) && String(o.customer_phone||'').replace(/\D/g,'').includes(digits))));
-    $("#count").textContent = view === "finance" ? "Себестоимость и расходы" : view === "clients" ? "История покупателей" : view === "analytics" ? "Показатели по заказам" : view === "backup" ? "Защита данных магазина" : view === "orders" ? `Всего заказов: ${orders.length} · Показано: ${visible.length}` : view === "catalog" ? "Управление ассортиментом и публикацией" : view === "delivery" ? "Активные доставки · время Варшавы" : `Всего заказов: ${orders.length}`;
+    $("#count").textContent = view === "pages" ? "Тексты, фотографии и блоки страниц" : view === "finance" ? "Себестоимость и расходы" : view === "clients" ? "История покупателей" : view === "analytics" ? "Показатели по заказам" : view === "backup" ? "Защита данных магазина" : view === "orders" ? `Всего заказов: ${orders.length} · Показано: ${visible.length}` : view === "catalog" ? "Управление ассортиментом и публикацией" : view === "delivery" ? "Активные доставки · время Варшавы" : `Всего заказов: ${orders.length}`;
     $("#orders").innerHTML = visible.length ? visible.map(o => `<article class="order" data-status="${esc(o.status)}"><div class="order-top"><div><h2>${esc(o.id)}</h2><div class="muted">${esc(o.ordered_at || o.created_at || "")}</div></div><div class="order-summary"><span class="status-chip">${esc(labels[o.status]||o.status)}</span><strong>${Number(o.total).toFixed(2)} zł</strong></div></div><div class="order-grid"><p><b>Клиент:</b> ${esc(o.customer_name)}<br><b>Телефон:</b> <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a></p><p><b>Адрес:</b> ${esc(o.customer_address)}<br><b>Доставка:</b> ${esc(o.delivery_date)} · ${esc(o.delivery_time)}</p></div><p class="muted">Источник: ${esc(sourceNames[o.source]||o.source||"Сайт")}</p><b>Товары:</b><ul>${(o.items || []).map(i => `<li>${esc(i.name)} — ${Number(i.quantity)} × ${Number(i.price).toFixed(2)} zł</li>`).join("")}</ul>${o.notes ? `<p><b>Комментарий:</b> ${esc(o.notes)}</p>` : ""}<div class="order-bottom"><label class="status-label">Статус<select class="status" ${o.archived_at?"disabled":""} data-id="${esc(o.id)}">${Object.entries(labels).map(([v,l]) => `<option value="${v}" ${o.status === v ? "selected" : ""}>${l}</option>`).join("")}</select></label><div class="order-actions"><button class="secondary history-toggle" data-id="${esc(o.id)}">История статусов</button>${o.archived_at?"":`<button class="secondary edit-order" data-id="${esc(o.id)}">Редактировать</button>`}<button class="secondary archive-order" data-id="${esc(o.id)}" type="button">${o.archived_at?"Восстановить":"В архив"}</button><button class="danger delete-order" data-id="${esc(o.id)}" type="button">Удалить заказ</button></div></div><div class="history" id="history-${esc(o.id)}" hidden></div></article>`).join("") : '<div class="panel">Заказов в этой категории пока нет.</div>';
   }
   async function load() { $("#notice").textContent = "Загружаем заказы…"; const data = await api("/api/admin/orders"); orders = data.orders || []; render(); $("#notice").textContent = ""; await loadCatalog(); if(view==='clients'||view==='analytics') await loadReports(); if(view==='finance') await loadFinance(); }
@@ -252,7 +253,7 @@
   };
 
 
-  function attachPhoto(input){
+  function attachPhoto(input, options={}){
     const box=document.createElement('div');box.className='photo-box';
     const preview=document.createElement('img');preview.alt='Предпросмотр фото';preview.hidden=true;
     const file=document.createElement('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';file.hidden=true;
@@ -268,13 +269,14 @@
     select.onchange=()=>{if(select.value&&!uploading){input.value=select.value;show();input.dispatchEvent(new Event('input',{bubbles:true}));}};
     async function upload(f){
       if(!f||uploading)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>20000000){msg.textContent='Выберите JPG, PNG или WebP до 20 МБ.';return;}
-      if(!confirm('Загрузить фотографию в медиатеку? Она будет сохранена в GitHub сразу, а карточка изменится только после публикации каталога.'))return;
-      uploading=true;const controls=[...pf.querySelectorAll('button,input,select,textarea')].filter(e=>!e.disabled);controls.forEach(e=>e.disabled=true);msg.textContent='Оптимизация и загрузка…';let bitmap;
-      try{bitmap=await createImageBitmap(f);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.85));if(!blob||blob.type!=='image/webp'||blob.size>2000000)throw Error('Не удалось оптимизировать фото до 2 МБ');const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});const result=await api('/api/admin/media',{method:'POST',body:JSON.stringify({content:data.split(',')[1]})});if(!result.success||!/^\/media\/gf-[a-f0-9-]+\.webp$/.test(result.path))throw Error('Загрузка не подтверждена');photoPreviews.set(result.path,data);input.value=result.path;show();msg.textContent='Фото загружено. Сохраните черновик, затем опубликуйте каталог.';}catch(e){msg.textContent=e.message||'Ошибка загрузки';}finally{bitmap?.close();controls.forEach(e=>e.disabled=false);uploading=false;file.value='';saveProduct();}
+      if(!confirm('Загрузить фотографию в медиатеку? Фото сохранится сразу; на сайте оно появится после публикации изменений.'))return;
+      uploading=true;options.onBusy?.(true);const controls=[...(options.container||pf).querySelectorAll('button,input,select,textarea')].filter(e=>!e.disabled);controls.forEach(e=>e.disabled=true);msg.textContent='Оптимизация и загрузка…';let bitmap;
+      try{bitmap=await createImageBitmap(f);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.85));if(!blob||blob.type!=='image/webp'||blob.size>2000000)throw Error('Не удалось оптимизировать фото до 2 МБ');const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(blob);});const result=await api('/api/admin/media',{method:'POST',body:JSON.stringify({content:data.split(',')[1]})});if(!result.success||!/^\/media\/gf-[a-f0-9-]+\.webp$/.test(result.path))throw Error('Загрузка не подтверждена');photoPreviews.set(result.path,data);input.value=result.path;show();msg.textContent=options.message||'Фото загружено. Сохраните черновик, затем опубликуйте каталог.';}catch(e){msg.textContent=e.message||'Ошибка загрузки';}finally{bitmap?.close();controls.forEach(e=>e.disabled=false);uploading=false;file.value='';options.onBusy?.(false);if(options.onChange)options.onChange();else saveProduct();}
     }
     file.onchange=()=>upload(file.files[0]);box.ondragover=e=>{e.preventDefault();box.classList.add('dragging');};box.ondragleave=()=>box.classList.remove('dragging');box.ondrop=e=>{e.preventDefault();box.classList.remove('dragging');upload(e.dataTransfer.files[0]);};
   }
   attachPhoto(pf.elements.namedItem('image'));
+  AdminPages.init({api,attachPhoto});
   pd.addEventListener('cancel',e=>{if(uploading)e.preventDefault();});
 
   $('#exportDraft').onclick=()=>{if(!draft)return;const u=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='catalog-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};

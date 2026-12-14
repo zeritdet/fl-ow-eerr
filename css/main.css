@@ -165,3 +165,4 @@ label {
 .footer-social-link:focus-visible{outline:2px solid #a56f73;outline-offset:4px;}
 @media(prefers-reduced-motion:reduce){.footer-social-link,.footer-social-link img{transition:none}.footer-social-link:hover{transform:none}}
 @media(max-width:560px){.footer-social{padding-top:2px;gap:14px}.footer-social-link{width:42px;height:42px}}
+#pageContentBlocks:empty{display:none}#pageContentBlocks p{white-space:pre-line;overflow-wrap:anywhere}#pageContentBlocks img{display:block;max-width:100%;height:auto;border-radius:12px}#pageContentBlocks .cms-extra-section{max-width:1000px;margin:32px auto;padding:24px}#pageContentBlocks h2{overflow-wrap:anywhere}.page-extra-copy [data-page-telegram]{margin-left:16px}
