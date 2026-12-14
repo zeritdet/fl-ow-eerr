@@ -766,6 +766,195 @@
       "pl": "Florystka starannie układa bukiet",
       "en": "A florist carefully arranging a bouquet"
     },
-    "button_url": "#footer"
-  }
+    "button_url": "#footer",
+    "gallery": [
+      {
+        "image": "/media/photo_2026-11-08_07-07-04.jpg",
+        "alt": {
+          "pl": "Florystka starannie układa bukiet",
+          "en": "A florist carefully arranging a bouquet"
+        }
+      },
+      {
+        "image": "/media/gf-e575e295-58bf-46da-9fc0-461bbe7af621.webp",
+        "alt": {
+          "pl": "",
+          "en": ""
+        }
+      }
+    ]
+  },
+  "pages": {
+    "delivery": {
+      "eyebrow": {
+        "pl": "Gent Flowers",
+        "en": "Gent Flowers"
+      },
+      "title": {
+        "pl": "Dostawa i płatność",
+        "en": "Delivery & payment"
+      },
+      "body": {
+        "pl": "Tworzymy i dostarczamy wyjątkowe bukiety na terenie Wrocławia, prosto pod wskazany przez Ciebie adres. Niezależnie od okazji, zadbamy o to, aby kwiaty dotarły świeże i pięknie przygotowane. Nie prowadzimy odbioru osobistego – realizujemy wyłącznie dostawy na terenie miasta. Wystarczy wybrać wymarzony bukiet, dodać go do koszyka i wypełnić formularz zamówienia, podając adres oraz preferowaną datę i godzinę dostawy.",
+        "en": "We create and deliver unique bouquets throughout Wrocław, directly to your chosen address. Whatever the occasion, we make sure your flowers arrive fresh and beautifully arranged. We offer delivery only; personal collection is not available. Choose a bouquet, add it to your basket and complete the order form with your address and preferred delivery date and time."
+      },
+      "secondary": {
+        "pl": "Dbamy o wygodę i bezpieczeństwo każdego zamówienia, dlatego płatność odbywa się wyłącznie przy dostawie – bezpośrednio u kuriera, po otrzymaniu bukietu. Nie musisz dokonywać żadnych przedpłat ani płacić online. Informacje dotyczące dostępności wybranego terminu oraz ewentualnego kosztu dostawy potwierdzimy podczas kontaktu w sprawie zamówienia. Z nami zamawianie kwiatów jest proste, wygodne i bez zbędnych formalności.",
+        "en": "Payment is made only upon delivery, directly to the courier after you receive your bouquet. No advance or online payment is required. We will confirm availability of your preferred delivery time and any delivery charge when we contact you about the order."
+      },
+      "button_label": {
+        "pl": "Zobacz bukiety",
+        "en": "View bouquets"
+      },
+      "button_url": "./shop.html"
+    },
+    "contacts": {
+      "eyebrow": {
+        "pl": "Gent Flowers",
+        "en": "Gent Flowers"
+      },
+      "title": {
+        "pl": "Kontakt",
+        "en": "Contact"
+      },
+      "body": {
+        "pl": "Masz pytania dotyczące bukietu lub dostawy? Napisz do nas — chętnie pomożemy wybrać kompozycję i ustalić szczegóły zamówienia.",
+        "en": "Have a question about a bouquet or delivery? Write to us — we will help you choose an arrangement and confirm your order details."
+      },
+      "email": "hello@gentflowers.pl",
+      "link_label": {
+        "pl": "Napisz do nas →",
+        "en": "Contact us →"
+      },
+      "telegram": "",
+      "telegram_label": {
+        "pl": "Telegram",
+        "en": "Telegram"
+      }
+    },
+    "terms": {
+      "copy0": "Gent Flowers · Wrocław",
+      "copy1": "Regulamin sklepu internetowego",
+      "copy2": "Data obowiązywania: 7 grudnia 2026 r.",
+      "copy3": "01 Postanowienia ogólne",
+      "copy4": "Regulamin określa zasady korzystania ze sklepu internetowego Gent Flowers, składania i realizacji zamówień, płatności, dostawy oraz składania reklamacji. Sklep oferuje bukiety, kwiaty cięte i kompozycje florystyczne.",
+      "copy5": "Sprzedawcą jest Vladyslav Turchyn, prowadzący działalność nierejestrowaną zgodnie z art. 5 ustawy z dnia 6 marca 2018 r. – Prawo przedsiębiorców. Sprzedawca nie posiada wpisu do CEIDG w zakresie tej działalności.",
+      "copy6": "Ceny podawane są w złotych polskich (PLN). Regulamin udostępniany jest na stronie w sposób umożliwiający jego zapisanie i odtworzenie.",
+      "copy7": "02 Produkty i ich charakterystyka",
+      "copy8": "Gent Flowers oferuje świeże kwiaty cięte, bukiety i ręcznie przygotowywane kompozycje. Produkty przygotowujemy zgodnie z opisem i specyfikacją zamieszczoną w sklepie. Ze względu na naturalny charakter kwiatów poszczególne egzemplarze mogą różnić się odcieniem, stopniem rozwinięcia i ułożeniem. Istotne zmiany składu, kolorystyki lub liczby kwiatów uzgadniamy wcześniej z Klientem. Opis produktu i potwierdzona specyfikacja zamówienia określają jego uzgodnione cechy.",
+      "copy9": "03 Składanie zamówień",
+      "copy10": "Zamówienie można złożyć, wybierając produkty w sklepie, dodając je do koszyka i wypełniając formularz zamówienia. Formularz wymaga podania danych potrzebnych do dostawy, w tym imienia i nazwiska, numeru telefonu, adresu, preferowanej daty i przedziału godzinowego. Zamówienie wysyła się przyciskiem „Wyślij zamówienie”.",
+      "copy11": "Po wysłaniu formularza zamówienie trafia do Sprzedawcy. Potwierdzenie przyjęcia i realizacji przekazujemy Klientowi po weryfikacji zamówienia. Dostawa następnego dnia jest standardowo dostępna dla zamówień złożonych do godziny 21:00 dnia poprzedniego, z zastrzeżeniem dostępności produktów i terminów. Późniejsze zamówienia mogą wymagać uzgodnienia innego terminu. W razie braku dostępności kwiatów kontaktujemy się z Klientem; zmiana zamówienia wymaga jego akceptacji.",
+      "copy12": "04 Ceny i metody płatności",
+      "copy13": "Ceny podane są w złotych polskich. Jedyną akceptowaną formą płatności jest gotówka (PLN), płatna przy dostawie. Sklep nie obsługuje płatności BLIK, kartą, przelewem ani płatności internetowych. Klient nie dokonuje przedpłaty. Ewentualny koszt dostawy podajemy przed ostatecznym złożeniem zamówienia. Dowód zakupu udostępniamy zgodnie z obowiązującymi przepisami.",
+      "copy14": "05 Dostawa i odbiór zamówienia",
+      "copy15": "Dostawy realizujemy na terenie Wrocławia, w obszarze wskazanym w sklepie. Termin i przedział godzinowy wybiera Klient podczas składania zamówienia, a ich dostępność potwierdzamy przy realizacji. Sklep nie oferuje odbioru osobistego. Prosimy o podanie prawidłowych danych kontaktowych i adresowych. W przypadku utrudnień skontaktujemy się z Klientem, aby ustalić dalszy sposób realizacji. Po zawarciu umowy koszt dostawy nie zostanie zwiększony bez zgody Klienta.",
+      "copy16": "06 Anulowanie zamówień",
+      "copy17": "Prośbę o anulowanie zamówienia można zgłosić e-mailem lub telefonicznie. Jeżeli przygotowanie bukietu jeszcze się nie rozpoczęło, co do zasady umożliwiamy bezpłatne anulowanie. Po rozpoczęciu przygotowania możliwość anulowania ustalamy indywidualnie, z uwzględnieniem charakteru produktu i praw Klienta. Zasady te nie ograniczają bezwzględnie obowiązujących praw Konsumenta.",
+      "copy18": "07 Prawo odstąpienia od umowy",
+      "copy19": "Konsument zawierający umowę na odległość ma zasadniczo prawo odstąpić od niej w terminie 14 dni, z wyjątkami określonymi w przepisach prawa. Zgodnie z art. 38 ust. 1 pkt 4 ustawy o prawach konsumenta prawo odstąpienia nie przysługuje w przypadku towarów szybko psujących się lub mających krótki termin przydatności do użycia. Wyjątek ten może dotyczyć świeżych kwiatów ciętych, bukietów i kompozycji. Dla produktów przygotowanych według indywidualnej specyfikacji może mieć zastosowanie także wyjątek dotyczący towarów wykonanych według specyfikacji Konsumenta. Wyłączenie prawa odstąpienia nie pozbawia Konsumenta prawa do reklamacji produktu niezgodnego z umową.",
+      "copy20": "08 Reklamacje",
+      "copy21": "Sprzedawca odpowiada wobec Konsumenta za zgodność produktu z umową na zasadach określonych w obowiązujących przepisach. Reklamację można złożyć na adres gentflowerss@gmail.com lub telefonicznie pod numerem +48 501 345 499.",
+      "copy22": "W zgłoszeniu warto podać numer zamówienia, opisać problem, datę otrzymania produktu i dane kontaktowe. Zdjęcia mogą ułatwić rozpatrzenie reklamacji, ale ich brak sam w sobie nie stanowi podstawy do odmowy jej przyjęcia. Przy kwiatach ciętych zalecamy zgłosić zauważony problem niezwłocznie. Na reklamację Konsumenta odpowiadamy w terminie 14 dni od jej otrzymania. W przypadku niezgodności Konsumentowi przysługują uprawnienia przewidziane prawem, w tym wymiana, obniżenie ceny lub odstąpienie od umowy na warunkach określonych przepisami.",
+      "copy23": "09 Zasady korzystania ze sklepu",
+      "copy24": "Korzystanie ze sklepu wymaga urządzenia z dostępem do Internetu i aktualnej przeglądarki. Klient powinien podawać prawdziwe dane potrzebne do realizacji zamówienia. Zabronione jest przekazywanie przez stronę treści bezprawnych. Sprzedawca nieodpłatnie udostępnia zawartość strony i formularz zamówienia. Problemy z działaniem strony można zgłaszać na adres e-mail Sprzedawcy. Korzystanie ze strony można zakończyć w dowolnym momencie, z zastrzeżeniem obowiązków wynikających z zawartych umów.",
+      "copy25": "10 Ochrona danych osobowych",
+      "copy26": "Administratorem danych osobowych Klientów jest Vladyslav Turchyn, prowadzący sprzedaż pod marką Gent Flowers. Dane przetwarzane są w celu przyjęcia i realizacji zamówienia, kontaktu z Klientem, obsługi reklamacji oraz wykonania obowiązków prawnych. Podstawą przetwarzania są przesłanki określone w art. 6 ust. 1 RODO, w szczególności niezbędność wykonania umowy i realizacji obowiązków prawnych. Dane mogą być przekazywane podmiotom wspierającym obsługę sklepu w zakresie niezbędnym do realizacji tych celów i zgodnie z prawem. Szczegółowe informacje o danych, prawach osób i plikach cookies znajdują się w Polityce prywatności. Dane nie będą wykorzystywane do komunikacji marketingowej wymagającej zgody bez uzyskania odpowiedniej zgody.",
+      "copy27": "11 Postanowienia końcowe",
+      "copy28": "Regulamin obowiązuje od dnia wskazanego na początku dokumentu. Do umów zawieranych za pośrednictwem sklepu stosuje się prawo polskie, z poszanowaniem bezwzględnie obowiązujących przepisów chroniących Konsumenta. Zmiany Regulaminu z ważnych przyczyn prawnych, technicznych lub organizacyjnych nie naruszają praw Klientów wynikających z umów zawartych przed ich wejściem w życie.",
+      "copy29": "W sprawach nieuregulowanych stosuje się właściwe przepisy prawa polskiego, w szczególności Kodeksu cywilnego, ustawy o prawach konsumenta i ustawy o świadczeniu usług drogą elektroniczną. Konsument może skorzystać z pozasądowych sposobów rozwiązywania sporów, w tym z pomocy miejskiego lub powiatowego rzecznika konsumentów."
+    },
+    "privacy": {
+      "copy0": "Gent Flowers / Polityka prywatności",
+      "copy1": "POLITYKA PRYWATNOŚCI — GENT FLOWERS",
+      "copy2": "Data ostatniej aktualizacji: 14.11.2026 r.",
+      "copy3": "§1. Informacje ogólne",
+      "copy4": "Niniejsza Polityka Prywatności określa zasady przetwarzania danych osobowych użytkowników strony internetowej Gent Flowers, prowadzącej sprzedaż kwiatów i bukietów z dostawą na terenie Wrocławia.",
+      "copy5": "Szanujemy prywatność naszych klientów i dokładamy starań, aby ich dane osobowe były przetwarzane w sposób bezpieczny, przejrzysty i zgodny z obowiązującymi przepisami prawa, w szczególności z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO).",
+      "copy6": "Korzystanie ze strony oraz składanie zamówień może wiązać się z przetwarzaniem danych osobowych niezbędnych do realizacji zamówienia i kontaktu z klientem.",
+      "copy7": "§2. Administrator danych osobowych",
+      "copy8": "Administratorem danych osobowych jest:",
+      "copy9": "Vladyslav Turchyn",
+      "copy10": "Adres do kontaktu: gentflowerss@gmail.com",
+      "copy11": "Adres e-mail: gentflowerss@gmail.com",
+      "copy12": "W sprawach dotyczących ochrony danych osobowych, ich przetwarzania oraz realizacji praw wynikających z RODO można kontaktować się pod wskazanym adresem e-mail.",
+      "copy13": "§3. Jakie dane zbieramy?",
+      "copy14": "W zależności od sposobu korzystania ze strony możemy przetwarzać następujące dane:",
+      "copy15": "imię i nazwisko klienta;",
+      "copy16": "numer telefonu;",
+      "copy17": "adres e-mail;",
+      "copy18": "adres dostawy zamówienia;",
+      "copy19": "informacje dotyczące zamówionych produktów;",
+      "copy20": "informacje dotyczące płatności i statusu zamówienia;",
+      "copy21": "treść wiadomości przesyłanych za pośrednictwem formularza kontaktowego lub innych dostępnych kanałów komunikacji;",
+      "copy22": "dane techniczne związane z korzystaniem ze strony, jeśli są przetwarzane przez wykorzystywane narzędzia.",
+      "copy23": "Nie wymagamy podawania danych, które nie są potrzebne do realizacji zamówienia lub obsługi zapytania.",
+      "copy24": "§4. Cele i podstawy prawne przetwarzania danych",
+      "copy25": "Dane osobowe mogą być przetwarzane w następujących celach:",
+      "copy26": "Przyjmowanie zamówień, przygotowanie bukietów, kontakt z klientem oraz organizacja dostawy.",
+      "copy27": "Podstawa prawna: art. 6 ust. 1 lit. b RODO — wykonanie umowy lub podjęcie działań przed jej zawarciem.",
+      "copy28": "Potwierdzanie płatności, rozliczanie zamówień oraz dokumentowanie transakcji.",
+      "copy29": "Podstawa prawna: art. 6 ust. 1 lit. b i c RODO, odpowiednio do celu przetwarzania.",
+      "copy30": "Udzielanie odpowiedzi na pytania, obsługa zapytań i korespondencji niezwiązanej bezpośrednio z realizacją zamówienia.",
+      "copy31": "Podstawa prawna: art. 6 ust. 1 lit. f RODO — prawnie uzasadniony interes administratora.",
+      "copy32": "Prowadzenie wymaganej dokumentacji oraz realizacja obowiązków wynikających z obowiązujących przepisów.",
+      "copy33": "Podstawa prawna: art. 6 ust. 1 lit. c RODO.",
+      "copy34": "Rozpatrywanie zgłoszeń dotyczących zamówień oraz ustalanie, dochodzenie lub obrona przed roszczeniami.",
+      "copy35": "Podstawa prawna: art. 6 ust. 1 lit. b lub f RODO, zależnie od okoliczności.",
+      "copy36": "Wysyłanie informacji promocyjnych wyłącznie wtedy, gdy istnieje odpowiednia podstawa prawna, w tym wymagana zgoda na komunikację marketingową.",
+      "copy37": "§5. Komu przekazujemy dane?",
+      "copy38": "Dane osobowe mogą być udostępniane wyłącznie w zakresie niezbędnym do realizacji określonych celów.",
+      "copy39": "Odbiorcami danych mogą być w szczególności:",
+      "copy40": "osoby przygotowujące i dostarczające zamówienia;",
+      "copy41": "dostawcy hostingu i usług technicznych;",
+      "copy42": "dostawcy usług płatniczych, jeśli są wykorzystywani;",
+      "copy43": "dostawcy narzędzi komunikacyjnych;",
+      "copy44": "podmioty świadczące obsługę księgową lub prawną, jeśli korzystamy z takich usług;",
+      "copy45": "uprawnione organy publiczne, gdy wymagają tego przepisy prawa.",
+      "copy46": "Dane przekazujemy jedynie w zakresie niezbędnym do wykonania powierzonych zadań oraz zgodnie z obowiązującymi przepisami.",
+      "copy47": "Nie sprzedajemy danych osobowych naszych klientów.",
+      "copy48": "§6. Jak długo przechowujemy dane?",
+      "copy49": "Dane związane z realizacją zamówień przechowujemy przez czas niezbędny do wykonania umowy, a następnie przez okres wymagany przepisami prawa lub uzasadniony możliwością dochodzenia roszczeń.",
+      "copy50": "Dane zawarte w dokumentacji podatkowej i księgowej przechowujemy przez okres wynikający z właściwych przepisów.",
+      "copy51": "Dane związane z korespondencją przechowujemy przez czas potrzebny do obsługi sprawy oraz ewentualnej ochrony przed roszczeniami.",
+      "copy52": "Dane przetwarzane na podstawie zgody przechowujemy do czasu jej wycofania lub ustania celu przetwarzania, chyba że istnieje inna podstawa prawna ich dalszego przechowywania.",
+      "copy53": "§7. Prawa użytkowników",
+      "copy54": "Każda osoba, której dane są przetwarzane, ma — w przypadkach przewidzianych przez RODO — prawo do:",
+      "copy55": "dostępu do swoich danych osobowych;",
+      "copy56": "sprostowania nieprawidłowych danych;",
+      "copy57": "usunięcia danych;",
+      "copy58": "ograniczenia przetwarzania;",
+      "copy59": "przenoszenia danych;",
+      "copy60": "wniesienia sprzeciwu wobec przetwarzania;",
+      "copy61": "wycofania zgody, jeżeli przetwarzanie odbywa się na jej podstawie.",
+      "copy62": "Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania dokonanego przed jej wycofaniem.",
+      "copy63": "W celu skorzystania ze swoich praw można skontaktować się z administratorem danych.",
+      "copy64": "Każda osoba ma również prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (UODO).",
+      "copy65": "§8. Pliki cookies",
+      "copy66": "Strona internetowa Gent Flowers może wykorzystywać pliki cookies oraz podobne technologie, w zależności od zastosowanych rozwiązań technicznych.",
+      "copy67": "Cookies mogą służyć do zapewnienia prawidłowego działania strony, zapamiętywania ustawień użytkownika oraz — jeśli zostaną wdrożone odpowiednie narzędzia — prowadzenia statystyk lub działań marketingowych.",
+      "copy68": "Stosowanie cookies innych niż niezbędne odbywa się zgodnie z obowiązującymi zasadami uzyskiwania zgody użytkownika.",
+      "copy69": "Użytkownik może zarządzać plikami cookies za pomocą ustawień przeglądarki oraz mechanizmu zarządzania zgodami, jeśli jest dostępny na stronie.",
+      "copy70": "Szczegółowe informacje o wykorzystywanych cookies i ich dostawcach powinny odpowiadać narzędziom faktycznie używanym przez stronę.",
+      "copy71": "§9. Bezpieczeństwo danych",
+      "copy72": "Dokładamy starań, aby dane osobowe naszych klientów były odpowiednio zabezpieczone.",
+      "copy73": "Stosujemy środki techniczne i organizacyjne dostosowane do charakteru przetwarzanych danych i związanych z tym zagrożeń.",
+      "copy74": "Dostęp do danych mają wyłącznie osoby, które potrzebują go do wykonywania powierzonych im zadań.",
+      "copy75": "§10. Przekazywanie danych poza Europejski Obszar Gospodarczy",
+      "copy76": "W zależności od dostawców usług technicznych i komunikacyjnych może dochodzić do przekazywania danych poza Europejski Obszar Gospodarczy.",
+      "copy77": "Jeżeli takie przekazywanie występuje, odbywa się zgodnie z wymaganiami RODO, z zastosowaniem odpowiedniej podstawy prawnej i wymaganych zabezpieczeń.",
+      "copy78": "Informacje o konkretnych dostawcach oraz stosowanych mechanizmach przekazywania danych należy uzupełnić stosownie do rzeczywiście wykorzystywanych usług.",
+      "copy79": "§11. Zmiany Polityki Prywatności",
+      "copy80": "Polityka Prywatności może być aktualizowana w przypadku zmian przepisów prawa, sposobu działania strony lub zakresu przetwarzanych danych.",
+      "copy81": "Aktualna wersja dokumentu będzie dostępna na stronie internetowej Gent Flowers.",
+      "copy82": "Data ostatniej aktualizacji dokumentu znajduje się na jego początku.",
+      "copy83": "§12. Kontakt",
+      "copy84": "W przypadku pytań dotyczących Polityki Prywatności lub przetwarzania danych osobowych prosimy o kontakt:",
+      "copy85": "Gent Flowers",
+      "copy86": "Vladyslav Turchyn",
+      "copy87": "E-mail: gentflowerss@gmail.com",
+      "copy88": "Adres do kontaktu: gentflowerss@gmail.com"
+    }
+  },
+  "page_blocks": {}
 }
