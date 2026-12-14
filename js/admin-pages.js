@@ -36,9 +36,10 @@
     if(!content){status();return;}
     for(const [index,g] of page.groups.entries()) {
       const section=node('details',undefined,'page-editor-section');section.open=index===0;section.append(node('summary',g.title));
-      for(const f of g.fields)field(section,f,content.values[f.path]??f.default,(value)=>content.values[f.path]=value);
+      for(const f of g.fields.filter(f=>!['story.image','story.alt'].includes(f.path)))field(section,f,content.values[f.path]??f.default,(value)=>content.values[f.path]=value);
       editor.append(section);
     }
+    if(selected==='about')renderStoryGallery(editor);
     if(selected==='shop')editor.append(node('p','Букеты, цены и наличие редактируются во вкладке «Каталог».','muted'));
     if(selected==='home')renderCollections(editor);
     if(selected!=='shared') {
@@ -63,6 +64,24 @@
       area.append(tools);editor.append(area);
     }
     status();
+  }
+  function renderStoryGallery(editor) {
+    const photos=copy(content.values['story.gallery']??S.storyPhotos({story:{image:content.values['story.image'],alt:content.values['story.alt']}}));
+    const section=node('details',undefined,'page-editor-section');section.open=true;section.id='storyGalleryEditor';
+    section.append(node('summary','Карусель фотографий'),node('p','Фото слева от текста «О нас». Первое фото открывается по умолчанию. Можно добавить до 20 фотографий. Удаление из карусели не удаляет файл из медиатеки.','muted'));
+    const commit=()=>{content.values['story.gallery']=copy(photos);save();};
+    photos.forEach((photo,index)=>{
+      const card=node('article',undefined,'page-block');card.append(node('h4',`Фото ${index+1}`));
+      const controls=node('div',undefined,'catalog-tools');
+      const move=offset=>{[photos[index],photos[index+offset]]=[photos[index+offset],photos[index]];commit();render();};
+      const up=button('Выше',()=>move(-1)),down=button('Ниже',()=>move(1));up.disabled=index===0;down.disabled=index===photos.length-1;
+      controls.append(up,down,button('Убрать фото',()=>{photos.splice(index,1);commit();render();}));card.append(controls);
+      field(card,{path:`story-photo-${index}`,label:'Фотография',type:'image'},photo.image,value=>{photo.image=value;commit();});
+      field(card,{path:`story-alt-${index}`,label:'Описание фотографии',type:'pair'},photo.alt,value=>{photo.alt=value;commit();});
+      section.append(card);
+    });
+    if(!photos.length)section.append(node('p','Фотографий нет. На странице будет показан только текст.','muted'));
+    const add=button('Добавить фото в карусель',()=>{photos.push({image:'',alt:{pl:'',en:''}});commit();render();$('#storyGalleryEditor .page-block:last-of-type')?.scrollIntoView({block:'nearest'});});add.disabled=photos.length>=20;section.append(add);editor.append(section);
   }
   function renderCollections(editor) {
     // Collection links remain part of the existing catalog structure.

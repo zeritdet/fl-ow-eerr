@@ -166,3 +166,13 @@ label {
 @media(prefers-reduced-motion:reduce){.footer-social-link,.footer-social-link img{transition:none}.footer-social-link:hover{transform:none}}
 @media(max-width:560px){.footer-social{padding-top:2px;gap:14px}.footer-social-link{width:42px;height:42px}}
 #pageContentBlocks:empty{display:none}#pageContentBlocks p{white-space:pre-line;overflow-wrap:anywhere}#pageContentBlocks img{display:block;max-width:100%;height:auto;border-radius:12px}#pageContentBlocks .cms-extra-section{max-width:1000px;margin:32px auto;padding:24px}#pageContentBlocks h2{overflow-wrap:anywhere}.page-extra-copy [data-page-telegram]{margin-left:16px}
+
+/* About-page photo carousel */
+.story-gallery{position:relative;min-width:0;min-height:360px;aspect-ratio:3/4;overflow:hidden;touch-action:pan-y;background:#e3e5df}
+.story .story-gallery>img{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.story-gallery-controls{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:6px;background:#fffef5f2;border-radius:28px;box-shadow:0 2px 15px #0002;color:#24211f}
+.story-gallery-controls button{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:inherit;font:28px Arial;cursor:pointer}
+.story-gallery-controls button:hover{background:#e9ece6}.story-gallery-controls span{min-width:46px;text-align:center;font:600 12px var(--sans)}
+.story-gallery:focus-visible,.story-gallery-controls button:focus-visible{outline:3px solid #a65d65;outline-offset:-3px}
+.story-gallery[hidden],.story-gallery-controls[hidden]{display:none!important}.story.story-text-only{grid-template-columns:1fr}
+@media(max-width:560px){.page-about .story{grid-template-columns:1fr}.story-gallery{aspect-ratio:4/5;min-height:0}.story-gallery-controls{bottom:14px}}

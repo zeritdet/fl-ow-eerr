@@ -390,6 +390,8 @@ export default {
   const fields = pages.flatMap(p => p.groups.flatMap(g => g.fields)).concat(collectionFields);
   const defaults={"pages.delivery.eyebrow": {"pl": "Gent Flowers", "en": "Gent Flowers"}, "pages.delivery.title": {"pl": "Dostawa i płatność", "en": "Delivery & payment"}, "pages.delivery.body": {"pl": "Tworzymy i dostarczamy wyjątkowe bukiety na terenie Wrocławia, prosto pod wskazany przez Ciebie adres. Niezależnie od okazji, zadbamy o to, aby kwiaty dotarły świeże i pięknie przygotowane. Nie prowadzimy odbioru osobistego – realizujemy wyłącznie dostawy na terenie miasta. Wystarczy wybrać wymarzony bukiet, dodać go do koszyka i wypełnić formularz zamówienia, podając adres oraz preferowaną datę i godzinę dostawy.", "en": "We create and deliver unique bouquets throughout Wrocław, directly to your chosen address. Whatever the occasion, we make sure your flowers arrive fresh and beautifully arranged. We offer delivery only; personal collection is not available. Choose a bouquet, add it to your basket and complete the order form with your address and preferred delivery date and time."}, "pages.delivery.secondary": {"pl": "Dbamy o wygodę i bezpieczeństwo każdego zamówienia, dlatego płatność odbywa się wyłącznie przy dostawie – bezpośrednio u kuriera, po otrzymaniu bukietu. Nie musisz dokonywać żadnych przedpłat ani płacić online. Informacje dotyczące dostępności wybranego terminu oraz ewentualnego kosztu dostawy potwierdzimy podczas kontaktu w sprawie zamówienia. Z nami zamawianie kwiatów jest proste, wygodne i bez zbędnych formalności.", "en": "Payment is made only upon delivery, directly to the courier after you receive your bouquet. No advance or online payment is required. We will confirm availability of your preferred delivery time and any delivery charge when we contact you about the order."}, "pages.delivery.button_label": {"pl": "Zobacz bukiety", "en": "View bouquets"}, "pages.delivery.button_url": "./shop.html", "pages.contacts.eyebrow": {"pl": "Gent Flowers", "en": "Gent Flowers"}, "pages.contacts.title": {"pl": "Kontakt", "en": "Contact"}, "pages.contacts.body": {"pl": "Masz pytania dotyczące bukietu lub dostawy? Napisz do nas — chętnie pomożemy wybrać kompozycję i ustalić szczegóły zamówienia.", "en": "Have a question about a bouquet or delivery? Write to us — we will help you choose an arrangement and confirm your order details."}, "pages.contacts.email": "hello@gentflowers.pl", "pages.contacts.link_label": {"pl": "Napisz do nas →", "en": "Contact us →"}, "pages.contacts.telegram": "", "pages.contacts.telegram_label": {"pl": "Telegram", "en": "Telegram"}};
   for(const f of fields)if(f.path in defaults)f.default=defaults[f.path];
+  fields.push(field('story.gallery','Фотографии карусели','gallery'));
+  const storyPhotos = site => site.story?.gallery ?? (site.story?.image ? [{image:site.story.image,alt:{pl:site.story.alt?.pl||'',en:site.story.alt?.en||''}}] : []);
   const get = (data, path) => path.split('.').reduce((value,key) => value?.[key], data);
   const set = (data, path, value) => {
     const keys=path.split('.'); let node=data;
@@ -404,6 +406,10 @@ export default {
     if(!content || !content.values || typeof content.values!=='object' || Array.isArray(content.values) || !content.blocks || typeof content.blocks!=='object' || Array.isArray(content.blocks) || Object.keys(content).some(k=>!['values','blocks'].includes(k))) throw Error('Некорректное содержимое страниц');
     for(const [path,value] of Object.entries(content.values)) {
       const f=fields.find(f=>f.path===path);
+      if(f?.type==='gallery') {
+        if(!Array.isArray(value)||value.length>20||value.some(photo=>!photo||!photo.image||!imagePath(photo.image)||!isPair(photo.alt)||Object.keys(photo).some(k=>!['image','alt'].includes(k))))throw Error('Карусель: выберите фото для каждой карточки (максимум 20) и проверьте описания.');
+        continue;
+      }
       if(!f || !(f.type==='pair'?isPair(value):f.type==='image'?imagePath(value):f.type==='url'?url(value):text(value))) throw Error('Проверьте поле: '+(f?.label||path));
       if(f.type==='email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) throw Error('Проверьте электронную почту');
     }
@@ -418,7 +424,7 @@ export default {
       }
     }
   }
-  const extract = site => ({values:Object.fromEntries(fields.filter(f=>get(site,f.path)!==undefined||f.default!==undefined).map(f=>[f.path,get(site,f.path)??f.default])),blocks:site.page_blocks||{}});
+  const extract = site => ({values:{...Object.fromEntries(fields.filter(f=>get(site,f.path)!==undefined||f.default!==undefined).map(f=>[f.path,get(site,f.path)??f.default])), 'story.gallery':storyPhotos(site)},blocks:site.page_blocks||{}});
   function apply(site, content) {
     validate(content);
     const next=structuredClone(site);
@@ -426,7 +432,7 @@ export default {
     next.page_blocks=content.blocks;
     return next;
   }
-  globalThis.PageSchema={pages,fields,get,set,imagePath,url,validate,extract,apply};
+  globalThis.PageSchema={pages,fields,get,set,imagePath,url,validate,extract,apply,storyPhotos};
 })();
 
 // Included in the standalone Worker by scripts/build-pages-worker.cjs.
