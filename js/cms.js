@@ -90,7 +90,7 @@
   const navFallbacks = {
     home: { label: { pl: "Start", en: "Home" }, url: "./index.html" },
     bouquets: { label: { pl: "Katalog", en: "Catalog" }, url: "./shop.html" },
-    collections: { label: { pl: "Kolekcje", en: "Collections" }, url: "./index.html#collections" },
+    collections: { label: { pl: "Kolekcje", en: "Collections" }, url: "./collection.html" },
     about: { label: { pl: "O nas", en: "About us" }, url: "./about.html" }
   };
   const navItemsByKey = {};
@@ -105,7 +105,7 @@
   const canonicalNavUrls = {
     home: "./index.html",
     bouquets: "./shop.html",
-    collections: "./index.html#collections",
+    collections: "./collection.html",
     about: "./about.html"
   };
   navLinks.forEach(a => {
@@ -115,15 +115,19 @@
     a.href = canonicalNavUrls[a.dataset.i18n] || safeUrl(item.url);
   });
 
+  const isCollectionPage=document.body.classList.contains("page-collection");
+  const collectionId=new URLSearchParams(location.search).get("id");
+  const activeCollection=(data.collections||[]).find(c=>GentCollections.key(c)===collectionId);
   const collectionRoot = $(".collections");
   function renderCollections() {
     if (!collectionRoot) return;
     collectionRoot.replaceChildren();
-    (data.collections || []).slice(0, 3).forEach(item => {
+    (isCollectionPage ? (data.collections||[]) : (data.collections||[]).slice(0,3)).forEach(item => {
       const a = el("a", "collection");
-      a.href = safeUrl(item.url || (item.id ? `./collection.html?id=${encodeURIComponent(item.id)}` : "/shop"));
+      a.href = GentCollections.url(item);
       const img = el("img");
-      setImage(img, item.image, item.alt);
+      const assigned=(data.products||[]).find(p=>p.availability!=="hidden"&&(p.collections||[]).includes(GentCollections.key(item)));
+      setImage(img, item.image || assigned?.image, item.alt || assigned?.alt);
       a.append(img);
       const title = el("span", "", tr(item.title));
       const small = el("small", "", tr(item.subtitle));
@@ -238,7 +242,7 @@
 
     grid.replaceChildren();
 
-    (data.products || []).filter(item=>item.availability!=="hidden").forEach((item, i) => {
+    (data.products || []).filter(item=>item.availability!=="hidden" && (!isCollectionPage || (activeCollection && (item.collections||[]).includes(collectionId)))).forEach((item, i) => {
       grid.append(productCard(item, i));
     });
 
@@ -250,30 +254,23 @@
 
   renderProducts();
 
-  // A collection landing page uses the same CMS product records and storefront cart.
-  const collectionId = new URLSearchParams(window.location.search).get("id");
-  if (document.body.classList.contains("page-collection") && collectionId) {
-    const collection = (data.collections || []).find(item => item.id === collectionId);
-    const heading = $("#collectionTitle");
-    const description = $("#collectionDescription");
-    const cover = $("#collectionCover");
-    if (collection) {
-      if (heading) heading.textContent = tr(collection.title);
-      if (description) description.textContent = tr(collection.description || collection.subtitle);
-      setImage(cover, collection.image, collection.alt);
-      document.title = `${tr(collection.title)} — Gent Flowers`;
-      const matching = (data.products || []).filter(product => product.availability!=="hidden" && (product.collections || []).includes(collectionId));
-      if (grid) {
-        grid.replaceChildren();
-        matching.forEach((item, i) => grid.append(productCard(item, i)));
-      }
-      const empty = $("#collectionEmpty");
-      if (empty) empty.hidden = matching.length > 0;
-    } else {
-      if (heading) heading.textContent = lang === "en" ? "Collection not found" : "Nie znaleziono kolekcji";
-      if (description) description.textContent = lang === "en" ? "Please choose another collection." : "Wybierz inną kolekcję.";
-      if (grid) grid.replaceChildren();
-    }
+  function renderCollectionPage(){
+    if(!isCollectionPage)return;
+    const overview=!collectionId;
+    $('#collectionOverview').hidden=!overview;
+    $('.collection-hero').hidden=overview;
+    $('#shop').hidden=overview;
+    if(overview){document.title=lang==='en'?'Collections — Gent Flowers':'Kolekcje — Gent Flowers';return;}
+    $('#collectionTitle').textContent=activeCollection?tr(activeCollection.title):(lang==='en'?'Collection not found':'Nie znaleziono kolekcji');
+    $('#collectionDescription').textContent=activeCollection?tr(activeCollection.description||activeCollection.subtitle):(lang==='en'?'Choose a collection from the list.':'Wybierz kolekcję z listy.');
+    const assigned=(data.products||[]).find(p=>p.availability!=='hidden'&&(p.collections||[]).includes(collectionId));
+    setImage($('#collectionCover'),activeCollection?.image||assigned?.image,activeCollection?.alt||assigned?.alt);
+    $('.collection-hero').classList.toggle('without-cover',!activeCollection?.image&&!assigned?.image);
+    $('.back-collections').textContent=lang==='en'?'← All collections':'← Wszystkie kolekcje';
+    $('#shop h2').textContent=lang==='en'?'Bouquets in this collection':'Bukiety z kolekcji';
+    $('#collectionEmpty').textContent=lang==='en'?'No bouquets in this collection yet.':'W tej kolekcji nie ma jeszcze przypisanych bukietów.';
+    $('#collectionEmpty').hidden=!activeCollection||grid.children.length>0;
+    if(activeCollection)document.title=tr(activeCollection.title)+' — Gent Flowers';
   }
 
   setText("#shop .section-head .eyebrow", data.texts?.pickedForYou);
@@ -484,9 +481,10 @@
     });
     $$(".footer-pages").forEach(nav => {
       const links = $$("a", nav);
-      const keys = ["footerHome", "footerCatalog", "footerAbout", "footerDelivery", "footerContact"];
+      const keys={"index.html":"footerHome","shop.html":"footerCatalog","collection.html":"footerCollections","about.html":"footerAbout","delivery.html":"footerDelivery","contacts.html":"footerContact"};
       links.forEach((link, index) => {
-        if (sharedLabels[keys[index]]) link.textContent = sharedLabels[keys[index]];
+        const key=keys[new URL(link.href).pathname.split("/").pop()];
+        if(sharedLabels[key])link.textContent=sharedLabels[key];
       });
     });
     $$(".footer-legal a").forEach((link, index) => {
@@ -519,6 +517,7 @@
 
     renderPageDetails();
     renderCollections();
+    renderCollectionPage();
     PageContent.render(data,lang);
     const heroPhoto=$(".hero-image img");if(heroPhoto)heroPhoto.alt=tr(data.hero?.image_alt);
     renderStoryGallery();

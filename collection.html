@@ -23,6 +23,16 @@
 .page-collection .back-collections{display:inline-block;margin-top:18px;color:var(--cms-rose,#bd777e)}
 #collectionEmpty{padding:28px;text-align:center;color:var(--cms-muted,#777)}
 @media(max-width:700px){.page-collection .collection-hero{grid-template-columns:1fr;padding:22px}.page-collection .collection-hero img{height:230px}}
+
+.page-collection [hidden],.page-collection #shop[hidden]{display:none!important}
+.page-collection .collection-hero.without-cover{grid-template-columns:1fr}
+#collectionOverview .collections{grid-template-columns:repeat(3,minmax(0,1fr))}
+#collectionOverview .collection{height:290px;background:#e7dcd5}
+#collectionOverview .collection:first-child{grid-column:auto}
+#collectionOverview .collection>span{max-width:calc(100% - 40px)}
+#collectionOverview h1{font:600 42px var(--serif);margin:12px 0}
+@media(max-width:700px){#collectionOverview .collections{grid-template-columns:repeat(2,minmax(0,1fr))}#collectionOverview .collection{height:240px}}
+@media(max-width:440px){#collectionOverview .collections{grid-template-columns:1fr}#collectionOverview .collection{height:260px}}
 </style>
 </head>
 <body class="page-shop page-collection">
@@ -30,7 +40,7 @@
 <nav class="nav">
 <a aria-label="Gent Flowers" class="brand" href="./index.html"><img alt="Gent Flowers" class="brand-logo" src="./assets/images/gent-flowers-logo.png"></a>
 <div class="links">
-<a href="./index.html">Start</a><a href="./shop.html">Katalog</a><a href="./index.html#collections">Kolekcje</a><a href="./about.html">O nas</a><a class="tracking-nav-link" href="./tracking.html">Śledź zamówienie</a>
+<a data-i18n="home" href="./index.html">Start</a><a data-i18n="bouquets" href="./shop.html">Katalog</a><a data-i18n="collections" href="./collection.html">Kolekcje</a><a data-i18n="about" href="./about.html">O nas</a><a class="tracking-nav-link" href="./tracking.html">Śledź zamówienie</a>
 </div>
 <div class="tools">
 <div class="language"><button aria-pressed="true" data-lang="pl">PL</button><button aria-pressed="false" data-lang="en">EN</button></div>
@@ -38,21 +48,22 @@
 <button aria-label="Koszyk" class="icon cart" type="button"><img src="./assets/images/icons/basket.svg" alt=""><span class="count" id="count">0</span></button>
 </div>
 </nav>
-<section class="collection-hero stack-panel">
+<section class="section stack-panel" id="collectionOverview"><div class="section-head"><div><div class="eyebrow" data-i18n="findOccasion">Znajdź swój powód</div><h1 data-i18n="collections">Kolekcje</h1><p data-i18n="collectionIntro">Kwiaty na małe i wielkie chwile</p></div></div><div class="collections"></div></section>
+<section class="collection-hero stack-panel" hidden>
 <div>
 <div class="eyebrow">GENT FLOWERS · KOLEKCJE</div>
 <h1 id="collectionTitle">Kolekcja</h1>
 <p id="collectionDescription"></p>
-<a class="back-collections" href="./index.html#collections">← Wszystkie kolekcje</a>
+<a class="back-collections" href="./collection.html">← Wszystkie kolekcje</a>
 </div>
 <img id="collectionCover" src="./assets/images/rozowa-chmurka.png" alt="">
 </section>
-<section class="section stack-panel" id="shop">
+<section class="section stack-panel" id="shop" hidden>
 <div class="section-head"><div><div class="eyebrow">GENT FLOWERS</div><h2>Bukiety z kolekcji</h2></div></div>
 <div class="products" id="productGrid"></div>
 <p id="collectionEmpty" hidden>W tej kolekcji nie ma jeszcze przypisanych bukietów.</p>
 </section>
-<div class="footer-pages"><a href="./index.html">Start</a><a href="./shop.html">Katalog</a><a href="./index.html#collections">Kolekcje</a><a href="./about.html">O nas</a><a href="./contacts.html">Kontakt</a></div>
+<div class="footer-pages"><a data-i18n="home" href="./index.html">Start</a><a data-i18n="bouquets" href="./shop.html">Katalog</a><a data-i18n="collections" href="./collection.html">Kolekcje</a><a data-i18n="about" href="./about.html">O nas</a><a href="./contacts.html">Kontakt</a></div>
 <footer class="footer" id="footer"><a aria-label="Gent Flowers" class="brand" href="./index.html"><img alt="Gent Flowers" class="brand-logo" src="./assets/images/gent-flowers-logo.png"></a><nav class="footer-legal"><a href="./regulamin.html">Regulamin sklepu</a><a href="./polityka-prywatnosci.html">Polityka prywatności</a></nav><div class="footer-social" aria-label="Nasze media społecznościowe">
       <a class="footer-social-link" href="https://www.instagram.com/gent.flowers" target="_blank" rel="noopener noreferrer" aria-label="Instagram Gent Flowers">
        <img src="./assets/icons/instagram.svg" alt="" width="25" height="25">
@@ -91,5 +102,5 @@
   </div>
 </div>
   </main>
-<script defer src="./js/page-schema.js?v=1"></script><script defer src="./js/page-content.js?v=1"></script><script defer src="./js/cms.js?v=smooth1"></script><script defer src="./js/storefront.js?v=smooth1"></script>
+<script defer src="./js/page-schema.js?v=1"></script><script defer src="./js/page-content.js?v=1"></script><script defer src="./js/collections.js?v=1"></script><script defer src="./js/cms.js?v=collections1"></script><script defer src="./js/storefront.js?v=smooth1"></script>
   <script defer src="./js/motion.js?v=smooth1"></script></body></html>

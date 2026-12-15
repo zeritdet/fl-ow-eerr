@@ -3,6 +3,7 @@
   const $ = s => document.querySelector(s);
   let view = "overview", deliveryDay = "today";
   let orders = [], filter = "ALL", catalogProducts = [], adminTurnstileId = null;
+  let catalogCollections=null;
   function renderAdminTurnstile() {
     const node = $("#adminTurnstile");
     if (!node || !window.turnstile || adminTurnstileId !== null) return;
@@ -72,7 +73,7 @@
     node.innerHTML = catalogProducts.length ? catalogProducts.map(p => `<article class="admin-product"><img src="${esc(p.image || "")}" alt=""><div><strong>${esc(p.name?.pl || p.name?.en || "Товар")}</strong><span>${esc(p.name?.en || "")}</span></div><b>${Number(p.price || 0).toLocaleString("pl-PL")} zł</b></article>`).join("") : '<p class="muted">Не удалось загрузить товары. Открой Pages CMS для редактирования каталога.</p>';
   }
   async function loadCatalog() {
-    try { const response = await fetch("./data/site.json", {cache:"no-store"}); if (!response.ok) throw new Error("catalog"); const data = await response.json(); catalogProducts = Array.isArray(data.products) ? data.products : []; renderProducts(); }
+    try { const response = await fetch("./data/site.json", {cache:"no-store"}); if (!response.ok) throw new Error("catalog"); const data = await response.json(); catalogCollections = Array.isArray(data.collections) ? data.collections : []; if(pd.open)renderProductCollections(); catalogProducts = Array.isArray(data.products) ? data.products : []; renderProducts(); }
     catch { catalogProducts = []; renderProducts(); }
   }
   function render() {
@@ -205,16 +206,26 @@
   }
   let productIndex=-1, productBase=null;
   const pf=$('#productForm'), pd=$('#productEditor');
+  function renderProductCollections(){
+    const box=$('#productCollections');box.replaceChildren();
+    if(!catalogCollections){box.textContent='Не удалось загрузить коллекции. Нажмите «Обновить» вверху админки и снова откройте букет. Текущие привязки сохраняются.';return;}
+    const selected=productBase?.collections||[];
+    const choices=new Map(catalogCollections.map(c=>[GentCollections.key(c),c.title?.pl||c.title?.en||GentCollections.key(c)]).filter(([id])=>id));
+    selected.forEach(id=>{if(!choices.has(id))choices.set(id,'Недоступная коллекция: '+id);});
+    for(const [id,title] of choices){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=id;input.checked=selected.includes(id);input.name='collections';label.append(input,document.createTextNode(title));box.append(label);}
+    if(!choices.size)box.textContent='На сайте пока нет коллекций.';
+  }
   function addVariant(v={}){const row=document.createElement('div');row.className='catalog-option';row.innerHTML=`<label>Цветов<input type="number" min="1" max="10000" required data-count value="${esc(v.count??'')}"></label><label>Цена, zł<input type="number" min="0.01" max="100000" step="0.01" required data-price value="${esc(v.price??'')}"></label><button type="button" class="secondary">Убрать</button>`;row.querySelector('button').onclick=()=>{row.remove();saveProduct();};$('#productVariants').append(row);}
   function addColor(v={}){const row=document.createElement('div');row.className='catalog-option color-option';row.innerHTML=`<label>Цвет PL<input required maxlength="60" data-pl value="${esc(v.name?.pl||'')}"></label><label>Цвет EN<input required maxlength="60" data-en value="${esc(v.name?.en||'')}"></label><label>HEX<input type="color" data-hex value="${esc(/^#[0-9a-f]{6}$/i.test(v.hex||'')?v.hex:'#e9d8bd')}"></label><label>Путь фото (необязательно)<input data-image value="${esc(v.image||'')}"></label><button type="button" class="secondary">Убрать</button>`;row.querySelector('button').onclick=()=>{row.remove();saveProduct();};$('#productColors').append(row);attachPhoto(row.querySelector('[data-image]'));}
   function openProduct(i){if(busy||!draft)return;productIndex=i;productBase=i<0?{currency:'zł',product_key:crypto.randomUUID()}:clone(draft[i]);pf.reset();$('#productError').textContent='';$('#productTitle').textContent=i<0?'Новый букет':'Редактирование букета';$('#removeProduct').hidden=i<0;
     for(const key of ['name','subtitle','description','alt','badge'])for(const lang of ['pl','en'])pf.elements.namedItem(key+'_'+lang).value=productBase[key]?.[lang]||'';
-    pf.elements.namedItem('availability').value=productBase.availability||'available';pf.elements.namedItem('price').value=productBase.price??'';pf.elements.namedItem('image').value=productBase.image||'';$('#productVariants').replaceChildren();$('#productColors').replaceChildren();(productBase.quantity_variants||[]).forEach(addVariant);(productBase.palette||[]).forEach(addColor);pd.showModal();pf.elements.namedItem('image').dispatchEvent(new Event('input'));}
+    pf.elements.namedItem('availability').value=productBase.availability||'available';pf.elements.namedItem('price').value=productBase.price??'';pf.elements.namedItem('image').value=productBase.image||'';$('#productVariants').replaceChildren();$('#productColors').replaceChildren();(productBase.quantity_variants||[]).forEach(addVariant);(productBase.palette||[]).forEach(addColor);renderProductCollections();pd.showModal();pf.elements.namedItem('image').dispatchEvent(new Event('input'));}
   $('#addVariant').onclick=()=>{addVariant();saveProduct();};$('#addColor').onclick=()=>{addColor();saveProduct();};$('#closeProduct').onclick=()=>pd.close();$('#newProduct').onclick=()=>openProduct(-1);$('#reloadCatalog').onclick=reloadDraft;
   $('#removeProduct').onclick=()=>{if(productIndex>=0&&confirm('Убрать букет из каталога? Старые заказы сохранятся. Изменение вступит в силу после публикации.')){draft.splice(productIndex,1);dirty=true;persistDraft();pd.close();drawDraft();catalogMsg('Букет удалён из черновика.');}};
   function saveProduct(){
     if(uploading||!pd.open)return false;
     const p=clone(productBase);const f=new FormData(pf);p.product_key=p.product_key||p.name?.pl?.trim().slice(0,120)||crypto.randomUUID();p.availability=f.get('availability');for(const key of ['name','subtitle','description','alt','badge'])p[key]={...(p[key]||{}),pl:f.get(key+'_pl').trim(),en:f.get(key+'_en').trim()};if(!p.badge.pl&&!p.badge.en)delete p.badge;p.price=f.get('price')===''?'':Number(f.get('price'));p.currency='zł';p.image=f.get('image').trim();p.quantity_variants=[...$('#productVariants').children].map(r=>({count:r.querySelector('[data-count]').value===''?'':Number(r.querySelector('[data-count]').value),price:r.querySelector('[data-price]').value===''?'':Number(r.querySelector('[data-price]').value)}));p.palette=[...$('#productColors').children].map(r=>({name:{pl:r.querySelector('[data-pl]').value.trim(),en:r.querySelector('[data-en]').value.trim()},hex:r.querySelector('[data-hex]').value,...(r.querySelector('[data-image]').value.trim()?{image:r.querySelector('[data-image]').value.trim()}:{})}));if(!p.quantity_variants.length)delete p.quantity_variants;if(!p.palette.length)delete p.palette;
+    if(catalogCollections)p.collections=[...document.querySelectorAll('#productCollections input:checked')].map(input=>input.value);
     if(productIndex<0){productIndex=draft.length;draft.push(p);}else draft[productIndex]=p;
     productBase=p;dirty=!catalogEditing.equal(draft,catalogBase);$('#removeProduct').hidden=false;
     const saved=persistDraft();drawDraft();
