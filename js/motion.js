@@ -11,7 +11,7 @@
   });
 
   const revealTargets = [...document.querySelectorAll(
-    '.section, .collection, .product, .story, .footer, .page-extra'
+    '.section, .story, .footer, .page-extra'
   )].filter(node => !node.classList.contains('motion-hero-item'));
 
   revealTargets.forEach((node, index) => {
@@ -46,6 +46,10 @@
   } else {
     heroItems.concat(revealTargets).forEach(node => node.classList.add('is-visible'));
   }
+
+  reduceMotion.addEventListener('change', event => {
+    if (event.matches) heroItems.concat(revealTargets).forEach(node => node.classList.add('is-visible'));
+  });
 
   // Header state: one passive listener, updates coalesced through rAF.
   let scrollQueued = false;

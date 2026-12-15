@@ -387,7 +387,7 @@ html {
 /* Gent Flowers premium motion system */
 :root {
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --dur-m: 700ms;
+  --dur-m: 480ms;
   --dur-hover: 250ms;
 }
 
@@ -397,11 +397,11 @@ html {
 }
 .motion-ready .motion-hero-item:not(.is-visible) {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(10px);
 }
 .motion-ready .motion-reveal:not(.is-visible) {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(12px);
 }
 .motion-reveal.is-visible {
   opacity: 1;
@@ -435,10 +435,10 @@ html {
   }
   .collection:hover img,
   .product:hover .product-photo img {
-    transform: scale(1.05);
+    transform: scale(1.025);
   }
   .product:hover {
-    transform: translateY(-4px);
+    transform: translateY(-2px);
     box-shadow: 0 14px 32px rgba(43, 33, 18, .10);
   }
 }
@@ -455,13 +455,13 @@ html {
 
 /* Product modal: preserve .is-open and detail-in behavior hooks. */
 .product-modal {
-  transition: opacity 300ms var(--ease), visibility 300ms var(--ease);
+  transition: opacity 320ms var(--ease), visibility 320ms var(--ease);
 }
 .product-detail {
   animation: none;
   opacity: 0;
-  transform: scale(.96);
-  transition: opacity 600ms var(--ease), transform 600ms var(--ease);
+  transform: translateY(12px) scale(.99);
+  transition: opacity 320ms var(--ease), transform 320ms var(--ease);
 }
 .product-modal.is-open .product-detail {
   opacity: 1;
@@ -530,4 +530,23 @@ html {
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* Shared interaction timing; closing remains non-interactive. */
+.button,.icon,.view-button,.gf-favorite,.favorite-toggle,.drawer-close,.modal-close,.story-gallery-controls button,.gf-mobile-nav a,.gf-mobile-nav button{
+  transition:background-color 240ms ease,color 240ms ease,border-color 240ms ease,box-shadow 240ms ease,transform 240ms var(--ease);
+}
+.product-modal:not(.is-open){pointer-events:none}
+.cart-overlay{display:block;opacity:1;transition:opacity 280ms ease,display 320ms allow-discrete}
+.cart-overlay[hidden]{opacity:0;pointer-events:none}
+.cart-overlay .cart-drawer{animation:none;transform:translateX(0);transition:transform 320ms var(--ease)}
+.cart-overlay[hidden] .cart-drawer{transform:translateX(36px)}
+@starting-style{
+  .cart-overlay:not([hidden]){opacity:0}
+  .cart-overlay:not([hidden]) .cart-drawer{transform:translateX(36px)}
+}
+.story-gallery-controls{z-index:2}.story-gallery-outgoing{pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  .motion-ready .motion-hero-item,.motion-ready .motion-reveal{opacity:1!important}
+  .cart-overlay,.cart-overlay .cart-drawer{transition:none!important}
 }

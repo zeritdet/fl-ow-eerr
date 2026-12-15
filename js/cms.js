@@ -295,14 +295,29 @@
     const controls=el('div','story-gallery-controls'),previous=el('button','','‹'),next=el('button','','›'),count=el('span');
     previous.type=next.type='button';previous.setAttribute('aria-label',lang==='en'?'Previous photo':'Poprzednie zdjęcie');next.setAttribute('aria-label',lang==='en'?'Next photo':'Następne zdjęcie');
     count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');controls.append(previous,count,next);controls.hidden=photos.length<2;gallery.append(controls);
-    function show(index){storyIndex=(index+photos.length)%photos.length;setImage(photo,photos[storyIndex].image,photos[storyIndex].alt);count.textContent=`${storyIndex+1} / ${photos.length}`;}
-    previous.onclick=()=>show(storyIndex-1);next.onclick=()=>show(storyIndex+1);
-    gallery.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(storyIndex+(e.key==='ArrowRight'?1:-1));}};
+    let requestedIndex=storyIndex, requestId=0;
+    async function show(index, initial=false){
+      requestedIndex=(index+photos.length)%photos.length;
+      const target=requestedIndex, id=++requestId, item=photos[target];
+      if(!initial){
+        const preload=new Image();preload.src=getImageUrl(item.image);
+        try{await preload.decode();}catch{return;}
+        if(id!==requestId||!photo.isConnected)return;
+      }
+      gallery.querySelector('.story-gallery-outgoing')?.remove();
+      if(!initial&&storyIndex!==target&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const outgoing=photo.cloneNode();outgoing.className='story-gallery-outgoing';outgoing.alt='';outgoing.setAttribute('aria-hidden','true');gallery.insertBefore(outgoing,controls);
+        outgoing.animate([{opacity:1},{opacity:0}],{duration:360,easing:'cubic-bezier(.2,.7,.3,1)'}).finished.then(()=>outgoing.remove(),()=>outgoing.remove());
+      }
+      storyIndex=target;setImage(photo,item.image,item.alt);count.textContent=`${storyIndex+1} / ${photos.length}`;
+    }
+    previous.onclick=()=>show(requestedIndex-1);next.onclick=()=>show(requestedIndex+1);
+    gallery.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(requestedIndex+(e.key==='ArrowRight'?1:-1));}};
     let start=null;
     gallery.onpointerdown=e=>{if(e.target.closest('button'))return;start={x:e.clientX,y:e.clientY};};
     gallery.onpointercancel=()=>{start=null;};
     gallery.onpointerup=e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(storyIndex+(dx<0?1:-1));};
-    show(Math.min(storyIndex,photos.length-1));
+    show(Math.min(storyIndex,photos.length-1),true);
   }
 
   setText("#story .eyebrow", data.texts?.ourStudio);

@@ -219,7 +219,7 @@
     item.qty += delta; if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
     save(); renderCart();
   }
-  function openCart() { overlay.hidden = false; document.body.classList.add("cart-open"); $(".cart-drawer", overlay)?.focus(); }
+  function openCart() { overlay.inert = false; overlay.hidden = false; document.body.classList.add("cart-open"); $(".cart-drawer", overlay)?.focus(); }
   function closeCart() {
     if (buyNowBackup) {
       restoreBuyNowCart();
@@ -227,7 +227,7 @@
       if (checkoutOpen) checkoutOpen.hidden = false;
       if ($("#cartClear")) $("#cartClear").hidden = false;
     }
-    overlay.hidden = true; document.body.classList.remove("cart-open"); cartButton?.focus();
+    overlay.inert = true; overlay.hidden = true; document.body.classList.remove("cart-open"); cartButton?.focus();
   }
   cartButton?.addEventListener("click", openCart);
   overlay.addEventListener("click", e => { if (e.target.closest("[data-cart-close]")) closeCart(); });
