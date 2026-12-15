@@ -134,54 +134,6 @@
   "collections": [
     {
       "title": {
-        "pl": "Bukiety autorskie",
-        "en": "Signature bouquets"
-      },
-      "subtitle": {
-        "pl": "Ręcznie układane · od 190 zł",
-        "en": "Hand-arranged · from 190 zł"
-      },
-      "image": "/media/images.jpg",
-      "alt": {
-        "pl": "Autorska kompozycja kwiatowa",
-        "en": "Signature floral arrangement"
-      },
-      "url": "./collection.html?id=autorskie"
-    },
-    {
-      "title": {
-        "pl": "Chwila czułości",
-        "en": "A tender moment"
-      },
-      "subtitle": {
-        "pl": "Róże i sezonowe kwiaty",
-        "en": "Roses and seasonal flowers"
-      },
-      "image": "/media/seasonbouquet.png",
-      "alt": {
-        "pl": "Delikatny bukiet róż",
-        "en": "A delicate rose bouquet"
-      },
-      "url": "./collection.html?id=czulosc"
-    },
-    {
-      "title": {
-        "pl": "Kwiaty do domu",
-        "en": "Flowers for home"
-      },
-      "subtitle": {
-        "pl": "Kompozycje w wazonie",
-        "en": "Arrangements in a vase"
-      },
-      "image": "/media/flowerforhome.png",
-      "alt": {
-        "pl": "Kwiaty w wazonie",
-        "en": "Flowers in a vase"
-      },
-      "url": "./collection.html?id=dom"
-    },
-    {
-      "title": {
         "pl": "Walentynki",
         "en": "Valentine’s Day"
       },
@@ -193,7 +145,9 @@
         "pl": "Walentynki",
         "en": "Valentine’s Day"
       },
-      "url": "./collection.html?id=walentynki"
+      "url": "./collection.html?id=walentynki",
+      "id": "walentynki",
+      "image": ""
     },
     {
       "title": {
@@ -208,7 +162,9 @@
         "pl": "Dzień Kobiet",
         "en": "Women's Day"
       },
-      "url": "./collection.html?id=dzien-kobiet"
+      "url": "./collection.html?id=dzien-kobiet",
+      "id": "dzien-kobiet",
+      "image": ""
     },
     {
       "title": {
@@ -223,7 +179,9 @@
         "pl": "Urodziny",
         "en": "Birthdays"
       },
-      "url": "./collection.html?id=urodziny"
+      "url": "./collection.html?id=urodziny",
+      "id": "urodziny",
+      "image": ""
     },
     {
       "title": {
@@ -238,7 +196,9 @@
         "pl": "Ślub i rocznica",
         "en": "Weddings & anniversaries"
       },
-      "url": "./collection.html?id=slub-rocznica"
+      "url": "./collection.html?id=slub-rocznica",
+      "id": "slub-rocznica",
+      "image": ""
     },
     {
       "title": {
@@ -253,7 +213,9 @@
         "pl": "Kolekcja sezonowa",
         "en": "Seasonal collection"
       },
-      "url": "./collection.html?id=sezonowa"
+      "url": "./collection.html?id=sezonowa",
+      "id": "sezonowa",
+      "image": ""
     }
   ],
   "products": [
