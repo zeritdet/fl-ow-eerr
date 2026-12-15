@@ -65,6 +65,7 @@
       const url=new URL(API_URL);url.searchParams.set('orderId',id);url.searchParams.set('phone',phone);
       const response=await fetch(url,{headers:{Accept:'application/json'},cache:'no-store',referrerPolicy:'no-referrer',signal:abort.signal});const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.success||!data.order){setNotice(response.status===404||response.status===400?'notFound':'failed');return;}
+      window.GentAnalytics?.event("track_order",{});
       current={id,phone};currentOrder=data.order;setNotice(remember?(store(current)?'savedOk':'storage'):'');fields.remember.checked=false;render(currentOrder);
     }catch{setNotice('failed');}finally{clearTimeout(timer);setBusy(false);}
   }

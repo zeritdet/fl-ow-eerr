@@ -39,7 +39,7 @@
     }
   };
 
-  // Preserve the page-specific SEO title defined in HTML.
+  document.title = data.brand?.name || "Gent Flowers";
   const logo = data.brand?.logo || "./gent-flowers-logo.png";
   $$(".brand-logo").forEach(img => {
     img.src = getImageUrl(logo);
@@ -250,6 +250,7 @@
     if (currentView) grid.classList.add(currentView);
 
     updateCarousel();
+    window.GentAnalytics?.catalog();
   }
 
   renderProducts();
@@ -260,7 +261,7 @@
     $('#collectionOverview').hidden=!overview;
     $('.collection-hero').hidden=overview;
     $('#shop').hidden=overview;
-    if(overview){return;}
+    if(overview){document.title=lang==='en'?'Collections — Gent Flowers':'Kolekcje — Gent Flowers';return;}
     $('#collectionTitle').textContent=activeCollection?tr(activeCollection.title):(lang==='en'?'Collection not found':'Nie znaleziono kolekcji');
     $('#collectionDescription').textContent=activeCollection?tr(activeCollection.description||activeCollection.subtitle):(lang==='en'?'Choose a collection from the list.':'Wybierz kolekcję z listy.');
     const assigned=(data.products||[]).find(p=>p.availability!=='hidden'&&(p.collections||[]).includes(collectionId));
@@ -642,6 +643,7 @@
     closeZoom(false);
     modalConfig?.replaceChildren();
     const item = card._productData || {};
+    window.GentAnalytics?.ecommerce("view_item",[{product:item,qty:1}]);
     const available=!item.availability||item.availability==='available';
     if(modalAddButton){modalAddButton.disabled=!available;modalAddButton.textContent=available?addLabel():(lang==='en'?'Out of stock':'Brak w magazynie');}if(modalBuyNowButton)modalBuyNowButton.disabled=!available;
 

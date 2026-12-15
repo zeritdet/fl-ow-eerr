@@ -39,6 +39,7 @@
     node.textContent = message; node.classList.add("is-visible");
     clearTimeout(toast.timer); toast.timer = setTimeout(() => node.classList.remove("is-visible"), 1900);
   }
+  const ga = (name, lines=cart) => window.GentAnalytics?.ecommerce(name, lines);
   function add(product) {
     if (!product) return;
     if(product.availability && product.availability!=="available"){toast(text("Bukiet niedostępny", "Bouquet unavailable"));return;}
@@ -52,6 +53,7 @@
     if (existing) existing.qty += 1;
     else cart.push({ id: lineId, product: {...product, celofan:wrap, bouquetColor:color}, qty: 1 });
     save(); popCartCount(); renderCart();
+    ga("add_to_cart", [{product, qty:1}]);
     toast(text("Dodano do koszyka", "Added to cart"));
   }
   function buyNow(product) {
@@ -63,6 +65,7 @@
     cart = [{ id: `${productId(product)}::${wrap.id}::${color?.hex || "default"}`, product: {...product,celofan:wrap,bouquetColor:color}, qty: 1 }];
     if (confirmationPanel) confirmationPanel.hidden = true;
     save(); renderCart(); openCart();
+    ga("begin_checkout");
     if (checkoutForm) {
       checkoutForm.hidden = false;
       ensureTurnstile();
@@ -147,6 +150,7 @@
     else { if (searchInput) searchInput.value = ""; searchProducts(); }
   });
   searchInput?.addEventListener("input", searchProducts);
+  let searchTimer; searchInput?.addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{if(searchInput.value.trim())window.GentAnalytics?.event("catalog_search",{});},650);});
   $("#catalogSearchClear")?.addEventListener("click", () => { searchInput.value = ""; searchProducts(); searchInput.focus(); });
 
   // Cart drawer
@@ -201,7 +205,7 @@
       const minus = document.createElement("button"); minus.type = "button"; minus.textContent = "−"; minus.setAttribute("aria-label", text("Zmniejsz ilość", "Decrease quantity")); minus.addEventListener("click", () => changeQty(id, -1));
       const value = document.createElement("span"); value.className = "cart-quantity-value"; value.textContent = qty;
       const plus = document.createElement("button"); plus.type = "button"; plus.textContent = "+"; plus.setAttribute("aria-label", text("Zwiększ ilość", "Increase quantity")); plus.addEventListener("click", () => changeQty(id, 1));
-      const remove = document.createElement("button"); remove.type = "button"; remove.className = "cart-remove"; remove.textContent = text("Usuń", "Remove"); remove.addEventListener("click", () => { cart = cart.filter(x => x.id !== id); save(); renderCart(); });
+      const remove = document.createElement("button"); remove.type = "button"; remove.className = "cart-remove"; remove.textContent = text("Usuń", "Remove"); remove.addEventListener("click", () => { ga("remove_from_cart", [{product:p, qty}]); cart = cart.filter(x => x.id !== id); save(); renderCart(); });
       const options = document.createElement("div"); options.className = "cart-item-options";
       if (p.bouquetColor?.name) { const c = document.createElement("div"); c.textContent = `${text("Kolor bukietu", "Bouquet color")}: ${p.bouquetColor.name}`; options.append(c); }
       if (p.flowerCount) { const f = document.createElement("div"); f.textContent = `${text("Liczba kwiatów", "Number of flowers")}: ${p.flowerCount}`; options.append(f); }
@@ -216,10 +220,11 @@
   function changeQty(id, delta) {
     const item = cart.find(x => x.id === id); if (!item) return;
     if (delta > 0 && item.qty >= 50) return;
+    ga(delta>0?"add_to_cart":"remove_from_cart", [{product:item.product,qty:Math.abs(delta)}]);
     item.qty += delta; if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
     save(); renderCart();
   }
-  function openCart() { overlay.inert = false; overlay.hidden = false; document.body.classList.add("cart-open"); $(".cart-drawer", overlay)?.focus(); }
+  function openCart() { ga("view_cart"); overlay.inert = false; overlay.hidden = false; document.body.classList.add("cart-open"); $(".cart-drawer", overlay)?.focus(); }
   function closeCart() {
     if (buyNowBackup) {
       restoreBuyNowCart();
@@ -232,7 +237,7 @@
   cartButton?.addEventListener("click", openCart);
   overlay.addEventListener("click", e => { if (e.target.closest("[data-cart-close]")) closeCart(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) closeCart(); });
-  $("#cartClear")?.addEventListener("click", () => { cart = []; save(); renderCart(); });
+  $("#cartClear")?.addEventListener("click", () => { ga("remove_from_cart"); cart = []; save(); renderCart(); });
   const checkoutForm = $("#checkoutForm");
   const checkoutOpen = $("#cartCheckoutOpen");
   const checkoutMessage = $("#checkoutMessage");
@@ -307,6 +312,7 @@
   }
   checkoutOpen?.addEventListener("click", () => {
     if (!cart.length) return;
+    ga("begin_checkout");
     if (confirmationPanel) confirmationPanel.hidden = true;
     if (emptyNode) emptyNode.hidden = true;
     checkoutForm.hidden = false;
@@ -328,6 +334,7 @@
     if (!dateInput?.value) { monthSelect?.focus(); return; }
     const submit = $("#cartSubmitOrder");
     const formData = new FormData(checkoutForm);
+    const analyticsCart = cart.map(x=>({product:x.product,qty:x.qty}));
     const payload = {
       customer: {
         name: String(formData.get("name") || "").trim(),
@@ -362,6 +369,7 @@
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) throw new Error(result.error || text("Nie udało się wysłać zamówienia. Spróbuj ponownie.", "Could not submit the order. Please try again."));
+      window.GentAnalytics?.purchase(result.orderId, analyticsCart);
       // Keep only the latest order in this browser tab for immediate tracking.
       // Persistent storage is optional and managed on the tracking page.
       try {
