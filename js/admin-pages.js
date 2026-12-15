@@ -1,7 +1,7 @@
 (() => {
   const S=PageSchema, $=s=>document.querySelector(s), copy=x=>structuredClone(x);
   const storageKey='gent-pages-draft-v1';
-  let api, attachPhoto, content=null, base=null, sha='', selected='home', language='pl', busy=false;
+  let api, attachPhoto, onPublished, content=null, base=null, sha='', selected='home', language='pl', busy=false;
   const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const dirty=()=>content&&!equal(content,base);
   const message=text=>$('#pagesMessage').textContent=text;
@@ -41,8 +41,9 @@
     }
     if(selected==='about')renderStoryGallery(editor);
     if(selected==='shop')editor.append(node('p','Букеты, цены и наличие редактируются во вкладке «Каталог».','muted'));
-    if(selected==='home')renderCollections(editor);
-    if(selected!=='shared') {
+    if(selected==='home')editor.append(button('Управлять коллекциями',()=>{selected='collections';render();}));
+    if(selected==='collections')renderCollections(editor);
+    if(!['shared','collections'].includes(selected)) {
       const blocks=content.blocks[selected]||[], area=node('details',undefined,'page-editor-section');area.open=true;area.append(node('summary','Дополнительные блоки'),node('p','Появятся внизу выбранной страницы, перед подвалом. Порядок можно изменить.','muted'));
       blocks.forEach((block,i)=>{
         const card=node('article',undefined,'page-block');card.append(node('h4',`${i+1}. ${{text:'Текст',image:'Фотография',cta:'Текст с кнопкой'}[block.type]}`));
@@ -84,10 +85,23 @@
     const add=button('Добавить фото в карусель',()=>{photos.push({image:'',alt:{pl:'',en:''}});commit();render();$('#storyGalleryEditor .page-block:last-of-type')?.scrollIntoView({block:'nearest'});});add.disabled=photos.length>=20;section.append(add);editor.append(section);
   }
   function renderCollections(editor) {
-    // Collection links remain part of the existing catalog structure.
-    const section=node('details',undefined,'page-editor-section');section.append(node('summary','Карточки коллекций'),node('p','Фотографии, названия и ссылки трёх коллекций на главной.','muted'));
-    for(const f of S.fields.filter(f=>f.path.startsWith('collections.')))field(section,f,content.values[f.path],v=>content.values[f.path]=v);
-    editor.append(section);
+    const list=content.values.collections;
+    if(!Array.isArray(list)){editor.append(node('p','Обновите Worker и загрузите опубликованную версию, чтобы управлять коллекциями.'));return;}
+    const tools=node('div',undefined,'catalog-tools');
+    const add=button('Создать коллекцию',()=>{const id='collection-'+crypto.randomUUID();list.push({id,title:{pl:'',en:''},subtitle:{pl:'',en:''},alt:{pl:'',en:''},image:'',url:'./collection.html?id='+id});save();render();$('#pagesEditor details:last-of-type')?.scrollIntoView({block:'nearest'});});add.disabled=list.length>=50;tools.append(add);editor.append(tools);
+    editor.append(node('p','Первые три коллекции показываются на главной, все — на странице Kolekcje. Без собственной фотографии используется фото первого букета коллекции. Букеты добавляются через «Каталог → Редактировать → Коллекции». Сохраните изменения кнопкой «Опубликовать страницы».','muted'));
+    if(!list.length)editor.append(node('p','Коллекций пока нет. Создайте первую коллекцию.','muted'));
+    list.forEach((c,index)=>{
+      const card=node('details',undefined,'page-editor-section collection-editor');card.open=!c.title.pl||list.length===1;
+      const title=node('summary',c.title[language]||c.title.pl||'Новая коллекция');card.append(title);
+      const controls=node('div',undefined,'catalog-tools');
+      const move=offset=>{[list[index],list[index+offset]]=[list[index+offset],list[index]];save();render();};
+      const up=button('Выше',()=>move(-1)),down=button('Ниже',()=>move(1));up.disabled=index===0;down.disabled=index===list.length-1;
+      controls.append(up,down,button('Удалить коллекцию',()=>{if(confirm('Удалить коллекцию «'+(c.title.pl||'Без названия')+'»? После публикации её ссылки перестанут открываться. Букеты останутся в каталоге, фотографии — в медиатеке.')){list.splice(index,1);save();render();}}));card.append(controls);
+      for(const f of [{path:'title',label:'Название коллекции',type:'pair'},{path:'subtitle',label:'Подпись на карточке',type:'pair'},{path:'image',label:'Фотография коллекции',type:'image'},{path:'alt',label:'Описание фотографии',type:'pair'},{path:'description',label:'Описание',type:'pair'}])field(card,{...f,path:'collection-'+c.id+'-'+f.path},c[f.path],v=>{c[f.path]=v;if(f.path==='title')title.textContent=v[language]||v.pl||'Новая коллекция';});
+      card.append(button('Убрать фотографию',()=>{c.image='';save();render();}));
+      const link=node('a','Открыть коллекцию на сайте');link.href=c.url;link.target='_blank';link.rel='noopener';card.append(link);editor.append(card);
+    });
   }
   async function load() {
     if(busy)return;
@@ -113,14 +127,29 @@
         try {
           const result=await api('/api/admin/pages',{method:'PATCH',body:JSON.stringify({sha:latest.sha,content:merged})});
           if(!result.success||!result.sha)throw Error('Сохранение не подтверждено. Черновик сохранён; повторите публикацию для проверки.');
-          content=merged;base=copy(merged);sha=result.sha;localStorage.removeItem(storageKey);render();message('Страницы сохранены в GitHub. На сайте они появятся после завершения развёртывания Cloudflare Pages.');break;
+          content=merged;base=copy(merged);sha=result.sha;localStorage.removeItem(storageKey);onPublished?.(content.values.collections);render();message('Страницы сохранены в GitHub. На сайте они появятся после завершения развёртывания Cloudflare Pages.');break;
         } catch(e) {if(e.status!==409||attempt===2)throw e;}
       }
     }catch(e){message(e.message);}
     finally{busy=false;$('#pagesEditor').inert=false;$('#pagesNavigation').inert=false;$('#pagesLanguage').disabled=false;status();}
   }
+  async function migrateCollectionsDraft(){
+    if(Array.isArray(content.values.collections))return;
+    const latest=await api('/api/admin/pages');
+    if(!Array.isArray(latest.content?.values?.collections))throw Error('Обновите Worker для управления коллекциями. Черновик сохранён.');
+    const before=copy(latest.content.values.collections),after=copy(before);
+    for(const key of Object.keys(content.values).filter(k=>k.startsWith('collections.'))){
+      if(equal(content.values[key],base.values[key]))continue;
+      const [,index,field]=key.split('.');
+      if(!after[index]||!equal(before[index][field],base.values[key]))throw Error('Коллекции изменились с момента создания старого черновика. Сохраните нужный текст отдельно перед загрузкой опубликованной версии.');
+      after[index][field]=copy(content.values[key]);
+    }
+    for(const state of [base,content])for(const key of Object.keys(state.values))if(key.startsWith('collections.'))delete state.values[key];
+    base.values.collections=before;content.values.collections=after;
+    localStorage.setItem(storageKey,JSON.stringify({content,base,sha}));
+  }
   window.AdminPages={
-    init(options){api=options.api;attachPhoto=options.attachPhoto;$('#reloadPages').onclick=load;$('#publishPages').onclick=publish;$('#pagesLanguage').onchange=e=>{language=e.target.value;render();};window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});},
-    async open(){if(content)return;try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved?.content?.values&&saved?.content?.blocks&&saved?.base?.values&&saved?.base?.blocks&&saved.sha){({content,base,sha}=saved);render();message('Восстановлен черновик из этого браузера.');return;}}catch{message('Не удалось прочитать сохранённый черновик.');}await load();}
+    init(options){api=options.api;attachPhoto=options.attachPhoto;onPublished=options.onPublished;$('#reloadPages').onclick=load;$('#publishPages').onclick=publish;$('#pagesLanguage').onchange=e=>{language=e.target.value;render();};window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});},
+    async open(){if(content)return;try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved?.content?.values&&saved?.content?.blocks&&saved?.base?.values&&saved?.base?.blocks&&saved.sha){({content,base,sha}=saved);await migrateCollectionsDraft();render();message('Восстановлен черновик из этого браузера.');return;}}catch(e){message(e.message||'Не удалось прочитать сохранённый черновик.');return;}await load();}
   };
 })();

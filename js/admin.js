@@ -197,7 +197,7 @@
     if(!draft){try{if(restoreDraft(draftId)&&dirty){drawDraft();refreshSavedDrafts();catalogMsg('Восстановлен черновик из этого браузера.');return;}}catch(e){catalogMsg(e.message);return;}}
     busy=true;draftState();catalogMsg('Загрузка актуального каталога из GitHub…');
     try{
-      const d=await api('/api/admin/catalog');if(!Array.isArray(d.products)||!d.sha)throw Error('Некорректный ответ');
+      const d=await api('/api/admin/catalog');if(Array.isArray(d.collections))catalogCollections=d.collections;if(!Array.isArray(d.products)||!d.sha)throw Error('Некорректный ответ');
       const next=dirty?catalogEditing.merge(catalogBase,draft,d.products):clone(d.products);
       draft=next;catalogBase=clone(d.products);catalogSha=d.sha;dirty=!catalogEditing.equal(draft,catalogBase);
       if(persistDraft())catalogMsg('Каталог обновлён. Черновики автоматически сохраняются в этом браузере.');
@@ -287,7 +287,7 @@
     file.onchange=()=>upload(file.files[0]);box.ondragover=e=>{e.preventDefault();box.classList.add('dragging');};box.ondragleave=()=>box.classList.remove('dragging');box.ondrop=e=>{e.preventDefault();box.classList.remove('dragging');upload(e.dataTransfer.files[0]);};
   }
   attachPhoto(pf.elements.namedItem('image'));
-  AdminPages.init({api,attachPhoto});
+  AdminPages.init({api,attachPhoto,onPublished:collections=>{catalogCollections=collections;}});
   pd.addEventListener('cancel',e=>{if(uploading)e.preventDefault();});
 
   $('#exportDraft').onclick=()=>{if(!draft)return;const u=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='catalog-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
