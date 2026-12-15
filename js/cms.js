@@ -39,7 +39,7 @@
     }
   };
 
-  document.title = data.brand?.name || "Gent Flowers";
+  // Preserve the page-specific SEO title defined in HTML.
   const logo = data.brand?.logo || "./gent-flowers-logo.png";
   $$(".brand-logo").forEach(img => {
     img.src = getImageUrl(logo);
@@ -260,7 +260,7 @@
     $('#collectionOverview').hidden=!overview;
     $('.collection-hero').hidden=overview;
     $('#shop').hidden=overview;
-    if(overview){document.title=lang==='en'?'Collections — Gent Flowers':'Kolekcje — Gent Flowers';return;}
+    if(overview){return;}
     $('#collectionTitle').textContent=activeCollection?tr(activeCollection.title):(lang==='en'?'Collection not found':'Nie znaleziono kolekcji');
     $('#collectionDescription').textContent=activeCollection?tr(activeCollection.description||activeCollection.subtitle):(lang==='en'?'Choose a collection from the list.':'Wybierz kolekcję z listy.');
     const assigned=(data.products||[]).find(p=>p.availability!=='hidden'&&(p.collections||[]).includes(collectionId));
