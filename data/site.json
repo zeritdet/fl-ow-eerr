@@ -133,72 +133,25 @@
   ],
   "collections": [
     {
+      "id": "collection-07f4d1cf-1122-4413-8c94-cff4a7d26a9e",
       "title": {
-        "pl": "Walentynki",
-        "en": "Valentine’s Day"
+        "pl": "Kolekcja noworoczna",
+        "en": "New Year Collection"
       },
       "subtitle": {
-        "pl": "Romantyczne bukiety na dzień zakochanych.",
-        "en": "Romantic bouquets for Valentine’s Day."
+        "pl": "Powitaj Nowy Rok w wyjątkowym stylu.",
+        "en": "Welcome the New Year in style."
       },
       "alt": {
-        "pl": "Walentynki",
-        "en": "Valentine’s Day"
+        "pl": "Noworoczne bukiety i kompozycje kwiatowe – Gent Flowers Wrocław.",
+        "en": "Elegant New Year bouquet with red roses, white flowers and festive greenery – Gent Flowers Wrocław."
       },
-      "url": "./collection.html?id=walentynki",
-      "id": "walentynki",
-      "image": ""
-    },
-    {
-      "title": {
-        "pl": "Dzień Kobiet",
-        "en": "Women's Day"
-      },
-      "subtitle": {
-        "pl": "Kwiaty, które wyrażają wdzięczność i uznanie.",
-        "en": "Flowers to express gratitude and appreciation."
-      },
-      "alt": {
-        "pl": "Dzień Kobiet",
-        "en": "Women's Day"
-      },
-      "url": "./collection.html?id=dzien-kobiet",
-      "id": "dzien-kobiet",
-      "image": ""
-    },
-    {
-      "title": {
-        "pl": "Urodziny",
-        "en": "Birthdays"
-      },
-      "subtitle": {
-        "pl": "Kolorowe bukiety na urodziny i małe wielkie święta.",
-        "en": "Colourful bouquets for birthdays and special celebrations."
-      },
-      "alt": {
-        "pl": "Urodziny",
-        "en": "Birthdays"
-      },
-      "url": "./collection.html?id=urodziny",
-      "id": "urodziny",
-      "image": ""
-    },
-    {
-      "title": {
-        "pl": "Ślub i rocznica",
-        "en": "Weddings & anniversaries"
-      },
-      "subtitle": {
-        "pl": "Eleganckie kompozycje na wyjątkowe wspólne chwile.",
-        "en": "Elegant arrangements for your most meaningful moments."
-      },
-      "alt": {
-        "pl": "Ślub i rocznica",
-        "en": "Weddings & anniversaries"
-      },
-      "url": "./collection.html?id=slub-rocznica",
-      "id": "slub-rocznica",
-      "image": ""
+      "image": "/media/gf-be19aff2-0f9c-455a-b48a-fbd28fa7b249.webp",
+      "url": "./collection.html?id=collection-07f4d1cf-1122-4413-8c94-cff4a7d26a9e",
+      "description": {
+        "pl": "Powitaj Nowy Rok z Gent Flowers! Odkryj naszą wyjątkową kolekcję noworoczną, stworzoną z myślą o magicznych chwilach, eleganckich prezentach i niezapomnianych spotkaniach z bliskimi.\n\nWybierz bukiet, który podkreśli wyjątkowy charakter sylwestrowej nocy i pozwoli rozpocząć 2027 rok w pięknym stylu.\n\nZamów online z dostawą na terenie Wrocławia.",
+        "en": "Celebrate the New Year with Gent Flowers! Discover our exclusive New Year collection, created for magical moments, elegant gifts and unforgettable celebrations with your loved ones.\n\nChoose the perfect bouquet to capture the festive spirit of New Year's Eve and welcome 2027 in style.\n\nOrder online with flower delivery throughout Wrocław."
+      }
     },
     {
       "title": {
