@@ -431,6 +431,11 @@
           },
           "hex": "#f5f1e9"
         }
+      ],
+      "product_key": "Winter vibe",
+      "availability": "available",
+      "collections": [
+        "collection-07f4d1cf-1122-4413-8c94-cff4a7d26a9e"
       ]
     },
     {
@@ -673,9 +678,7 @@
           "image": "/media/gf-ec5cefc2-8cd4-4c59-8a62-8f26a8227a56.webp"
         }
       ],
-      "collections": [
-        "collection-07f4d1cf-1122-4413-8c94-cff4a7d26a9e"
-      ]
+      "collections": []
     }
   ],
   "story": {
