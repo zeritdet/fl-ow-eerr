@@ -19,6 +19,7 @@
   turnstileReady();
   const labels = { NEW:"Новый", CONFIRMED:"Подтверждён", PREPARING:"Готовится", DELIVERING:"В доставке", COMPLETED:"Выполнен", CANCELLED:"Отменён" };
   async function api(path, options = {}) {
+    if(options.method==='PATCH'&&['/api/admin/catalog','/api/admin/pages'].includes(path))options={...options,body:JSON.stringify({...JSON.parse(options.body),editorName:AdminHistory.name()})};
     const response = await fetch(API + path, { ...options, credentials:"include", headers:{ "Content-Type":"application/json", ...(options.headers||{}) } });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) { const error = new Error(data.error || "Błąd połączenia z serwerem."); error.status = response.status; throw error; }
@@ -34,15 +35,16 @@
     return d.toISOString().slice(0,10);
   }
   function setView(next) {
-    if (!['overview','orders','delivery','catalog','pages','clients','analytics','finance','backup'].includes(next)) return;
+    if (!['overview','orders','delivery','catalog','pages','clients','analytics','finance','backup','history'].includes(next)) return;
     view = next;
-    const titles = {overview:'Обзор',orders:'Заказы',delivery:'Доставка',catalog:'Каталог',pages:'Страницы',clients:'Клиенты',analytics:'Аналитика продаж',finance:'Финансы',backup:'Резервные копии'};
+    const titles = {overview:'Обзор',orders:'Заказы',delivery:'Доставка',catalog:'Каталог',pages:'Страницы',clients:'Клиенты',analytics:'Аналитика продаж',finance:'Финансы',backup:'Резервные копии',history:'История изменений'};
     $('#viewTitle').textContent = titles[next];
     for (const key of Object.keys(titles)) $('#'+key+'Panel').hidden = key !== next;
     document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===next;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
     render();
     if(next==='catalog'&&!draft&&!busy) reloadDraft();
     if(next==='pages') AdminPages.open();
+    if(next==='history') AdminHistory.load();
     if(next==='clients'||next==='analytics') loadReports();
     if(next==='finance') loadFinance();
   }
@@ -82,7 +84,7 @@
     const q = $('#orderSearch').value.trim().toLowerCase(), date = $('#deliveryDate').value;
     const digits = q.replace(/\D/g,'');
     const visible = orders.filter(o => (filter === "ARCHIVE" ? !!o.archived_at : !o.archived_at && (filter === "ALL" || (filter === "IN_PROGRESS" ? ["CONFIRMED","PREPARING","DELIVERING"].includes(o.status) : o.status === filter))) && (!date || o.delivery_date===date) && (!q || [o.id,o.customer_name,o.customer_phone].some(v=>String(v||'').toLowerCase().includes(q)) || (digits.length>=3 && /^[+\d\s()-]+$/.test(q) && String(o.customer_phone||'').replace(/\D/g,'').includes(digits))));
-    $("#count").textContent = view === "pages" ? "Тексты, фотографии и блоки страниц" : view === "finance" ? "Себестоимость и расходы" : view === "clients" ? "История покупателей" : view === "analytics" ? "Показатели по заказам" : view === "backup" ? "Защита данных магазина" : view === "orders" ? `Всего заказов: ${orders.length} · Показано: ${visible.length}` : view === "catalog" ? "Управление ассортиментом и публикацией" : view === "delivery" ? "Активные доставки · время Варшавы" : `Всего заказов: ${orders.length}`;
+    $("#count").textContent = view === "history" ? "Опубликованные изменения товаров и страниц" : view === "pages" ? "Тексты, фотографии и блоки страниц" : view === "finance" ? "Себестоимость и расходы" : view === "clients" ? "История покупателей" : view === "analytics" ? "Показатели по заказам" : view === "backup" ? "Защита данных магазина" : view === "orders" ? `Всего заказов: ${orders.length} · Показано: ${visible.length}` : view === "catalog" ? "Управление ассортиментом и публикацией" : view === "delivery" ? "Активные доставки · время Варшавы" : `Всего заказов: ${orders.length}`;
     $("#orders").innerHTML = visible.length ? visible.map(o => `<article class="order" data-status="${esc(o.status)}"><div class="order-top"><div><h2>${esc(o.id)}</h2><div class="muted">${esc(o.ordered_at || o.created_at || "")}</div></div><div class="order-summary"><span class="status-chip">${esc(labels[o.status]||o.status)}</span><strong>${Number(o.total).toFixed(2)} zł</strong></div></div><div class="order-grid"><p><b>Клиент:</b> ${esc(o.customer_name)}<br><b>Телефон:</b> <a href="tel:${esc(o.customer_phone)}">${esc(o.customer_phone)}</a></p><p><b>Адрес:</b> ${esc(o.customer_address)}<br><b>Доставка:</b> ${esc(o.delivery_date)} · ${esc(o.delivery_time)}</p></div><p class="muted">Источник: ${esc(sourceNames[o.source]||o.source||"Сайт")}</p><b>Товары:</b><ul>${(o.items || []).map(i => `<li>${esc(i.name)} — ${Number(i.quantity)} × ${Number(i.price).toFixed(2)} zł</li>`).join("")}</ul>${o.notes ? `<p><b>Комментарий:</b> ${esc(o.notes)}</p>` : ""}<div class="order-bottom"><label class="status-label">Статус<select class="status" ${o.archived_at?"disabled":""} data-id="${esc(o.id)}">${Object.entries(labels).map(([v,l]) => `<option value="${v}" ${o.status === v ? "selected" : ""}>${l}</option>`).join("")}</select></label><div class="order-actions"><button class="secondary history-toggle" data-id="${esc(o.id)}">История статусов</button>${o.archived_at?"":`<button class="secondary edit-order" data-id="${esc(o.id)}">Редактировать</button>`}<button class="secondary archive-order" data-id="${esc(o.id)}" type="button">${o.archived_at?"Восстановить":"В архив"}</button><button class="danger delete-order" data-id="${esc(o.id)}" type="button">Удалить заказ</button></div></div><div class="history" id="history-${esc(o.id)}" hidden></div></article>`).join("") : '<div class="panel">Заказов в этой категории пока нет.</div>';
   }
   async function load() { $("#notice").textContent = "Загружаем заказы…"; const data = await api("/api/admin/orders"); orders = data.orders || []; render(); $("#notice").textContent = ""; await loadCatalog(); if(view==='clients'||view==='analytics') await loadReports(); if(view==='finance') await loadFinance(); }
@@ -174,12 +176,12 @@
     draft.forEach((p,i)=>{const card=document.createElement('article');card.className='admin-product catalog-card';
       const img=document.createElement('img'); if(/^\/(media|assets\/images)\//.test(p.image||'')&&!p.image.startsWith('//'))img.src=photoPreviews.get(p.image)||p.image;img.alt='';card.append(img);
       const info=document.createElement('div'); const title=document.createElement('strong');title.textContent=p.name?.pl||'Без названия';const sub=document.createElement('span');sub.textContent=(catalogEditing.issue(p)?'Черновик: '+catalogEditing.issue(p)+' · ':'')+(p.name?.en||'')+' · '+p.price+' zł · '+({available:'В наличии',out:'Нет в наличии',hidden:'Скрыт'}[p.availability||'available']||'Неизвестно');info.append(title,sub);card.append(info);
-      const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Редактировать';edit.disabled=busy;edit.onclick=()=>openProduct(i);card.append(edit);
+      const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Редактировать';edit.disabled=busy;edit.onclick=()=>openProduct(i);card.append(edit);catalogTools.decorate(card,p);
       if(!catalogEditing.equal(p,catalogBase?.find(old=>catalogEditing.key(old)===catalogEditing.key(p)))){
         const reset=document.createElement('button');reset.type='button';reset.className='secondary';reset.style.gridColumn='2 / -1';reset.textContent='Отменить мои изменения';reset.disabled=busy;reset.onclick=()=>resetProduct(p);card.append(reset);
       }
       node.append(card);
-    });if(!draft.length)node.textContent='Каталог пуст.';draftState();
+    });if(!draft.length)node.textContent='Каталог пуст.';draftState();catalogTools.refresh();
   }
   async function resetProduct(product){
     if(busy||!confirm('Отменить ваши изменения только этого букета и взять опубликованную версию?'))return;
@@ -287,7 +289,10 @@
     file.onchange=()=>upload(file.files[0]);box.ondragover=e=>{e.preventDefault();box.classList.add('dragging');};box.ondragleave=()=>box.classList.remove('dragging');box.ondrop=e=>{e.preventDefault();box.classList.remove('dragging');upload(e.dataTransfer.files[0]);};
   }
   attachPhoto(pf.elements.namedItem('image'));
-  AdminPages.init({api,attachPhoto,onPublished:collections=>{catalogCollections=collections;}});
+  AdminHistory.init(api);
+  const catalogTools=AdminCatalogTools.init({get:()=>({products:draft,collections:catalogCollections,busy:busy||uploading}),message:catalogMsg,image:path=>photoPreviews.get(path),open:openProduct,redraw:drawDraft,ensure:async()=>{if(!draft)await reloadDraft();},change:products=>{draft=products;dirty=!catalogEditing.equal(draft,catalogBase);persistDraft();drawDraft();}});
+  AdminPages.init({api,attachPhoto,onMembers:id=>{if(!(catalogCollections||[]).some(c=>GentCollections.key(c)===id)){$('#pagesMessage').textContent='Сначала опубликуйте новую коллекцию, затем добавьте в неё букеты.';$('#pagesMessage').scrollIntoView({block:'center'});return;}catalogTools.openMembers(id);},onPublished:collections=>{catalogCollections=collections;}});
+  AdminPreview.init({api,snapshot:async()=>{if(!draft)await reloadDraft();await AdminPages.open();const latest=await api('/api/admin/site');let site=latest.site;if(draft){const merged=catalogEditing.merge(catalogBase,draft,site.products);site.products=merged;}site=AdminPages.preview(site);return {site,images:Object.fromEntries(photoPreviews)};}});
   pd.addEventListener('cancel',e=>{if(uploading)e.preventDefault();});
 
   $('#exportDraft').onclick=()=>{if(!draft)return;const u=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='catalog-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};

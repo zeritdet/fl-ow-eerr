@@ -16,8 +16,9 @@
   const getImageUrl = value => {
     if (!value) return "";
     const path = String(value).trim();
+    if(window.GentPreviewImages?.[path])return window.GentPreviewImages[path];
     if (/^(https?:|data:|blob:)/i.test(path)) return path;
-    return new URL(path.replace(/^\/+/, ""), new URL("./", window.location.href)).href;
+    return new URL(path.replace(/^\/+/, ""), new URL("./", document.baseURI)).href;
   };
 
   const el = (tag, cls, text) => {
@@ -116,7 +117,7 @@
   });
 
   const isCollectionPage=document.body.classList.contains("page-collection");
-  const collectionId=new URLSearchParams(location.search).get("id");
+  const collectionId=new URLSearchParams(window.GentPreviewSearch??location.search).get("id");
   const activeCollection=(data.collections||[]).find(c=>GentCollections.key(c)===collectionId);
   const collectionRoot = $(".collections");
   function renderCollections() {

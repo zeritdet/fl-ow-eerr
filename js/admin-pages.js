@@ -1,7 +1,7 @@
 (() => {
   const S=PageSchema, $=s=>document.querySelector(s), copy=x=>structuredClone(x);
   const storageKey='gent-pages-draft-v1';
-  let api, attachPhoto, onPublished, content=null, base=null, sha='', selected='home', language='pl', busy=false;
+  let api, attachPhoto, onPublished, onMembers, content=null, base=null, sha='', selected='home', language='pl', busy=false;
   const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const dirty=()=>content&&!equal(content,base);
   const message=text=>$('#pagesMessage').textContent=text;
@@ -97,7 +97,7 @@
       const controls=node('div',undefined,'catalog-tools');
       const move=offset=>{[list[index],list[index+offset]]=[list[index+offset],list[index]];save();render();};
       const up=button('Выше',()=>move(-1)),down=button('Ниже',()=>move(1));up.disabled=index===0;down.disabled=index===list.length-1;
-      controls.append(up,down,button('Удалить коллекцию',()=>{if(confirm('Удалить коллекцию «'+(c.title.pl||'Без названия')+'»? После публикации её ссылки перестанут открываться. Букеты останутся в каталоге, фотографии — в медиатеке.')){list.splice(index,1);save();render();}}));card.append(controls);
+      controls.append(button('Букеты коллекции',()=>onMembers(c.id)),up,down,button('Удалить коллекцию',()=>{if(confirm('Удалить коллекцию «'+(c.title.pl||'Без названия')+'»? После публикации её ссылки перестанут открываться. Букеты останутся в каталоге, фотографии — в медиатеке.')){list.splice(index,1);save();render();}}));card.append(controls);
       for(const f of [{path:'title',label:'Название коллекции',type:'pair'},{path:'subtitle',label:'Подпись на карточке',type:'pair'},{path:'image',label:'Фотография коллекции',type:'image'},{path:'alt',label:'Описание фотографии',type:'pair'},{path:'description',label:'Описание',type:'pair'}])field(card,{...f,path:'collection-'+c.id+'-'+f.path},c[f.path],v=>{c[f.path]=v;if(f.path==='title')title.textContent=v[language]||v.pl||'Новая коллекция';});
       card.append(button('Убрать фотографию',()=>{c.image='';save();render();}));
       const link=node('a','Открыть коллекцию на сайте');link.href=c.url;link.target='_blank';link.rel='noopener';card.append(link);editor.append(card);
@@ -149,7 +149,8 @@
     localStorage.setItem(storageKey,JSON.stringify({content,base,sha}));
   }
   window.AdminPages={
-    init(options){api=options.api;attachPhoto=options.attachPhoto;onPublished=options.onPublished;$('#reloadPages').onclick=load;$('#publishPages').onclick=publish;$('#pagesLanguage').onchange=e=>{language=e.target.value;render();};window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});},
+    preview(site){const result=copy(site);if(!content)return result;for(const [path,value] of Object.entries(content.values))if(!equal(value,base.values[path]))PageSchema.set(result,path,copy(value));result.page_blocks={...(result.page_blocks||{})};for(const [id,blocks] of Object.entries(content.blocks))if(!equal(blocks,base.blocks[id]))result.page_blocks[id]=copy(blocks);return result;},
+    init(options){api=options.api;attachPhoto=options.attachPhoto;onPublished=options.onPublished;onMembers=options.onMembers;$('#reloadPages').onclick=load;$('#publishPages').onclick=publish;$('#pagesLanguage').onchange=e=>{language=e.target.value;render();};window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue='';}});},
     async open(){if(content)return;try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved?.content?.values&&saved?.content?.blocks&&saved?.base?.values&&saved?.base?.blocks&&saved.sha){({content,base,sha}=saved);await migrateCollectionsDraft();render();message('Восстановлен черновик из этого браузера.');return;}}catch(e){message(e.message||'Не удалось прочитать сохранённый черновик.');return;}await load();}
   };
 })();
