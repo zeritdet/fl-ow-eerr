@@ -326,7 +326,7 @@ body.page-collection .back-collections {display:inline-flex;align-items:center;m
 @media (scripting:enabled) {
   #shop:not(:has(.gf-filters))>.section-head {padding-block-end:94px}
   @media(max-width:700px) {
-    #shop:not(:has(.gf-filters))>.section-head {padding-block-end:155px}
+    #shop:not(:has(.gf-filters))>.section-head {padding-block-end:118px}
   }
 }
 
@@ -344,3 +344,63 @@ body .product .product-quick-actions .quick[data-added]::after {font-size:13px}
 body .cart-drawer :is(.cart-submit-order,.cart-checkout-open,.cart-copy-order),
 #productModal .gf-product-actions .button {min-height:44px;padding:10px 12px;font-size:14px}
 
+
+/* Phone layout: keep controls reachable without occupying both screen edges. */
+@media (max-width:700px) {
+  html {scroll-padding-top:12px;scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  body.gf-mobile-enabled {padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  body .nav {position:relative;top:auto;padding:4px 8px;gap:0 8px;margin:4px 0 12px}
+  body .nav .links {margin-top:0}
+  body .nav .brand-logo {width:min(116px,100%)}
+  body .nav.is-scrolled::before, body .nav.is-scrolled>.brand {transform:none;backdrop-filter:none}
+  body .topline {padding-block:0;letter-spacing:0}
+  body :is(.language,.languages,.view-controls) {padding:2px}
+  body :is(.language,.languages,.view-controls) button {font-size:13px}
+  body .gf-mobile-nav {padding-block:4px calc(4px + env(safe-area-inset-bottom))}
+  body .gf-mobile-nav :is(a,button) {min-height:48px;gap:3px}
+  body .gf-mobile-nav svg {width:20px;height:20px}
+  body .section {padding:20px 16px;margin-bottom:12px}
+  body .section-head:has(.view-controls) {gap:4px;margin-bottom:12px}
+  body .section-head p {font-size:13px}
+  body .view-controls {margin-top:8px}
+  body .gf-filters {display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding:8px 12px 4px;margin-bottom:16px;font-size:13px}
+  body .gf-filters label:first-child {flex:1 1 60%;min-width:0}
+  body .gf-filters label select,body .checkout-form label :is(input:not([type=hidden]),select),body .tracking-card form input:not([type=checkbox]) {min-height:44px;padding:8px 12px}
+  body .checkout-form {gap:8px}
+  body .checkout-form label textarea {min-height:72px;padding:8px 12px}
+  body .gf-filters #gfResults {order:1;margin-left:auto;font-size:12px}
+  body .gf-filters .gf-check {order:2;flex:1 0 42%}
+  body .product .product-sub {min-height:0}
+  body .product .product-info {padding:12px 0}
+  body .product-description {line-height:1.55}
+  body .hero {padding:20px 20px 12px;margin-bottom:12px}
+  body .hero h1 {text-wrap:balance;font-size:clamp(32px,8.6vw,38px);margin:8px 0}
+  body .hero p {font-size:14px;line-height:1.55;margin-bottom:12px}
+  body .hero .button {min-height:44px;padding:10px 16px;font-size:14px}
+  body .hero-image {height:clamp(156px,43vw,200px);margin:8px auto 0}
+  #productModal .modal-image {max-height:clamp(144px,27svh,240px);min-height:0}
+  #productModal .modal-copy h2 {font-size:28px;margin:8px 0}
+  #productModal .modal-copy p {line-height:1.5;margin-bottom:12px}
+  #modalConfig :is(.celofan-picker,.flower-quantity-picker) {padding:12px 0}
+  #modalConfig :is(.celofan-option,.flower-quantity-option) {min-height:52px;padding:6px 4px}
+  .gf-product-actions {padding-block:8px calc(8px + env(safe-area-inset-bottom))}
+  #productModal .modal-price {font-size:20px}
+  body .cart-drawer {padding-block:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom))}
+  body .cart-drawer-head h2 {font-size:24px;margin-top:4px}
+  body .cart-item {padding-block:12px}
+  body .cart-footer p {font-size:13px}
+  body .store-toast.ui-added {top:calc(12px + env(safe-area-inset-top))}
+  body .tracking-card {padding:20px 16px}
+  body .tracking-card h1 {font-size:30px}
+  body .tracking-shell {padding-top:16px}
+  body .story-copy {padding:20px 8px 4px}
+  body .collections:has(>.collection:nth-child(2):last-child) .collection:first-child {height:208px}
+  body .collections .collection:has(>img[hidden]),#collectionOverview .collection:has(>img[hidden]) {height:144px}
+  #collectionOverview .collections:empty {min-height:364px}
+}
+@media(max-width:359px) {
+  body .shell {padding-inline:8px}
+  body .nav .tools {gap:4px}
+  body .nav .links {gap:0}
+  body .section {padding-inline:12px}
+}
