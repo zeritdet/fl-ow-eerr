@@ -88,7 +88,7 @@
   },
   "hero": {
     "eyebrow": "First Date?)",
-    "image": "/media/tulip.png",
+    "image": "/media/gf-5a308fd8-3f20-4551-a0e6-7ab39d5b5ba2.webp",
     "image_alt": {
       "pl": "Delikatny bukiet różowych kwiatów",
       "en": "A delicate bouquet of pink flowers"
@@ -168,7 +168,7 @@
       },
       "url": "./collection.html?id=sezonowa",
       "id": "sezonowa",
-      "image": ""
+      "image": "/media/gf-97d0d248-082e-46fa-80bf-e3b536d10e69.webp"
     }
   ],
   "products": [
@@ -789,7 +789,7 @@
     },
     "privacy": {
       "copy0": "Gent Flowers / Polityka prywatności",
-      "copy1": "POLITYKA PRYWATNOŚCI — GENT FLOWERS",
+      "copy1": "POLITYKA PRYWATNOŚCI",
       "copy2": "Data ostatniej aktualizacji: 14.11.2026 r.",
       "copy3": "§1. Informacje ogólne",
       "copy4": "Niniejsza Polityka Prywatności określa zasady przetwarzania danych osobowych użytkowników strony internetowej Gent Flowers, prowadzącej sprzedaż kwiatów i bukietów z dostawą na terenie Wrocławia.",
