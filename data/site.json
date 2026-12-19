@@ -215,8 +215,8 @@
         "en": "A bouquet of pink peon roses in soft blush tones"
       },
       "badge": {
-        "pl": "Bestseller",
-        "en": "Bestseller"
+        "pl": "-15%",
+        "en": "-15%"
       },
       "palette": [
         {
@@ -251,7 +251,10 @@
           "hex": "#f5f1e9",
           "image": "/media/Букет із білих садових троянд у мереживному пакуванні.png"
         }
-      ]
+      ],
+      "product_key": "Różowa chmurka",
+      "availability": "available",
+      "collections": []
     },
     {
       "name": {
@@ -322,7 +325,12 @@
         }
       ],
       "product_key": "Cicha delikatność",
-      "availability": "available"
+      "availability": "available",
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
+      },
+      "collections": []
     },
     {
       "name": {
@@ -367,8 +375,8 @@
         "en": "White tulips"
       },
       "badge": {
-        "pl": "Nowość",
-        "en": "New"
+        "pl": "-15%",
+        "en": "-15%"
       },
       "palette": [
         {
@@ -394,7 +402,8 @@
         }
       ],
       "product_key": "Pierwszy pocałunek",
-      "availability": "available"
+      "availability": "available",
+      "collections": []
     },
     {
       "name": {
@@ -436,7 +445,11 @@
       "availability": "available",
       "collections": [
         "collection-07f4d1cf-1122-4413-8c94-cff4a7d26a9e"
-      ]
+      ],
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
+      }
     },
     {
       "name": {
@@ -507,7 +520,12 @@
         }
       ],
       "product_key": "Student Classic",
-      "availability": "available"
+      "availability": "available",
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
+      },
+      "collections": []
     },
     {
       "name": {
@@ -570,7 +588,12 @@
         }
       ],
       "product_key": "Urocza randka",
-      "availability": "available"
+      "availability": "available",
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
+      },
+      "collections": []
     },
     {
       "name": {
@@ -602,7 +625,12 @@
         }
       ],
       "product_key": "Pink Harmony — Bukiet różowych goździków i białej gipsówki",
-      "availability": "available"
+      "availability": "available",
+      "badge": {
+        "pl": "-15%",
+        "en": "-15%"
+      },
+      "collections": []
     },
     {
       "currency": "zł",
@@ -627,8 +655,8 @@
       "price": 95,
       "image": "/media/gf-8210bb08-3536-4f15-8bac-5a617a1773fa.webp",
       "badge": {
-        "pl": "Nowość",
-        "en": "New"
+        "pl": "-15%",
+        "en": "-15%"
       },
       "quantity_variants": [
         {
@@ -681,6 +709,89 @@
       "collections": [
         "collection-07f4d1cf-1122-4413-8c94-cff4a7d26a9e"
       ]
+    },
+    {
+      "name": {
+        "pl": "Różowa chmurka — kopia 1",
+        "en": "Pink cloud — copy 1"
+      },
+      "subtitle": {
+        "pl": "Róże piwoniowe · 10 szt.",
+        "en": "Peony roses · 10 stemp."
+      },
+      "description": {
+        "pl": "Bukiet róż piwoniowych o miękkich, pudrowych odcieniach. \nRozmiar: 40 sm",
+        "en": "A hand-tied bouquet of peonies and roses in soft blush tones.\nSize: 40 sm"
+      },
+      "price": 85,
+      "quantity_variants": [
+        {
+          "count": 10,
+          "price": 85
+        },
+        {
+          "count": 20,
+          "price": 120
+        },
+        {
+          "count": 30,
+          "price": 160
+        },
+        {
+          "count": 60,
+          "price": 250
+        },
+        {
+          "count": 101,
+          "price": 550
+        }
+      ],
+      "currency": "zł",
+      "image": "/media/Розкішний букет рожевих садових троянд.png",
+      "alt": {
+        "pl": "Bukiet różowych róż piwoniowych w pudrowych odcieniach",
+        "en": "A bouquet of pink peon roses in soft blush tones"
+      },
+      "badge": {
+        "pl": "Bestseller",
+        "en": "Bestseller"
+      },
+      "palette": [
+        {
+          "name": {
+            "pl": "Różowy",
+            "en": "Pink"
+          },
+          "hex": "#d993a2",
+          "image": "/media/Розкішний букет рожевих садових троянд-1.png"
+        },
+        {
+          "name": {
+            "pl": "Kremowy",
+            "en": "Cream"
+          },
+          "hex": "#e9d8bd",
+          "image": "/media/Букет із десяти кремових троянд.png"
+        },
+        {
+          "name": {
+            "pl": "Brzoskwiniowy",
+            "en": "Peach"
+          },
+          "hex": "#efb9a2",
+          "image": "/media/Персиковий букет садових троянд-1.png"
+        },
+        {
+          "name": {
+            "pl": "Biały",
+            "en": "White"
+          },
+          "hex": "#f5f1e9",
+          "image": "/media/Букет із білих садових троянд у мереживному пакуванні.png"
+        }
+      ],
+      "product_key": "418d6619-6f77-4cc7-88c5-6e80b8e67a8b",
+      "availability": "hidden"
     }
   ],
   "story": {
