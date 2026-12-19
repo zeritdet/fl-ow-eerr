@@ -26,7 +26,7 @@
     if (cartButton) cartButton.setAttribute("aria-label", `${text("Koszyk", "Cart")}: ${count}`);
   }
   function popCartCount() {
-    if (!countNode || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!countNode || !document.documentElement.classList.contains('motion-ready')) return;
     countNode.classList.remove("pop");
     // Force a style flush so repeated additions restart the short animation.
     void countNode.offsetWidth;
@@ -72,7 +72,7 @@
       ensureTurnstile();
       if (checkoutOpen) checkoutOpen.hidden = true;
       if ($("#cartClear")) $("#cartClear").hidden = true;
-      checkoutForm.elements.name.focus();
+      checkoutForm.elements.name.focus({preventScroll:true});
     }
   }
   function restoreBuyNowCart() {
@@ -198,7 +198,7 @@
     itemsNode.replaceChildren();
     cart.forEach(({product:p, qty, id}) => {
       const row = document.createElement("article"); row.className = "cart-item"; row.dataset.line = id;
-      const img = document.createElement("img"); img.className = "cart-item-image"; img.src = p.image?.startsWith("/") ? `.${p.image}` : p.image; img.alt = p.alt?.[lang()] || p.alt?.pl || "";
+      const img = document.createElement("img"); img.className = "cart-item-image"; const photo = window.GentPreviews?.[p.image] || p.image; img.src = photo?.startsWith("/") ? "." + photo : photo; img.alt = p.alt?.[lang()] || p.alt?.pl || "";
       const body = document.createElement("div"); body.className = "cart-item-body";
       const name = document.createElement("div"); name.className = "cart-item-name"; name.textContent = p.name?.[lang()] || p.name?.pl || "";
       const sub = document.createElement("div"); sub.className = "cart-item-sub"; sub.textContent = p.subtitle?.[lang()] || p.subtitle?.pl || "";
@@ -227,7 +227,15 @@
     item.qty += delta; if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
     save(); renderCart();
   }
-  function openCart() { ga("view_cart"); overlay.inert = false; overlay.hidden = false; document.body.classList.add("cart-open"); $(".cart-drawer", overlay)?.focus(); }
+  let cartTrigger;
+  function openCart() {
+    ga("view_cart");
+    cartTrigger = document.activeElement === $("#gfMobileCart") ? $("#gfMobileCart") : cartButton;
+    document.body.classList.add("cart-open");
+    overlay.inert = false;
+    overlay.hidden = false;
+    cartDrawer.focus({preventScroll:true});
+  }
   function closeCart() {
     if (buyNowBackup) {
       restoreBuyNowCart();
@@ -235,7 +243,7 @@
       if (checkoutOpen) checkoutOpen.hidden = false;
       if ($("#cartClear")) $("#cartClear").hidden = false;
     }
-    overlay.inert = true; overlay.hidden = true; document.body.classList.remove("cart-open"); cartButton?.focus();
+    overlay.inert = true; overlay.hidden = true; document.body.classList.remove("cart-open"); cartTrigger?.focus({preventScroll:true});
   }
   cartButton?.addEventListener("click", openCart);
   overlay.addEventListener("click", e => { if (e.target.closest("[data-cart-close]")) closeCart(); });

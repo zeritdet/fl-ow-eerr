@@ -31,11 +31,12 @@
     const node = $(selector);
     if (node) node.textContent = tr(value);
   };
+  const preview = path => window.GentPreviewImages?.[path] ? path : window.GentPreviews?.[path] || path;
   const setImage = (node, src, alt) => {
     if (node) {
       node.hidden = !src;
       if (!src) { node.removeAttribute('src'); return; }
-      node.src = getImageUrl(src);
+      node.src = getImageUrl(preview(src));
       node.alt = tr(alt);
     }
   };
@@ -43,7 +44,7 @@
   document.title = data.brand?.name || "Gent Flowers";
   const logo = data.brand?.logo || "./gent-flowers-logo.png";
   $$(".brand-logo").forEach(img => {
-    img.src = getImageUrl(logo);
+    img.src = getImageUrl(preview(logo));
     img.alt = data.brand?.name || "Gent Flowers";
   });
 
@@ -137,7 +138,6 @@
       collectionRoot.append(a);
     });
   }
-  renderCollections();
 
   setText("#collections .section-head .eyebrow", data.texts?.findOccasion);
   setText("#collections h2", data.texts?.collectionsTitle);
@@ -182,6 +182,8 @@
 
     const photo = el("div", "product-photo");
     const img = el("img");
+    img.decoding = 'async';
+    if (index >= 4) img.loading = 'lazy';
     setImage(img, item.image, item.alt);
     photo.append(img);
 
@@ -241,12 +243,13 @@
         ? "view-list"
         : "";
 
-    grid.replaceChildren();
+    const cards = document.createDocumentFragment();
 
     (data.products || []).filter(item=>item.availability!=="hidden" && (!isCollectionPage || (activeCollection && (item.collections||[]).includes(collectionId)))).forEach((item, i) => {
-      grid.append(productCard(item, i));
+      cards.append(productCard(item, i));
     });
 
+    grid.replaceChildren(cards);
     grid.classList.remove("view-list", "view-carousel");
     if (currentView) grid.classList.add(currentView);
 
@@ -254,7 +257,6 @@
     window.GentAnalytics?.catalog();
   }
 
-  renderProducts();
 
   function renderCollectionPage(){
     if(!isCollectionPage)return;
@@ -290,7 +292,7 @@
     if(!photos.length)return;
     gallery.setAttribute('role','region');gallery.setAttribute('aria-roledescription',lang==='en'?'carousel':'karuzela');
     gallery.setAttribute('aria-label',lang==='en'?'Our studio photos':'Zdjęcia naszej pracowni');gallery.tabIndex=0;
-    const photo=el('img');photo.draggable=false;gallery.append(photo);
+    const photo=el('img');photo.loading='lazy';photo.draggable=false;gallery.append(photo);
     const controls=el('div','story-gallery-controls'),previous=el('button','','‹'),next=el('button','','›'),count=el('span');
     previous.type=next.type='button';previous.setAttribute('aria-label',lang==='en'?'Previous photo':'Poprzednie zdjęcie');next.setAttribute('aria-label',lang==='en'?'Next photo':'Następne zdjęcie');
     count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');controls.append(previous,count,next);controls.hidden=photos.length<2;gallery.append(controls);
@@ -304,7 +306,7 @@
         if(id!==requestId||!photo.isConnected)return;
       }
       gallery.querySelector('.story-gallery-outgoing')?.remove();
-      if(!initial&&storyIndex!==target&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      if(!initial&&storyIndex!==target&&document.documentElement.classList.contains('motion-ready')){
         const outgoing=photo.cloneNode();outgoing.className='story-gallery-outgoing';outgoing.alt='';outgoing.setAttribute('aria-hidden','true');gallery.insertBefore(outgoing,controls);
         outgoing.animate([{opacity:1},{opacity:0}],{duration:360,easing:'cubic-bezier(.2,.7,.3,1)'}).finished.then(()=>outgoing.remove(),()=>outgoing.remove());
       }

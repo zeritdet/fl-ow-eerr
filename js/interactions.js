@@ -1,11 +1,11 @@
 (() => {
   const root = document.documentElement;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = () => root.classList.contains('motion-ready');
   const tokens = getComputedStyle(root);
   const ms = key => parseFloat(tokens.getPropertyValue('--' + key));
   const ease = tokens.getPropertyValue('--ease').trim();
   const animate = (node, frames, duration = 'tap') => {
-    if (!reduced.matches && node?.animate) return node.animate(frames, {duration:ms(duration), easing:ease});
+    if (motion() && node?.animate) return node.animate(frames, {duration:ms(duration), easing:ease});
   };
 
   // Measure the selected button in layout coordinates, independent of the press transform.
@@ -30,7 +30,7 @@
   function updateScroll() {
     pending = false;
     nav?.classList.toggle('is-scrolled', scrollY > 40);
-    if (hero && !reduced.matches) hero.style.setProperty('--depth', Math.min(12, Math.max(0, scrollY * .035)) + 'px');
+    if (hero && motion()) hero.style.setProperty('--depth', Math.min(12, Math.max(0, scrollY * .035)) + 'px');
   }
   if (nav || hero) {
     updateScroll();
@@ -41,35 +41,32 @@
   }
 
   document.fonts.ready.then(() => document.querySelectorAll(tracks).forEach(position));
+  // All content stays visible if a frame or an observer callback is delayed.
   const reveal = new IntersectionObserver(entries => {
     let index = 0;
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
       reveal.unobserve(target);
-      target.classList.remove('ui-wait');
-      if (reduced.matches) continue;
+      if (!motion() || target.closest('[hidden]')) continue;
       target.style.setProperty('--delay', (index++ % 4) * ms('step') + 'ms');
       target.classList.add('ui-reveal');
     }
-  }, {rootMargin:'60px'});
-  function enhance(node) {
-    if (node.matches(tracks)) {
-      sizes.observe(node);
-      position(node);
-    } else if (node.matches('img')) {
-      if (node.complete || node.closest('.gf-photo-button,.story-gallery')) return;
-      node.classList.add('ui-loading');
-    } else {
-      node.classList.add('ui-wait');
-      reveal.observe(node);
-    }
+  }, {threshold:0.04});
+  const cards = '.product,.collection';
+  const targets = tracks + ',' + cards;
+  function observe(node) {
+    if (node.matches(tracks)) sizes.observe(node);
+    else reveal.observe(node);
   }
-  const targets = tracks + ',.product,.collection,.hero-image img,.product-photo img,.collection img,.story img,.cms-extra-section img';
-  document.querySelectorAll(targets).forEach(enhance);
-  for (const type of ['load','error']) document.addEventListener(type, ({target}) => {
-    if (target.classList?.contains('ui-loading')) {
-      target.classList.remove('ui-loading');
-      if (type === 'load') target.classList.add('ui-ready');
+  function visit(node, action) {
+    if (node.nodeType !== 1) return;
+    if (node.matches(targets)) action(node);
+    node.querySelectorAll(targets).forEach(action);
+  }
+  visit(document.body, observe);
+  document.addEventListener('load', ({target}) => {
+    if (target.matches?.('.product-photo img,.collection img,.hero-image img,.cms-extra-section img')) {
+      target.classList.add('ui-ready');
     }
   }, true);
   new MutationObserver(records => {
@@ -80,23 +77,17 @@
         if (group) changed.add(group);
         continue;
       }
-      for (const node of record.addedNodes) {
-        if (node.nodeType !== 1) continue;
-        if (node.matches(targets)) enhance(node);
-        node.querySelectorAll(targets).forEach(enhance);
-      }
-      for (const node of record.removedNodes) {
-        if (node.nodeType !== 1) continue;
-        reveal.unobserve(node);
-        sizes.unobserve(node);
-        node.querySelectorAll(tracks).forEach(el => sizes.unobserve(el));
-      }
+      for (const node of record.removedNodes) visit(node, el => {
+        reveal.unobserve(el);
+        sizes.unobserve(el);
+      });
+      for (const node of record.addedNodes) visit(node, observe);
     }
     changed.forEach(position);
   }).observe(document.body, {subtree:true, childList:true, attributeFilter:['aria-pressed']});
 
   function switchView(grid, apply) {
-    if (reduced.matches) return apply();
+    if (!motion()) return apply();
     if (document.startViewTransition) {
       document.startViewTransition(apply);
     } else {
@@ -138,7 +129,6 @@
       row, rect:row.getBoundingClientRect(), qty:row.querySelector('.cart-quantity-value').textContent
     }]));
     return () => {
-      overlay.classList.add('ui-updated');
       const roll = [{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}];
       if (total.textContent !== previous) animate(total, roll);
       for (const row of list.children) {
@@ -154,7 +144,7 @@
         const next = list.children[Math.min(index,list.children.length - 1)];
         (next?.querySelectorAll('button')[control] || overlay.querySelector('.drawer-close'))?.focus({preventScroll:true});
       }
-      if (reduced.matches) return;
+      if (!motion()) return;
       for (const {row,rect} of old.values()) {
         if (rect.bottom < 0 || rect.top > innerHeight) continue;
         row.inert = true;
@@ -199,14 +189,11 @@
     new MutationObserver(() => {
       const closing = overlay.hidden || overlay.getAttribute('aria-hidden') === 'true';
       if (!closing && overlay.id === 'productModal') document.querySelector('#modalAdd').removeAttribute('data-added');
-      overlay.classList.toggle('ui-closing', closing && !reduced.matches);
+      overlay.classList.toggle('ui-closing', closing && motion());
     }).observe(overlay, {attributeFilter:[attribute]});
   }
   const cart = document.querySelector('.cart-overlay');
   if (cart) {
-    new MutationObserver(() => {
-      if (cart.hidden) cart.classList.remove('ui-updated');
-    }).observe(cart,{attributeFilter:['hidden']});
     cart.addEventListener('keydown', e => {
       if (e.key !== 'Tab') return;
       const stops = [...cart.querySelectorAll('button:enabled,input:enabled,select:enabled,textarea:enabled,a[href],iframe')].filter(el => el.getClientRects().length);

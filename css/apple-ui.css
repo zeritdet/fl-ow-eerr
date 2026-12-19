@@ -5,7 +5,7 @@
   --sans:Karla,sans-serif; --soft:rgb(36 33 31 / .75);
   --field:12px; --action:14px; --panel:20px; --pill:999px; --hit:44px; --cta:48px;
   --lift:0 2px 8px rgb(36 33 31 / .12); --shade:0 8px 32px rgb(36 33 31 / .09);
-  --fast:180ms; --tap:280ms; --enter:360ms; --photo:450ms; --step:60ms; --success:1200ms;
+  --fast:180ms; --tap:280ms; --enter:360ms; --photo:450ms; --scene:620ms; --step:60ms; --success:1200ms;
   --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
   --header:0px;
 }
@@ -123,6 +123,7 @@ body :is(.language,.languages,.view-controls):not(.ui-track) button[aria-pressed
 .ui-track::before {content:"";position:absolute;z-index:-1;inset:0 auto auto 0;width:var(--w);height:var(--h);transform:translate(var(--x),var(--y));border-radius:inherit;background:white;box-shadow:var(--lift);pointer-events:none}
 body .ui-track button[aria-pressed=true],#modalConfig .ui-track button[aria-pressed=true] {color:var(--wine)}
 /* Overlay visibility follows the existing hidden and is-open hooks. */
+body .cart-overlay {overflow:clip;overscroll-behavior:none}
 body .cart-overlay[hidden] {display:block;opacity:0;visibility:hidden;pointer-events:none}
 body .product-modal:not(.is-open) {pointer-events:none}
 #productModal,.cart-backdrop {background:rgb(36 33 31 / .48);backdrop-filter:blur(6px)}
@@ -190,8 +191,8 @@ body .ui-track button:focus-visible,#modalConfig button:focus-visible {outline-o
   .links a:hover::after {transform:scaleX(1)}
   body :is(.footer-pages,.footer-legal,.legal-breadcrumb) a:hover {text-decoration:underline}
 }
-@media (prefers-reduced-motion:no-preference) {
-  html,.products.view-carousel {scroll-behavior:smooth}
+:where(html.motion-ready) {
+  &,.products.view-carousel {scroll-behavior:smooth}
   body :is(button,.button,.text-link,.legal-back,.back-link,.gf-mobile-nav a,.footer-social-link) {
     transition:transform var(--tap) var(--spring),background-color var(--fast) var(--ease),box-shadow var(--fast) var(--ease)
   }
@@ -204,14 +205,19 @@ body .ui-track button:focus-visible,#modalConfig button:focus-visible {outline-o
   .gf-favorite[aria-pressed=true] svg,.count.pop,.quick[data-added]::after {animation:ui-pop var(--enter) var(--spring)}
   .cart:has(.count.pop) img,.cart:has(.count.pop) svg {animation:ui-bounce var(--enter) var(--ease)}
   .hero-image img {transform:translateY(var(--depth,0px))}
-  .motion-ready .motion-hero-item {animation:ui-intro var(--photo) var(--ease) backwards}
-  .motion-ready .hero-image {animation-name:ui-photo;animation-delay:var(--hero-delay,0ms)}
+  .motion-hero-item {animation:ui-intro var(--photo) var(--ease) backwards}
+  .hero-image {animation-name:ui-photo;animation-delay:var(--hero-delay,0ms)}
   .product,.collection {transition:box-shadow var(--tap)}
   .product-photo img,.collection img {transition:transform var(--photo) var(--ease)}
-  .ui-wait:not(:focus-within),img.ui-loading {opacity:0}
-  .ui-reveal {animation:ui-fade var(--enter) var(--ease) var(--delay) backwards}
-  .ui-reveal :is(.product-photo img,img.ui-ready),img.ui-ready {animation:ui-photo var(--photo) var(--ease) var(--delay,0ms) backwards}
-  .ui-reveal img.ui-loading {animation:none}
+  .ui-reveal {animation:ui-card var(--scene) var(--ease) var(--delay) backwards}
+  img.ui-ready {animation:ui-fade var(--enter) var(--ease)}
+  .nav {animation:ui-nav var(--scene) var(--ease)}
+  .hero-copy.motion-hero-item {animation:none}
+  .hero-copy > :not(.button) {animation:ui-title var(--scene) var(--ease) backwards}
+  .hero-copy > :nth-child(2) {animation-delay:70ms}
+  .hero-copy > :nth-child(3) {animation-delay:140ms}
+  .hero-copy > .button {animation:ui-fade var(--enter) var(--ease) 210ms backwards}
+  .hero-image {animation-duration:var(--scene)}
   body .product-modal,body .cart-overlay {transition:opacity var(--fast) var(--ease)}
   body .product-modal.ui-closing,body .cart-overlay.ui-closing {animation:ui-hide var(--fast)}
   .product-modal .product-detail {transform:translateY(20px) scale(.97);transition:transform var(--fast) var(--ease)}
@@ -219,11 +225,11 @@ body .ui-track button:focus-visible,#modalConfig button:focus-visible {outline-o
   .product-modal.is-open .product-detail.ui-dragging {transition:none}
   .cart-overlay .cart-drawer {transition:transform var(--enter) var(--ease)}
   .cart-overlay[hidden] .cart-drawer {transform:translateX(100%);transition-duration:var(--fast)}
-  .cart-overlay:not([hidden]) .cart-item {animation:ui-intro var(--tap) var(--ease)}
-  .cart-overlay.ui-updated .cart-item {animation:none}
+
+
   .store-toast {transition:opacity var(--fast),transform var(--fast) var(--ease)}
   .store-toast.is-visible {transition:opacity var(--fast),transform var(--enter) var(--spring)}
-  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation-duration:var(--tap);animation-timing-function:var(--ease)}
+  &::view-transition-group(*),&::view-transition-old(*),&::view-transition-new(*) {animation-duration:var(--tap);animation-timing-function:var(--ease)}
   @media (hover:hover) and (pointer:fine) {
     .collection:hover img,.product:hover .product-photo img {transform:scale(1.03)}
   }
@@ -232,15 +238,18 @@ body .ui-track button:focus-visible,#modalConfig button:focus-visible {outline-o
     .product-modal.is-open .product-detail {transition-timing-function:var(--ease)}
   }
 }
-@media(prefers-reduced-motion:reduce) {
-  html,.products.view-carousel {scroll-behavior:auto}
+:where(html:not(.motion-ready)) {
+  &,.products.view-carousel {scroll-behavior:auto}
   body :is(button,.button,.text-link,.gf-mobile-nav a):active:enabled {opacity:.75}
 }
 @keyframes ui-pop {from {transform:scale(.78);opacity:.6} 55% {transform:scale(1.1)} to {transform:scale(1)}}
 @keyframes ui-bounce {45% {transform:translateY(-4px)}}
 @keyframes ui-intro {from {opacity:0;transform:translateY(8px)}}
 @keyframes ui-photo {from {opacity:0;transform:scale(1.03)}}
-@keyframes ui-fade {from {opacity:0}}
+@keyframes ui-fade {from {opacity:.35}}
+@keyframes ui-title {from {opacity:.25;transform:translateY(16px)}}
+@keyframes ui-card {from {opacity:.42;transform:translateY(18px) scale(.985)}}
+@keyframes ui-nav {from {opacity:.6;transform:translateY(-10px)}}
 @keyframes ui-hide {from,to {visibility:visible}}
 
 
@@ -320,3 +329,18 @@ body.page-collection .back-collections {display:inline-flex;align-items:center;m
     #shop:not(:has(.gf-filters))>.section-head {padding-block-end:155px}
   }
 }
+
+@media(max-width:700px) {
+  .cart-overlay .cart-backdrop {backdrop-filter:none}
+  .cart-overlay .cart-drawer {height:100%;max-height:100%;box-shadow:none}
+}
+body .product .product-quick-actions :is(.quick,.buy-now) {
+  position:relative;inset:auto;flex:0 1 auto;min-width:44px;min-height:36px;padding:8px 14px;font-size:13px;font-weight:600
+}
+body .product .product-quick-actions {justify-content:center;bottom:12px}
+body .product .product-quick-actions button::before {content:"";position:absolute;inset:-4px 0}
+body .product .product-quick-actions .quick[data-added] {font-size:0}
+body .product .product-quick-actions .quick[data-added]::after {font-size:13px}
+body .cart-drawer :is(.cart-submit-order,.cart-checkout-open,.cart-copy-order),
+#productModal .gf-product-actions .button {min-height:44px;padding:10px 12px;font-size:14px}
+

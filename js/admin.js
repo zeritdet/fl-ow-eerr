@@ -174,7 +174,7 @@
     const node=$('#adminProducts');node.replaceChildren();
     if(!draft)return;
     draft.forEach((p,i)=>{const card=document.createElement('article');card.className='admin-product catalog-card';
-      const img=document.createElement('img'); if(/^\/(media|assets\/images)\//.test(p.image||'')&&!p.image.startsWith('//'))img.src=photoPreviews.get(p.image)||p.image;img.alt='';card.append(img);
+      const img=document.createElement('img'); img.loading='lazy'; if(/^\/(media|assets\/images)\//.test(p.image||'')&&!p.image.startsWith('//'))img.src=photoPreviews.get(p.image)||window.GentPreviews?.[p.image]||p.image;img.alt='';card.append(img);
       const info=document.createElement('div'); const title=document.createElement('strong');title.textContent=p.name?.pl||'Без названия';const sub=document.createElement('span');sub.textContent=(catalogEditing.issue(p)?'Черновик: '+catalogEditing.issue(p)+' · ':'')+(p.name?.en||'')+' · '+p.price+' zł · '+({available:'В наличии',out:'Нет в наличии',hidden:'Скрыт'}[p.availability||'available']||'Неизвестно');info.append(title,sub);card.append(info);
       const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Редактировать';edit.disabled=busy;edit.onclick=()=>openProduct(i);card.append(edit);catalogTools.decorate(card,p);
       if(!catalogEditing.equal(p,catalogBase?.find(old=>catalogEditing.key(old)===catalogEditing.key(p)))){
