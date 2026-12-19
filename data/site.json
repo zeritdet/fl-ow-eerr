@@ -168,7 +168,32 @@
       },
       "url": "./collection.html?id=sezonowa",
       "id": "sezonowa",
-      "image": "/media/gf-97d0d248-082e-46fa-80bf-e3b536d10e69.webp"
+      "image": "/media/gf-97d0d248-082e-46fa-80bf-e3b536d10e69.webp",
+      "description": {
+        "pl": "Odkryj piękno każdej pory roku z Gent Flowers! Poznaj naszą kolekcję sezonową, inspirowaną naturalnymi kolorami, świeżymi kwiatami i niepowtarzalnym urokiem aktualnego sezonu.\n\nWybierz wyjątkową kompozycję, która wprowadzi odrobinę natury do Twojego wnętrza lub sprawi radość bliskiej osobie.\n\nZamów online z dostawą na terenie Wrocławia.",
+        "en": "Discover the beauty of every season with Gent Flowers! Explore our seasonal collection, inspired by natural colours, fresh flowers and the unique charm of the current season.\n\nChoose a beautiful arrangement that brings a touch of nature into your home or brightens your loved one's day.\n\nOrder online with delivery across Wrocław."
+      }
+    },
+    {
+      "id": "collection-113ac226-dd92-4d29-8b4c-25eb1b81673e",
+      "title": {
+        "pl": "Kolekcja romantyczna",
+        "en": "Romantic Collection"
+      },
+      "subtitle": {
+        "pl": "Bukiety, które wyrażają więcej niż słowa",
+        "en": "Bouquets that express more than words."
+      },
+      "alt": {
+        "pl": "Kolekcja romantyczna",
+        "en": "Romantic Collection"
+      },
+      "image": "/media/gf-fbf59b88-d6b3-4500-804f-78019564eef0.webp",
+      "url": "./collection.html?id=collection-113ac226-dd92-4d29-8b4c-25eb1b81673e",
+      "description": {
+        "pl": "Wyraź swoje uczucia z Gent Flowers! Odkryj naszą romantyczną kolekcję, stworzoną z myślą o wyjątkowych chwilach, pięknych wyznaniach i niezapomnianych gestach miłości.\n\nWybierz bukiet, który powie więcej niż słowa, zachwyci bliską osobę i sprawi, że każda chwila stanie się wyjątkowa.\n\nZamów online z dostawą na terenie Wrocławia.",
+        "en": "Express your feelings with Gent Flowers! Discover our romantic collection, created for special moments, heartfelt declarations and unforgettable gestures of love.\n\nChoose a bouquet that speaks louder than words, delights your loved one and makes every moment truly special.\n\nOrder online with delivery across Wrocław."
+      }
     }
   ],
   "products": [
