@@ -26,7 +26,7 @@
     if (cartButton) cartButton.setAttribute("aria-label", `${text("Koszyk", "Cart")}: ${count}`);
   }
   function popCartCount() {
-    if (!countNode) return;
+    if (!countNode || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     countNode.classList.remove("pop");
     // Force a style flush so repeated additions restart the short animation.
     void countNode.offsetWidth;
@@ -36,7 +36,7 @@
   function toast(message) {
     let node = $("#storeToast");
     if (!node) { node = document.createElement("div"); node.id = "storeToast"; node.className = "store-toast"; node.setAttribute("role", "status"); document.body.append(node); }
-    node.textContent = message; node.classList.add("is-visible");
+    node.classList.remove("ui-added"); node.textContent = message; node.classList.add("is-visible");
     clearTimeout(toast.timer); toast.timer = setTimeout(() => node.classList.remove("is-visible"), 1900);
   }
   const ga = (name, lines=cart) => window.GentAnalytics?.ecommerce(name, lines);
@@ -55,6 +55,7 @@
     save(); popCartCount(); renderCart();
     ga("add_to_cart", [{product, qty:1}]);
     toast(text("Dodano do koszyka", "Added to cart"));
+    return true;
   }
   function buyNow(product) {
     if (!product) return;
@@ -112,7 +113,7 @@
         button.addEventListener("click", e=>{e.stopPropagation(); const id=productId(p); if(favorites.has(id)) favorites.delete(id); else favorites.add(id); try{localStorage.setItem("gent-favorites-v1",JSON.stringify([...favorites]));}catch{} enhanceCards();});
         button.addEventListener("keydown",e=>e.stopPropagation());
       }
-      const selected=favorites.has(productId(p)); button.textContent=selected?"♥":"♡"; button.setAttribute("aria-pressed",String(selected)); button.setAttribute("aria-label",selected?text("Usuń z ulubionych","Remove from favorites"):text("Dodaj do ulubionych","Add to favorites"));
+      const selected=favorites.has(productId(p)); if (!button.firstChild) button.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="ui-fill" d="M12 21 4 13C-2 6 7 1 12 8c5-7 14-2 8 5z"/><path stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 21 4 13C-2 6 7 1 12 8c5-7 14-2 8 5z"/></svg>'; button.setAttribute("aria-pressed",String(selected)); button.setAttribute("aria-label",selected?text("Usuń z ulubionych","Remove from favorites"):text("Dodaj do ulubionych","Add to favorites"));
     });
     searchProducts();
   }
@@ -146,7 +147,7 @@
   searchButton?.addEventListener("click", () => {
     if (!searchPanel) return;
     searchPanel.hidden = !searchPanel.hidden;
-    if (!searchPanel.hidden) { $("#catalogSearchInput")?.focus(); $("#shop")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (!searchPanel.hidden) { $("#catalogSearchInput")?.focus(); searchPanel.scrollIntoView({ block: "nearest" }); }
     else { if (searchInput) searchInput.value = ""; searchProducts(); }
   });
   searchInput?.addEventListener("input", searchProducts);
@@ -193,9 +194,10 @@
   });
   function renderCart() {
     if (!itemsNode) return;
+    const finish = window.GentUI?.beforeCart(itemsNode);
     itemsNode.replaceChildren();
     cart.forEach(({product:p, qty, id}) => {
-      const row = document.createElement("article"); row.className = "cart-item";
+      const row = document.createElement("article"); row.className = "cart-item"; row.dataset.line = id;
       const img = document.createElement("img"); img.className = "cart-item-image"; img.src = p.image?.startsWith("/") ? `.${p.image}` : p.image; img.alt = p.alt?.[lang()] || p.alt?.pl || "";
       const body = document.createElement("div"); body.className = "cart-item-body";
       const name = document.createElement("div"); name.className = "cart-item-name"; name.textContent = p.name?.[lang()] || p.name?.pl || "";
@@ -216,6 +218,7 @@
     if (emptyNode) emptyNode.hidden = totalQty > 0;
     if (footerNode) footerNode.hidden = totalQty === 0;
     $("#cartTotal").textContent = money(total);
+    finish?.();
   }
   function changeQty(id, delta) {
     const item = cart.find(x => x.id === id); if (!item) return;

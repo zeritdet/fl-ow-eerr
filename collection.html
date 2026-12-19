@@ -2,8 +2,8 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7e8e9">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6e6e7">
 <title>Kolekcje kwiatowe — Gent Flowers Wrocław</title>
 <meta name="description" content="Odkryj kolekcje bukietów Gent Flowers. Ręcznie układane kompozycje z sezonowych kwiatów z dostawą we Wrocławiu.">
 <link rel="canonical" href="https://gentflowers.com/collection.html">
@@ -11,10 +11,11 @@
 <meta property="og:site_name" content="Gent Flowers">
 <meta property="og:title" content="Kolekcje kwiatowe — Gent Flowers Wrocław">
 <meta property="og:description" content="Odkryj kolekcje bukietów Gent Flowers. Ręcznie układane kompozycje z sezonowych kwiatów z dostawą we Wrocławiu.">
-<link rel="stylesheet" href="./css/main.css?v=pages1">
-<link rel="stylesheet" href="./css/cms.css">
-<link rel="stylesheet" href="./css/storefront.css?v=cx2">
-<link rel="stylesheet" href="./css/motion.css?v=smooth1">
+<link rel="stylesheet" href="./css/main.css?v=ui1">
+<link rel="stylesheet" href="./css/cms.css?v=ui1">
+<link rel="stylesheet" href="./css/storefront.css?v=ui1">
+<link rel="stylesheet" href="./css/motion.css?v=ui1">
+
 <style>
 .page-collection .collection-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:34px;margin:28px 0}
 .page-collection .collection-hero img{width:100%;height:340px;object-fit:cover;border-radius:8px}
@@ -24,16 +25,17 @@
 #collectionEmpty{padding:28px;text-align:center;color:var(--cms-muted,#777)}
 @media(max-width:700px){.page-collection .collection-hero{grid-template-columns:1fr;padding:22px}.page-collection .collection-hero img{height:230px}}
 
-.page-collection [hidden],.page-collection #shop[hidden]{display:none!important}
+.page-collection [hidden]:not(.cart-overlay),.page-collection #shop[hidden]{display:none!important}
 .page-collection .collection-hero.without-cover{grid-template-columns:1fr}
 #collectionOverview .collections{grid-template-columns:repeat(3,minmax(0,1fr))}
-#collectionOverview .collection{height:290px;background:#e7dcd5}
+#collectionOverview .collection{height:290px;background:#eee9e5}
 #collectionOverview .collection:first-child{grid-column:auto}
 #collectionOverview .collection>span{max-width:calc(100% - 40px)}
 #collectionOverview h1{font:600 42px var(--serif);margin:12px 0}
 @media(max-width:700px){#collectionOverview .collections{grid-template-columns:repeat(2,minmax(0,1fr))}#collectionOverview .collection{height:240px}}
 @media(max-width:440px){#collectionOverview .collections{grid-template-columns:1fr}#collectionOverview .collection{height:260px}}
 </style>
+  <link rel="stylesheet" href="./css/apple-ui.css?v=ui1">
 <script defer src="./js/analytics.js?v=ga1"></script>
 </head>
 <body class="page-shop page-collection">
@@ -103,5 +105,7 @@
   </div>
 </div>
   </main>
-<script defer src="./js/page-schema.js?v=1"></script><script defer src="./js/page-content.js?v=1"></script><script defer src="./js/collections.js?v=1"></script><script defer src="./js/cms.js?v=ga1"></script><script defer src="./js/storefront.js?v=ga1"></script>
-  <script defer src="./js/motion.js?v=smooth1"></script></body></html>
+<script defer src="./js/page-schema.js?v=1"></script><script defer src="./js/page-content.js?v=1"></script><script defer src="./js/collections.js?v=1"></script><script defer src="./js/cms.js?v=ui1"></script><script defer src="./js/storefront.js?v=ui1"></script>
+  <script defer src="./js/motion.js?v=ui1"></script>
+  <script defer src="./js/interactions.js?v=ui1"></script>
+</body></html>

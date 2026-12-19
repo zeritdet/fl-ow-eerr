@@ -164,7 +164,7 @@
       return;
     }
 
-    const step = first.getBoundingClientRect().width + 18;
+    const step = first.getBoundingClientRect().width + parseFloat(getComputedStyle(grid).columnGap);
     const index = Math.round(grid.scrollLeft / Math.max(step, 1));
 
     position.textContent =
@@ -536,39 +536,43 @@
     button.addEventListener("click", () => {
       if (!grid) return;
 
-      grid.classList.remove("view-list", "view-carousel");
+      const applyView = () => {
+        grid.classList.remove("view-list", "view-carousel");
 
-      if (button.dataset.view === "list") {
-        grid.classList.add("view-list");
-      }
+        if (button.dataset.view === "list") {
+          grid.classList.add("view-list");
+        }
 
-      if (button.dataset.view === "carousel") {
-        grid.classList.add("view-carousel");
-      }
+        if (button.dataset.view === "carousel") {
+          grid.classList.add("view-carousel");
+        }
 
-      controls.forEach(item => {
-        item.setAttribute("aria-pressed", String(item === button));
-      });
+        controls.forEach(item => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
 
-      if (carouselControls) {
-        carouselControls.style.display =
-          button.dataset.view === "carousel" ? "flex" : "none";
-      }
+        if (carouselControls) {
+          carouselControls.style.display =
+            button.dataset.view === "carousel" ? "flex" : "none";
+        }
 
-      grid.scrollTo({ left: 0, behavior: "smooth" });
-      updateCarousel();
+        grid.scrollTo({ left: 0, behavior: "auto" });
+        updateCarousel();
+      };
+      if (window.GentUI) window.GentUI.switchView(grid, applyView);
+      else applyView();
     });
   });
 
   if (prev) {
     prev.addEventListener("click", () => {
-      grid.scrollBy({ left: -grid.clientWidth * 0.58, behavior: "smooth" });
+      grid.scrollBy({ left: -grid.clientWidth * 0.58, behavior: "auto" });
     });
   }
 
   if (next) {
     next.addEventListener("click", () => {
-      grid.scrollBy({ left: grid.clientWidth * 0.58, behavior: "smooth" });
+      grid.scrollBy({ left: grid.clientWidth * 0.58, behavior: "auto" });
     });
   }
 
@@ -707,7 +711,9 @@
       // Use the image attached to the selected bouquet color in PageCMS.
       // Fall back to the product's original image when no variant image exists.
       const variantImage = selectedBouquetColor?.image;
-      modalImage.src = getImageUrl(variantImage || item.image);
+      const src = getImageUrl(variantImage || item.image);
+      if (window.GentUI) window.GentUI.changePhoto(modalImage, src);
+      else modalImage.src = src;
       modalImage.alt = tr(item.alt);
       modalImage.classList.toggle("no-celofan", selectedWrap?.[0] === "bez");
     };
@@ -788,7 +794,7 @@
     const item = activeCard?._productData;
     if (!item || (item.availability && item.availability!=="available")) return;
     if (window.GentStore?.add) {
-      window.GentStore.add(getSelectedProduct());
+      if (window.GentStore.add(getSelectedProduct())) window.GentUI?.added(activeCard);
       closeProduct();
     } else {
       console.error("Gent Flowers cart is not ready: window.GentStore.add is unavailable");
