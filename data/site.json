@@ -324,7 +324,7 @@
             "en": "Cream"
           },
           "hex": "#e9d8bd",
-          "image": "/media/Пастельний букет ранункулюсів у стрічках-1.png"
+          "image": "/media/gf-6d77fbaf-82fc-4139-9fd3-ee0e92ff25dd.webp"
         },
         {
           "name": {
@@ -332,7 +332,7 @@
             "en": "Pink"
           },
           "hex": "#d993a2",
-          "image": "/media/Рожевий букет ранункулюсів у стрічках.png"
+          "image": "/media/gf-9decf891-59c7-45c1-852f-c9f6a246e89d.webp"
         },
         {
           "name": {
@@ -340,7 +340,7 @@
             "en": "Peach"
           },
           "hex": "#efb9a2",
-          "image": "/media/Персиковий букет ранункулюсів.png"
+          "image": "/media/gf-2f3365a0-70b7-4889-ba20-fb5f40c649e4.webp"
         },
         {
           "name": {
@@ -348,7 +348,7 @@
             "en": "White"
           },
           "hex": "#f5f1e9",
-          "image": "/media/Елегантний букет білих ранункулюсів з евкаліптом.png"
+          "image": "/media/gf-a8e3e8d4-2988-43f6-adf4-95b0f3790d61.webp"
         }
       ],
       "product_key": "Cicha delikatność",
@@ -418,14 +418,16 @@
             "pl": "Różowy",
             "en": "Pink"
           },
-          "hex": "#d993a2"
+          "hex": "#d993a2",
+          "image": "/media/gf-54372b6a-b491-4d92-8280-85d01e95d1cf.webp"
         },
         {
           "name": {
             "pl": "Żółty",
             "en": "Yellow"
           },
-          "hex": "#e4c568"
+          "hex": "#e4c568",
+          "image": "/media/gf-25214ccb-65dd-4893-bd85-9e1abd59a357.webp"
         }
       ],
       "product_key": "Pierwszy pocałunek",
