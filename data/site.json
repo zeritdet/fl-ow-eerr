@@ -14,8 +14,8 @@
   },
   "texts": {
     "delivery": {
-      "pl": "Zamów do 21:00 -  dostarczymy kwiaty następnego dnia rano!",
-      "en": "Order by 9:00 PM – we’ll deliver the flowers the next morning!"
+      "pl": "Zamów przed 21:00 na jutro od 9:00. Od 21:00 dostawa jutro od 12:00.",
+      "en": "Order before 9 pm for delivery tomorrow from 9 am. From 9 pm, delivery starts at noon tomorrow."
     },
     "contact": {
       "pl": "Napisz do nas ",
@@ -26,12 +26,12 @@
       "en": "Flower Shop Wroclaw"
     },
     "heroTitle": {
-      "pl": "Kwiaty, które mówią za Ciebie",
-      "en": "Flowers that speak for you"
+      "pl": "Bukiety z dostawą we Wrocławiu",
+      "en": "Bouquet delivery in Wrocław"
     },
     "heroText": {
-      "pl": "Tworzymy wyjątkowe bukiety z sezonowych kwiatów. Na ważne spotkania, małe radości i zupełnie bez okazji.",
-      "en": "Distinctive bouquets made with seasonal flowers. For meaningful meetings, little joys, and everything in between."
+      "pl": "Wybierz kwiaty, opakowanie i termin dostawy. Jeśli chcesz, dołączymy bilecik z Twoją wiadomością.",
+      "en": "Choose your flowers, wrapping and delivery time. Add a personal message and we’ll include it with your bouquet."
     },
     "heroNote": {
       "pl": "Z miłością, każdego dnia",
@@ -54,8 +54,8 @@
       "en": "Picked for you"
     },
     "favoriteBouquets": {
-      "pl": "Ulubione bukiety",
-      "en": "Customer favourites"
+      "pl": "Katalog bukietów",
+      "en": "Bouquet catalogue"
     },
     "freshDaily": {
       "pl": "Świeże kwiaty każdego dnia",
@@ -771,8 +771,8 @@
         "en": "Delivery & payment"
       },
       "body": {
-        "pl": "Tworzymy i dostarczamy wyjątkowe bukiety na terenie Wrocławia, prosto pod wskazany przez Ciebie adres. Niezależnie od okazji, zadbamy o to, aby kwiaty dotarły świeże i pięknie przygotowane. Nie prowadzimy odbioru osobistego – realizujemy wyłącznie dostawy na terenie miasta. Wystarczy wybrać wymarzony bukiet, dodać go do koszyka i wypełnić formularz zamówienia, podając adres oraz preferowaną datę i godzinę dostawy.",
-        "en": "We create and deliver unique bouquets throughout Wrocław, directly to your chosen address. Whatever the occasion, we make sure your flowers arrive fresh and beautifully arranged. We offer delivery only; personal collection is not available. Choose a bouquet, add it to your basket and complete the order form with your address and preferred delivery date and time."
+        "pl": "PL — Dostarczamy kwiaty na terenie Wrocławia. Przy zamówieniu przed 21:00 możesz wybrać dostawę już następnego dnia w godzinach 9:00–12:00. Od 21:00 pierwszy dostępny przedział na jutro to 12:00–15:00. Termin i ewentualny koszt dostawy potwierdzimy po otrzymaniu zamówienia.",
+        "en": "We deliver in Wrocław. Order before 9 pm to choose delivery between 9 am and noon the next day. For orders placed at or after 9 pm, the earliest slot tomorrow is noon to 3 pm. We will confirm the time and any delivery charge after receiving your order."
       },
       "secondary": {
         "pl": "Dbamy o wygodę i bezpieczeństwo każdego zamówienia, dlatego płatność odbywa się wyłącznie przy dostawie – bezpośrednio u kuriera, po otrzymaniu bukietu. Nie musisz dokonywać żadnych przedpłat ani płacić online. Informacje dotyczące dostępności wybranego terminu oraz ewentualnego kosztu dostawy potwierdzimy podczas kontaktu w sprawie zamówienia. Z nami zamawianie kwiatów jest proste, wygodne i bez zbędnych formalności.",
