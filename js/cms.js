@@ -124,7 +124,15 @@
   function renderCollections() {
     if (!collectionRoot) return;
     collectionRoot.replaceChildren();
-    (isCollectionPage ? (data.collections||[]) : (data.collections||[]).slice(0,3)).forEach(item => {
+    const occupied = new Set((data.products || []).filter(p => p.availability !== "hidden").flatMap(p => p.collections || []));
+    const visible = (data.collections || []).filter(c => occupied.has(GentCollections.key(c)));
+    if (!isCollectionPage && $("#collections")) $("#collections").hidden = !visible.length;
+    if (isCollectionPage && !visible.length) {
+      const link = el("a", "button", lang === "en" ? "Browse bouquets" : "Zobacz bukiety");
+      link.href = "./shop.html";
+      collectionRoot.append(link);
+    }
+    (isCollectionPage ? visible : visible.slice(0,3)).forEach(item => {
       const a = el("a", "collection");
       a.href = GentCollections.url(item);
       const img = el("img");
@@ -154,7 +162,7 @@
   function updateCarousel() {
     if (!grid || !position) return;
 
-    const cards = $$(".product", grid);
+    const cards = $$(".product:not([hidden])", grid);
     const first = cards[0];
 
     if (!first) {
@@ -176,10 +184,6 @@
 
   function productCard(item, index) {
     const article = el("article", "product");
-    article.tabIndex = 0;
-    article.setAttribute("role", "button");
-    article.setAttribute("aria-haspopup", "dialog");
-
     const photo = el("div", "product-photo");
     const img = el("img");
     img.decoding = 'async';
@@ -197,12 +201,14 @@
     quick.type = "button";
     quick.dataset.price = item.price;
     quick.dataset.label = quick.textContent;
-    const buyNow = el("button", "buy-now", lang === "en" ? "Buy now" : "Kup teraz");
-    buyNow.type = "button";
-    buyNow.dataset.action = "buy-now";
-    if(item.availability==='out'){quick.disabled=true;buyNow.disabled=true;quick.textContent=lang==='en'?'Out of stock':'Brak w magazynie';const tag=el('span','tag',lang==='en'?'Out of stock':'Brak w magazynie');photo.append(tag);} 
-    quickActions.append(quick, buyNow);
-    photo.append(quickActions);
+    quick.setAttribute("aria-haspopup", "dialog");
+    quick.setAttribute("aria-label", quick.textContent + " · " + tr(item.name));
+    if (item.availability === "out") {
+      quick.disabled = true;
+      quick.textContent = lang === "en" ? "Out of stock" : "Brak w magazynie";
+      quick.removeAttribute("aria-label");
+    }
+    quickActions.append(quick);
     article.append(photo);
 
     const info = el("div", "product-info");
@@ -227,13 +233,15 @@
     });
 
     options.append(paletteHead, swatches);
-    info.append(head, price, desc, options);
+    info.append(head, price, desc, options, quickActions);
     article.append(info);
 
     article._productData = item;
     return article;
   }
 
+  grid?.addEventListener("gf-sort", renderProducts);
+  grid?.addEventListener("gf-filter", updateCarousel);
   function renderProducts() {
     if (!grid) return;
 
@@ -245,7 +253,26 @@
 
     const cards = document.createDocumentFragment();
 
-    (data.products || []).filter(item=>item.availability!=="hidden" && (!isCollectionPage || (activeCollection && (item.collections||[]).includes(collectionId)))).forEach((item, i) => {
+    const products = (data.products || []).filter(item=>item.availability!=="hidden" && (!isCollectionPage || (activeCollection && (item.collections||[]).includes(collectionId))));
+    const direction = Number($("#gfSort")?.value);
+    if (direction) {
+      const minimum = item => Math.min(...(validVariants(item).length ? validVariants(item).map(v => Number(v.price)) : [Number(item.price)]));
+      products.sort((a,b) => direction * (minimum(a) - minimum(b)));
+    }
+    const home = document.body.classList.contains("page-home");
+    const selection = home ? products.filter(p => p.availability !== "out").slice(0,4) : products;
+    if (home) {
+      $("#shop").hidden = !selection.length;
+      let all = $("#allBouquets");
+      if (!all) {
+        all = el("a", "text-link");
+        all.id = "allBouquets";
+        all.href = "./shop.html";
+        $("#shop").append(all);
+      }
+      all.textContent = lang === "en" ? "Browse all bouquets →" : "Wszystkie bukiety →";
+    }
+    selection.forEach((item, i) => {
       cards.append(productCard(item, i));
     });
 
@@ -272,8 +299,13 @@
     $('.collection-hero').classList.toggle('without-cover',!activeCollection?.image&&!assigned?.image);
     $('.back-collections').textContent=lang==='en'?'← All collections':'← Wszystkie kolekcje';
     $('#shop h2').textContent=lang==='en'?'Bouquets in this collection':'Bukiety z kolekcji';
-    $('#collectionEmpty').textContent=lang==='en'?'No bouquets in this collection yet.':'W tej kolekcji nie ma jeszcze przypisanych bukietów.';
-    $('#collectionEmpty').hidden=!activeCollection||grid.children.length>0;
+    const empty = $('#collectionEmpty');
+    empty.hidden = grid.children.length > 0;
+    if (!empty.hidden) {
+      const link = el("a", "button", lang === "en" ? "Browse bouquets" : "Zobacz bukiety");
+      link.href = "./shop.html";
+      empty.replaceChildren(lang === "en" ? "No bouquets in this collection right now. " : "Obecnie nie ma bukietów w tej kolekcji. ", link);
+    }
     if(activeCollection)document.title=tr(activeCollection.title)+' — Gent Flowers';
   }
 
@@ -350,6 +382,7 @@
       const links = $(".page-extra-copy p a", pageSection);
       if (links) {
         links.textContent = tr(pageData.link_label);
+        if (pageData.email && !links.textContent.includes(pageData.email)) links.append(" · " + pageData.email);
         links.href = pageData.email ? `mailto:${pageData.email}` : "#";
       }
       const linkWrap = links?.parentElement;
@@ -526,6 +559,7 @@
     const heroPhoto=$(".hero-image img");if(heroPhoto)heroPhoto.alt=tr(data.hero?.image_alt);
     renderStoryGallery();
     localStorage.setItem("gent-language", lang);
+    document.dispatchEvent(new Event("gf-language"));
   }
 
   languageButtons.forEach(button => {
@@ -608,7 +642,8 @@
     if (window.GentStore?.buyNow) {
       const selectedProduct = getSelectedProduct();
       closeProduct();
-      window.GentStore.buyNow(selectedProduct);
+      const card = activeCard;
+      window.GentStore.buyNow(selectedProduct, () => openProduct(card, selectedProduct));
     }
   });
 
@@ -618,8 +653,10 @@
   function getSelectedProduct() {
     const item = activeCard?._productData;
     if (!item) return null;
+    const bouquetColor = window.GentSelectedBouquetColor?.() || null;
     return {
       ...item,
+      image: bouquetColor?.image || item.image,
       ...(selectedQuantityVariant ? {
         price: Number(selectedQuantityVariant.price),
         flowerCount: Number(selectedQuantityVariant.count),
@@ -628,11 +665,11 @@
           : `${Number(selectedQuantityVariant.count)} kwiatów`
       } : {}),
       celofan: window.GentSelectedCelofan?.() || {id:"transparentny",name:"Transparentny"},
-      bouquetColor: window.GentSelectedBouquetColor?.() || null
+      bouquetColor
     };
   }
 
-  function openProduct(card) {
+  function openProduct(card, saved) {
     if (
       !modal ||
       !modalPanel ||
@@ -683,9 +720,9 @@
         });
         segmented.append(button);
       });
-      selectedQuantityVariant = quantityVariants[0];
+      selectedQuantityVariant = quantityVariants.find(v => Number(v.count) === saved?.flowerCount) || quantityVariants[0];
       modalPrice.textContent = formatPrice(selectedQuantityVariant.price);
-      segmented.querySelector(".flower-quantity-option")?.setAttribute("aria-pressed", "true");
+      [...segmented.children].forEach((button, i) => button.setAttribute("aria-pressed", String(quantityVariants[i] === selectedQuantityVariant)));
       quantityPicker.append(quantityLabel, segmented);
       modalConfig.append(quantityPicker);
     }
@@ -695,7 +732,7 @@
     const picker = el("div", "celofan-picker");
     picker.id = "celofanPicker";
     const label = el("div", "celofan-label");
-    label.textContent = lang === "en" ? "Choose wrapping film color" : "Wybierz kolor celofanu";
+    label.textContent = lang === "en" ? "Choose wrapping" : "Wybierz opakowanie";
     picker.append(label);
     const options = [
       ["transparentny", "Transparentny", "Transparent", "linear-gradient(135deg,#fff8 0 45%,#d8d8d8 46% 52%,#fff8 53%)"],
@@ -707,7 +744,7 @@
       ["jasnorozowy", "Jasnoróżowy", "Light pink", "#f3cbd5"],
       ["bez", "Bez celofanu", "No wrapping", "transparent"]
     ];
-    let selectedWrap = options[0];
+    let selectedWrap = options.find(o => o[0] === saved?.celofan?.id) || options[0];
     let selectedBouquetColor = null;
     const updateVariantImage = () => {
       // Use the image attached to the selected bouquet color in PageCMS.
@@ -744,12 +781,12 @@
     bouquetLabel.textContent = lang === "en" ? "Choose bouquet color" : "Wybierz kolor bukietu";
     bouquetPicker.append(bouquetLabel);
     const bouquetOptions = Array.isArray(item.palette) ? item.palette : [];
-    selectedBouquetColor = bouquetOptions[0] || null;
+    selectedBouquetColor = bouquetOptions.find(c => c.hex === saved?.bouquetColor?.hex) || bouquetOptions[0] || null;
     const bouquetChoices = el("div", "celofan-options bouquet-color-options");
     bouquetOptions.forEach((color, i) => {
       const button = el("button", "celofan-option bouquet-color-option");
       button.type = "button";
-      button.setAttribute("aria-pressed", String(i === 0));
+      button.setAttribute("aria-pressed", String(color === selectedBouquetColor));
       const chip = el("span", "celofan-chip bouquet-color-chip");
       chip.style.setProperty("--wrap-color", color.hex || "#ddd");
       const name = el("span");
@@ -765,10 +802,15 @@
     bouquetPicker.append(bouquetChoices);
     if(bouquetOptions.length)modalConfig.insertBefore(bouquetPicker,picker);
     updateVariantImage();
+    const terms = el("a", "gf-terms", lang === "en" ? "Wrocław delivery · Pay on delivery · Details ↗" : "Dostawa we Wrocławiu · Płatność przy odbiorze · Szczegóły ↗");
+    terms.href = "./delivery.html";
+    terms.target = "_blank";
+    terms.rel = "noopener";
+    modalConfig.append(terms);
     modalSwatches.replaceChildren();
-    window.GentSelectedCelofan = () => ({id:selectedWrap[0], name:selectedWrap[1]});
+    window.GentSelectedCelofan = () => ({id:selectedWrap[0], name:selectedWrap[1], en:selectedWrap[2]});
     window.GentSelectedBouquetColor = () => selectedBouquetColor ? ({
-      name: tr(selectedBouquetColor.name),
+      name: tr(selectedBouquetColor.name), labels: selectedBouquetColor.name, image: selectedBouquetColor.image,
       hex: selectedBouquetColor.hex || "#ddd"
     }) : null;
 
@@ -789,7 +831,7 @@
     document.body.style.overflow = priorOverflow;
 
     if(lastFocus?.isConnected && activeCard?.contains(lastFocus))lastFocus.focus();
-    else if (activeCard?.isConnected) activeCard.focus();
+    else if (activeCard?.isConnected) $(".quick", activeCard)?.focus();
   }
 
   function addToCart() {
@@ -814,21 +856,7 @@
       if(card._productData?.availability && card._productData.availability!=="available" && target.closest("button"))return;
 
       if(target.closest(".gf-favorite"))return;
-      if(target.closest(".quick, [data-action=buy-now]")){event.preventDefault();event.stopPropagation();}
-      // Configure the real flower count, color and wrapping before either purchase action.
       openProduct(card);
-    });
-
-    grid.addEventListener("keydown", event => {
-      const card = event.target.closest(".product");
-
-      if (
-        card && event.target === card &&
-        (event.key === "Enter" || event.key === " ")
-      ) {
-        event.preventDefault();
-        openProduct(card);
-      }
     });
   }
 

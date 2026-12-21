@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./css/cms.css?v=ui2"/>
   <link rel="stylesheet" href="./css/storefront.css?v=ui2"/>
   <link rel="stylesheet" href="./css/motion.css?v=ui2"/>
-  <link rel="stylesheet" href="./css/apple-ui.css?v=ui4">
+  <link rel="stylesheet" href="./css/apple-ui.css?v=gfshop3">
  
   <meta name="description" content="Gent Flowers to pracownia florystyczna z Wrocławia. Tworzymy wyjątkowe bukiety z sezonowych kwiatów i pomagamy wybrać kompozycję na każdą okazję.">
   <link rel="canonical" href="https://gentflowers.com/">
@@ -35,7 +35,7 @@
     }
   }
   </script>
-<script defer src="./js/analytics.js?v=ga1"></script>
+<script defer src="./js/analytics.js?v=gfshop3"></script>
   <script defer src="./js/preview-images.js?v=2"></script>
 </head>
  <body class="page-home">
@@ -51,33 +51,6 @@
      Napisz do nas &nearrow;
     </a>
    </div>
-   <section class="hero stack-panel" id="home">
-    <div class="hero-copy">
-     <div class="eyebrow">
-      Gent Flowers &middot;
-      <span data-i18n="studio">
-       pracownia florystyczna
-      </span>
-     </div>
-     <h1 data-i18n="heroTitle">
-      Kwiaty, kt&oacute;re m&oacute;wi&aogon; za Ciebie
-     </h1>
-     <p data-i18n="heroText">
-      Tworzymy wyj&aogon;tkowe bukiety z sezonowych kwiat&oacute;w. Na wa&zdot;ne spotkania, ma&lstrok;e rado&sacute;ci i zupe&lstrok;nie bez okazji.
-     </p>
-     <a class="button" href="/shop">
-      <span data-i18n="chooseBouquet">
-       Wybierz bukiet
-      </span>
-      <span>
-       &rarr;
-      </span>
-     </a>
-    </div>
-    <div class="hero-image">
-     <img alt="R&oacute;&zdot;owy bukiet tulipan&oacute;w" fetchpriority="high" src="./assets/preview/tulips.webp"/>
-</div>
-   </section>
    <nav aria-label="Nawigacja g&lstrok;&oacute;wna" class="nav">
     <a aria-label="Gent Flowers" class="brand" href="./index.html">
      <img alt="Gent Flowers" class="brand-logo" src="./assets/preview/logo.webp"/>
@@ -119,57 +92,34 @@
      </button>
     </div>
    </nav>
-   <section class="section stack-panel" id="collections">
-    <div class="section-head">
-     <div>
-      <div class="eyebrow" data-i18n="findOccasion">
-       Znajd&zacute; sw&oacute;j pow&oacute;d
-      </div>
-      <h2 data-i18n="collections">
-       Kolekcje
-      </h2>
+   <section class="hero stack-panel" id="home">
+    <div class="hero-copy">
+     <div class="eyebrow">
+      Gent Flowers &middot;
+      <span data-i18n="studio">
+       pracownia florystyczna
+      </span>
      </div>
-     <p data-i18n="collectionIntro">
-      Kwiaty na ma&lstrok;e i wielkie chwile
+     <h1 data-i18n="heroTitle">
+      Kwiaty, kt&oacute;re m&oacute;wi&aogon; za Ciebie
+     </h1>
+     <p data-i18n="heroText">
+      Tworzymy wyj&aogon;tkowe bukiety z sezonowych kwiat&oacute;w. Na wa&zdot;ne spotkania, ma&lstrok;e rado&sacute;ci i zupe&lstrok;nie bez okazji.
      </p>
-    </div>
-    <div class="collections">
-     <a class="collection" href="/shop">
-      <img alt="Autorska kompozycja kwiatowa" loading="lazy" src="./media/gf-be19aff2-0f9c-455a-b48a-fbd28fa7b249.webp"/>
-      <span>
-       <span data-i18n="signature">
-        Bukiety autorskie
-       </span>
-       <small data-i18n="signatureSub">
-        R&eogon;cznie uk&lstrok;adane &middot; od 190 z&lstrok;
-       </small>
+     <a class="button" href="/shop">
+      <span data-i18n="chooseBouquet">
+       Wybierz bukiet
       </span>
-     </a>
-     <a class="collection" href="/shop">
-      <img alt="Delikatny bukiet r&oacute;&zdot;" loading="lazy" src="./assets/preview/bouquet-3.webp"/>
       <span>
-       <span data-i18n="tender">
-        Chwila czu&lstrok;o&sacute;ci
-       </span>
-       <small data-i18n="tenderSub">
-        R&oacute;&zdot;e i sezonowe kwiaty
-       </small>
-      </span>
-     </a>
-     <a class="collection" href="/shop">
-      <img alt="Kwiaty w wazonie" loading="lazy" src="./assets/preview/bouquet-4.webp"/>
-      <span>
-       <span data-i18n="homeFlowers">
-        Kwiaty do domu
-       </span>
-       <small data-i18n="homeFlowersSub">
-        Kompozycje w wazonie
-       </small>
+       &rarr;
       </span>
      </a>
     </div>
+    <div class="hero-image">
+     <img alt="R&oacute;&zdot;owy bukiet tulipan&oacute;w" fetchpriority="high" src="./assets/preview/tulips.webp"/>
+</div>
    </section>
-   <section class="section stack-panel" id="shop">
+   <section class="section stack-panel" id="shop" hidden>
     <div class="section-head">
      <div>
       <div class="eyebrow" data-i18n="pickedForYou">
@@ -381,6 +331,56 @@
      </article>
     </div>
    </section>
+   <section class="section stack-panel" id="collections">
+    <div class="section-head">
+     <div>
+      <div class="eyebrow" data-i18n="findOccasion">
+       Znajd&zacute; sw&oacute;j pow&oacute;d
+      </div>
+      <h2 data-i18n="collections">
+       Kolekcje
+      </h2>
+     </div>
+     <p data-i18n="collectionIntro">
+      Kwiaty na ma&lstrok;e i wielkie chwile
+     </p>
+    </div>
+    <div class="collections">
+     <a class="collection" href="/shop">
+      <img alt="Autorska kompozycja kwiatowa" loading="lazy" src="./media/gf-be19aff2-0f9c-455a-b48a-fbd28fa7b249.webp"/>
+      <span>
+       <span data-i18n="signature">
+        Bukiety autorskie
+       </span>
+       <small data-i18n="signatureSub">
+        R&eogon;cznie uk&lstrok;adane &middot; od 190 z&lstrok;
+       </small>
+      </span>
+     </a>
+     <a class="collection" href="/shop">
+      <img alt="Delikatny bukiet r&oacute;&zdot;" loading="lazy" src="./assets/preview/bouquet-3.webp"/>
+      <span>
+       <span data-i18n="tender">
+        Chwila czu&lstrok;o&sacute;ci
+       </span>
+       <small data-i18n="tenderSub">
+        R&oacute;&zdot;e i sezonowe kwiaty
+       </small>
+      </span>
+     </a>
+     <a class="collection" href="/shop">
+      <img alt="Kwiaty w wazonie" loading="lazy" src="./assets/preview/bouquet-4.webp"/>
+      <span>
+       <span data-i18n="homeFlowers">
+        Kwiaty do domu
+       </span>
+       <small data-i18n="homeFlowersSub">
+        Kompozycje w wazonie
+       </small>
+      </span>
+     </a>
+    </div>
+   </section>
    <section class="section story stack-panel" id="story">
     <img alt="Florystka starannie uk&lstrok;ada bukiet" loading="lazy" src="./media/photo_2026-11-08_07-07-04.jpg"/>
     <div class="story-copy">
@@ -398,6 +398,7 @@
      </a>
     </div>
    </section>
+<div class="gf-service"><a href="./delivery.html" data-gf-pl="Dostawa we Wrocławiu · Płatność przy odbiorze →" data-gf-en="Delivery in Wrocław · Pay on delivery →"></a></div>
 <div class="footer-pages"><a href="./index.html">Start</a><a href="./shop.html">Katalog</a><a href="./about.html">O nas</a><a href="./delivery.html">Dostawa i płatność</a><a href="./contacts.html">Kontakt</a></div>
    <footer class="footer" id="footer">
     <a aria-label="Gent Flowers" class="brand" href="./index.html">
@@ -445,9 +446,9 @@
   </div>
 </div>
   </main>
-  <script defer src="./js/page-schema.js?v=1"></script><script defer src="./js/page-content.js?v=1"></script><script defer src="./js/collections.js?v=1"></script><script defer="" src="./js/cms.js?v=ui2">
+  <script defer src="./js/page-schema.js?v=1"></script><script defer src="./js/page-content.js?v=1"></script><script defer src="./js/collections.js?v=1"></script><script defer="" src="./js/cms.js?v=gfshop3">
   </script>
-  <script defer="" src="./js/storefront.js?v=ui2">
+  <script defer="" src="./js/storefront.js?v=gfshop3">
   </script>
 <script defer src="./js/motion.js?v=ui3"></script>
   <script defer src="./js/interactions.js?v=ui2"></script>
