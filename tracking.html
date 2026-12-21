@@ -12,6 +12,27 @@
 <script defer src="./js/analytics.js?v=gfshop3"></script>
 </head>
 <body>
+  <script>
+    (() => {
+      if (window !== window.top || !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try {
+        if (sessionStorage.getItem('gf-rose-seen')) return;
+      } catch { return; }
+      const intro = document.createElement('div');
+      intro.id = 'rose-intro';
+      intro.setAttribute('aria-hidden', 'true');
+      intro.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:hidden;display:grid;place-items:center;background:white;touch-action:none;-webkit-tap-highlight-color:transparent';
+      document.body.append(intro);
+      const script = document.createElement('script');
+      script.src = './js/rose-intro.js';
+      script.onerror = () => intro.remove();
+      const timeout = setTimeout(() => intro.remove(), 1100);
+      script.onload = () => clearTimeout(timeout);
+      intro.onclick = () => intro.remove();
+      document.head.append(script);
+    })();
+  </script>
+
 <main class="tracking-shell">
 <header class="tracking-header"><a class="tracking-brand" href="./index.html">GENT <span>FLOWERS</span></a><div class="languages" aria-label="Language"><button type="button" data-lang="pl" aria-pressed="true">PL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></header>
 <section class="tracking-card">
