@@ -1,6 +1,6 @@
 (() => {
   const root = document.documentElement;
-  const motion = () => root.classList.contains('motion-ready');
+  const motion = () => root.classList.contains('motion-ready') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tokens = getComputedStyle(root);
   const ms = key => parseFloat(tokens.getPropertyValue('--' + key));
   const ease = tokens.getPropertyValue('--ease').trim();
@@ -24,15 +24,13 @@
     }
   });
   const nav = document.querySelector('.nav');
-  const hero = document.querySelector('.hero-image');
   if (nav) sizes.observe(nav);
   let pending = false;
   function updateScroll() {
     pending = false;
     nav?.classList.toggle('is-scrolled', scrollY > 40);
-    if (hero && motion()) hero.style.setProperty('--depth', Math.min(12, Math.max(0, scrollY * .035)) + 'px');
   }
-  if (nav || hero) {
+  if (nav) {
     updateScroll();
     addEventListener('scroll', () => {
       if (!pending) requestAnimationFrame(updateScroll);
@@ -41,34 +39,13 @@
   }
 
   document.fonts.ready.then(() => document.querySelectorAll(tracks).forEach(position));
-  // All content stays visible if a frame or an observer callback is delayed.
-  const reveal = new IntersectionObserver(entries => {
-    let index = 0;
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      reveal.unobserve(target);
-      if (!motion() || target.closest('[hidden]')) continue;
-      target.style.setProperty('--delay', (index++ % 4) * ms('step') + 'ms');
-      target.classList.add('ui-reveal');
-    }
-  }, {threshold:0.04});
-  const cards = '.product,.collection';
-  const targets = tracks + ',' + cards;
-  function observe(node) {
-    if (node.matches(tracks)) sizes.observe(node);
-    else reveal.observe(node);
-  }
+  function observe(node) { sizes.observe(node); }
   function visit(node, action) {
     if (node.nodeType !== 1) return;
-    if (node.matches(targets)) action(node);
-    node.querySelectorAll(targets).forEach(action);
+    if (node.matches(tracks)) action(node);
+    node.querySelectorAll(tracks).forEach(action);
   }
   visit(document.body, observe);
-  document.addEventListener('load', ({target}) => {
-    if (target.matches?.('.product-photo img,.collection img,.hero-image img,.cms-extra-section img')) {
-      target.classList.add('ui-ready');
-    }
-  }, true);
   new MutationObserver(records => {
     const changed = new Set();
     for (const record of records) {
@@ -78,7 +55,6 @@
         continue;
       }
       for (const node of record.removedNodes) visit(node, el => {
-        reveal.unobserve(el);
         sizes.unobserve(el);
       });
       for (const node of record.addedNodes) visit(node, observe);

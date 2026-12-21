@@ -881,4 +881,8 @@
 
   $("#modalAdd")?.addEventListener("click", addToCart);
 
-})().catch(error => console.error("Gent Flowers CMS:", error));
+})().catch(error => console.error("Gent Flowers CMS:", error)).finally(async () => {
+  // The layout depends on both the CMS text and the local font metrics.
+  await document.fonts.ready;
+  document.documentElement.classList.add("gf-rendered");
+});
