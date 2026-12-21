@@ -409,7 +409,6 @@ body .cart-drawer :is(.cart-submit-order,.cart-checkout-open,.cart-copy-order),
 body .nav button.gf-menu {display:none}
 body.page-home #shop:not([hidden]) {display:block!important}
 body.page-home #story {display:grid!important}
-body.page-home #story p {display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 body.page-home .hero {margin-top:16px}
 body.page-home #shop .gf-tools,body.page-home #shop .carousel-controls {display:none}
 body .collections:has(>.collection:only-child) {grid-template-columns:1fr}
