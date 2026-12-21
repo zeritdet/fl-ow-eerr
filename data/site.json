@@ -204,11 +204,11 @@
       },
       "subtitle": {
         "pl": "Róże piwoniowe · 10 szt.",
-        "en": "Peony roses · 10 stemp."
+        "en": "Peony roses · 10 stems."
       },
       "description": {
-        "pl": "Bukiet róż piwoniowych o miękkich, pudrowych odcieniach. \nRozmiar: 40 sm",
-        "en": "A hand-tied bouquet of peonies and roses in soft blush tones.\nSize: 40 sm"
+        "pl": "Bukiet róż piwoniowych o miękkich, pudrowych odcieniach. \nRozmiar: 40 cm",
+        "en": "A hand-tied bouquet of peony roses in soft blush tones. Size: 40 cm."
       },
       "price": 85,
       "quantity_variants": [
@@ -279,7 +279,9 @@
       ],
       "product_key": "Różowa chmurka",
       "availability": "available",
-      "collections": []
+      "collections": [
+        "collection-113ac226-dd92-4d29-8b4c-25eb1b81673e"
+      ]
     },
     {
       "name": {
@@ -550,7 +552,9 @@
         "pl": "-15%",
         "en": "-15%"
       },
-      "collections": []
+      "collections": [
+        "collection-113ac226-dd92-4d29-8b4c-25eb1b81673e"
+      ]
     },
     {
       "name": {
@@ -618,7 +622,9 @@
         "pl": "-15%",
         "en": "-15%"
       },
-      "collections": []
+      "collections": [
+        "collection-113ac226-dd92-4d29-8b4c-25eb1b81673e"
+      ]
     },
     {
       "name": {
@@ -655,7 +661,9 @@
         "pl": "-15%",
         "en": "-15%"
       },
-      "collections": []
+      "collections": [
+        "collection-113ac226-dd92-4d29-8b4c-25eb1b81673e"
+      ]
     },
     {
       "currency": "zł",
