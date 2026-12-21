@@ -27,7 +27,7 @@ body #gf-cookie-panel button,body #gf-cookie-settings {font:600 14px/1 var(--san
 body #gf-cookie-settings {display:flex}
 body :is(.button,.product-quick-actions .quick,.quick,.buy-now,.modal-add,.modal-buy-now,.cart-checkout-open,.cart-submit-order,.cart-copy-order,.primary,.secondary,.order-copy-number,.order-track-link),
 #productModal .gf-product-actions .button,body #gf-cookie-panel button:first-of-type {
-  --base:var(--ink);--label:var(--white);--over:var(--green);
+  --base:#f3c4ca;--label:#632d3c;--over:#ec9eac;
   background:var(--base);color:var(--label);border:0;box-shadow:none;
   font:700 15px/1 var(--sans);letter-spacing:0;text-transform:none;min-height:var(--cta);padding:12px 20px;border-radius:var(--pill)
 }
@@ -35,7 +35,7 @@ body :is(.product-quick-actions .buy-now,.buy-now,.secondary,.order-copy-number)
   --base:var(--rose);--label:var(--wine);--over:rgb(189 119 126 / .32)
 }
 body .cart-drawer :is(.button,.cart-submit-order,.cart-copy-order,.cart-checkout-open,.order-track-link),
-#productModal .gf-product-actions .button {border-radius:var(--action);width:100%;padding:12px 8px}
+#productModal .gf-product-actions .button {border-radius:var(--pill);width:100%;padding:12px 8px}
 body :is(.text-link,.text-button,.cart-clear,.search-clear,.checkout-back,.back-link,.legal-back),body .cart-quantity .cart-remove {
   background:transparent;color:var(--wine);padding:8px;font:600 14px/1 var(--sans);height:auto;border:0
 }
@@ -194,10 +194,10 @@ body .ui-track button:focus-visible,#modalConfig button:focus-visible {outline-o
 :where(html.motion-ready) {
   &,.products.view-carousel {scroll-behavior:smooth}
   body :is(button,.button,.text-link,.legal-back,.back-link,.gf-mobile-nav a,.footer-social-link) {
-    transition:transform var(--tap) var(--spring),background-color var(--fast) var(--ease),box-shadow var(--fast) var(--ease)
+    transition:background-color 200ms var(--ease),color 180ms var(--ease),box-shadow 220ms var(--ease),filter 220ms var(--ease),scale 370ms cubic-bezier(.2,.95,.32,1.35)
   }
   body :is(button,.button,.text-link,.legal-back,.back-link,.gf-mobile-nav a,.footer-social-link):active:not(:disabled,[aria-disabled=true]) {
-    transform:scale(.97);box-shadow:inset 0 0 0 100vmax rgb(36 33 31 / .08);transition:none
+    filter:brightness(.92) blur(.45px);box-shadow:inset 0 2px 5px rgb(65 27 39 / .16);transition-duration:95ms;transition-timing-function:ease-out
   }
   .ui-track::before,.links a::after,.nav>.brand {transition:transform var(--tap) var(--ease)}
   .nav::before {transition:transform var(--tap) var(--ease),background-color var(--tap),box-shadow var(--tap)}
@@ -237,6 +237,10 @@ body .ui-track button:focus-visible,#modalConfig button:focus-visible {outline-o
     .product-modal .product-detail {transform:translateY(100%)}
     .product-modal.is-open .product-detail {transition-timing-function:var(--ease)}
   }
+}
+@media (prefers-reduced-motion:reduce) {
+  body :is(button,.button,.text-link,.legal-back,.back-link,.gf-mobile-nav a,.footer-social-link) {transition:none}
+  body :is(button,.button,.text-link,.legal-back,.back-link,.gf-mobile-nav a,.footer-social-link):active:not(:disabled,[aria-disabled=true]) {filter:brightness(.9)}
 }
 :where(html:not(.motion-ready)) {
   &,.products.view-carousel {scroll-behavior:auto}
@@ -429,7 +433,7 @@ body .gf-tools .view-controls {width:fit-content;margin:10px 0}
 body .gf-tools label {min-height:44px}
 body .product .product-info .product-description {display:none}
 body .product .product-info .product-quick-actions {position:static;display:flex;opacity:1;transform:none;grid-column:1/-1;pointer-events:auto;width:100%;align-self:end;margin-top:4px}
-body .product .product-info .product-quick-actions .quick {display:flex;position:relative;align-items:center;justify-content:center;min-height:44px;width:100%;opacity:1;transform:none;pointer-events:auto;border-radius:var(--action);font-size:14px}
+body .product .product-info .product-quick-actions .quick {display:flex;position:relative;align-items:center;justify-content:center;min-height:44px;width:100%;opacity:1;transform:none;pointer-events:auto;border-radius:var(--pill);font-size:14px}
 body .product .product-info .product-quick-actions .quick[data-added] {font-size:0}
 body .product .product-info .product-quick-actions .quick::before {content:none}
 body .product .product-info .product-options {grid-column:1/-1}
@@ -510,3 +514,40 @@ body .cart-drawer #orderConfirmation .order-track-link {display:flex}
 body .gf-tools summary:focus-visible {outline:2px solid var(--wine);outline-offset:2px}
 body .gf-tools .gf-result-count {color:var(--wine)}
 body .nav .gf-menu svg {flex-shrink:0}
+
+/* Solid rose action buttons */
+@media (hover:hover) and (pointer:fine) {
+  body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cookie-panel button:first-of-type):hover:not(:disabled,[aria-disabled=true],[data-added]) {
+    box-shadow:0 8px 13px -7px rgb(172 65 91 / .5);color:#512332;
+  }
+}
+body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cookie-panel button:first-of-type)[aria-pressed=true] {
+  background-color:var(--over);color:#512332;
+}
+body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cookie-panel button:first-of-type):active:not(:disabled,[aria-disabled=true],[data-added]),
+#productModal .gf-product-actions .button:enabled:active {
+  background-color:#97485e;color:white;box-shadow:none;
+}
+body :is(.button,.quick,.primary,.cart-checkout-open,#cartSubmitOrder):is(:disabled,[aria-disabled=true],[aria-busy=true]) {
+  background:#fae9eb;color:#895665;opacity:1;box-shadow:none;
+}
+#cartSubmitOrder:disabled {position:relative;cursor:progress}
+#cartSubmitOrder:disabled::before {
+  content:"";position:absolute;left:12px;width:13px;height:13px;
+  border:2px solid #e1b4be;border-top-color:currentColor;border-radius:50%;
+}
+@media(prefers-reduced-motion:no-preference) {
+  #cartSubmitOrder:disabled::before {animation:gf-sending .8s linear infinite}
+}
+@keyframes gf-sending {to {transform:rotate(1turn)}}
+
+@media (prefers-reduced-motion:no-preference) {
+  @media (hover:hover) and (pointer:fine) {
+    body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cookie-panel button:first-of-type):hover:not(:disabled,[aria-disabled=true],[aria-busy=true],[data-added]) {
+      scale:1.03;
+    }
+  }
+  body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cookie-panel button:first-of-type):active:not(:disabled,[aria-disabled=true],[aria-busy=true],[data-added]) {
+    scale:.96;
+  }
+}
