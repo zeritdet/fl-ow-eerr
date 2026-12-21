@@ -74,7 +74,7 @@
       "en": "We are Gent Flowers — a small initiative started by students in Wrocław. Our philosophy is simple: beautiful gestures don’t have to cost a fortune.\n\nWe believe that sometimes, just a few flowers are enough to brighten someone’s mood, spark a genuine smile, or turn an ordinary encounter into a special memory.\n\nWe aren’t a large chain of flower shops. We are a group of students who decided to build something of our own—fueled by passion, creativity, and a touch of romance.\n\nWe know all too well what a student budget looks like. That’s why we want our bouquets to be not only beautiful but also affordable. No unnecessary markups or overpaying—just fresh flowers, carefully arranged and delivered straight to you or someone special.\n\nFor a first date. For a birthday. As an apology. Or simply \"just because\"—no special occasion required.\n\nBecause, in our view, the best gifts aren’t the most expensive ones; they’re the ones that carry real emotion.\n\nGent Flowers — more smiles, less expense."
     },
     "meetGent": {
-      "pl": "Poznaj Gent ",
+      "pl": "",
       "en": "Meet Gent →"
     },
     "footerLine": {
@@ -750,7 +750,7 @@
       "pl": "Florystka starannie układa bukiet",
       "en": "A florist carefully arranging a bouquet"
     },
-    "button_url": "#footer",
+    "button_url": "",
     "gallery": [
       {
         "image": "/media/photo_2026-11-08_07-07-04.jpg",
