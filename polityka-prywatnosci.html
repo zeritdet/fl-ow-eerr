@@ -22,17 +22,19 @@
 <body>
   <script>
     (() => {
-      if (window !== window.top || !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window !== window.top || !Element.prototype.animate) return;
       try {
         if (sessionStorage.getItem('gf-rose-seen')) return;
-      } catch { return; }
+      } catch {
+        if (document.referrer.startsWith(location.origin + '/')) return;
+      }
       const intro = document.createElement('div');
       intro.id = 'rose-intro';
       intro.setAttribute('aria-hidden', 'true');
-      intro.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:hidden;display:grid;place-items:center;background:white;touch-action:none;-webkit-tap-highlight-color:transparent';
+      intro.style.cssText = 'position:fixed;inset:0;z-index:2147483647;overflow:hidden;display:grid;place-items:center;background:var(--paper,#f8f6f3);touch-action:none;-webkit-tap-highlight-color:transparent';
       document.body.append(intro);
       const script = document.createElement('script');
-      script.src = './js/rose-intro.js';
+      script.src = './js/rose-intro.js?v=rose4';
       script.onerror = () => intro.remove();
       const timeout = setTimeout(() => intro.remove(), 1100);
       script.onload = () => clearTimeout(timeout);
