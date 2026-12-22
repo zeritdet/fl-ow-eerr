@@ -563,7 +563,11 @@
   }
 
   languageButtons.forEach(button => {
-    button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    button.addEventListener("click", () => {
+      const next = button.dataset.lang;
+      if (window.GentUI) window.GentUI.switchLanguage(next, () => setLanguage(next));
+      else setLanguage(next);
+    });
   });
 
   setLanguage(lang);
@@ -691,7 +695,6 @@
     const available=!item.availability||item.availability==='available';
     if(modalAddButton){modalAddButton.disabled=!available;modalAddButton.textContent=available?addLabel():(lang==='en'?'Out of stock':'Brak w magazynie');}if(modalBuyNowButton)modalBuyNowButton.disabled=!available;
 
-    modalImage.src = getImageUrl(item.image);
     modalImage.alt = tr(item.alt);
     modalTitle.textContent = tr(item.name);
     modalDesc.textContent = tr(item.description);
@@ -714,9 +717,12 @@
         button.setAttribute("aria-pressed", String(index === 0));
         button.append(el("span", "gf-variant-count", `${Number(variant.count)} ${lang === "en" ? "flowers" : "kwiatów"}`), el("span", "gf-variant-price", formatPrice(variant.price)));
         button.addEventListener("click", () => {
+          const previous = selectedQuantityVariant;
           selectedQuantityVariant = variant;
           $$(".flower-quantity-option", segmented).forEach(option => option.setAttribute("aria-pressed", String(option === button)));
-          modalPrice.textContent = formatPrice(variant.price);
+          const next = formatPrice(variant.price);
+          if (window.GentUI) window.GentUI.changePrice(modalPrice, formatPrice(previous.price), next, Number(variant.count) > Number(previous.count));
+          else modalPrice.textContent = next;
         });
         segmented.append(button);
       });
@@ -746,12 +752,12 @@
     ];
     let selectedWrap = options.find(o => o[0] === saved?.celofan?.id) || options[0];
     let selectedBouquetColor = null;
-    const updateVariantImage = () => {
+    const updateVariantImage = (initial = false) => {
       // Use the image attached to the selected bouquet color in PageCMS.
       // Fall back to the product's original image when no variant image exists.
       const variantImage = selectedBouquetColor?.image;
       const src = getImageUrl(variantImage || item.image);
-      if (window.GentUI) window.GentUI.changePhoto(modalImage, src);
+      if (window.GentUI) window.GentUI.changePhoto(modalImage, src, initial);
       else modalImage.src = src;
       modalImage.alt = tr(item.alt);
       modalImage.classList.toggle("no-celofan", selectedWrap?.[0] === "bez");
@@ -801,7 +807,7 @@
     });
     bouquetPicker.append(bouquetChoices);
     if(bouquetOptions.length)modalConfig.insertBefore(bouquetPicker,picker);
-    updateVariantImage();
+    updateVariantImage(true);
     const terms = el("a", "gf-terms", lang === "en" ? "Wrocław delivery · Pay on delivery · Details ↗" : "Dostawa we Wrocławiu · Płatność przy odbiorze · Szczegóły ↗");
     terms.href = "./delivery.html";
     terms.target = "_blank";

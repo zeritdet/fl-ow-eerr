@@ -551,3 +551,7 @@ body :is(.button,.quick,.primary,.cart-checkout-open,#cartSubmitOrder):is(:disab
     scale:.96;
   }
 }
+
+#modalPrice .price-reel {display:inline-grid;overflow:hidden;vertical-align:bottom}
+#modalPrice .price-reel > span {grid-area:1/1;text-align:right}
+#modalZoom .photo-outgoing {position:absolute;inset:0;pointer-events:none}

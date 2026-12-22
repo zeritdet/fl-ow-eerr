@@ -106,13 +106,83 @@
     }
     animate(document.querySelector('#gfMobileCart svg'), [{transform:'none'},{transform:'translateY(-4px)'},{transform:'none'}], 'enter');
   }
-  function changePhoto(image, src) {
-    if (image.getAttribute('src') === src) return;
-    image.onload = () => {
-      image.onload = null;
-      animate(image, [{opacity:0,transform:'translateX(8px)'},{opacity:1,transform:'none'}], 'enter');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let pendingLanguage;
+  function switchLanguage(next, apply) {
+    if (pendingLanguage) {
+      pendingLanguage = {next, apply};
+      return;
+    }
+    if (next === root.lang) return;
+    if (reduced.matches || !motion()) return apply();
+    if (document.startViewTransition) {
+      pendingLanguage = {next, apply};
+      const transition = document.startViewTransition(() => {
+        const latest = pendingLanguage;
+        pendingLanguage = null;
+        if (latest.next !== root.lang) latest.apply();
+      });
+      // A second switch can interrupt the previous fade.
+      transition.ready.catch(error => {
+        if (error.name !== 'AbortError') throw error;
+      });
+    } else {
+      apply();
+      animate(document.body, [{opacity:.65}, {opacity:1}]);
+    }
+  }
+
+  function changePrice(price, previous, next, increasing) {
+    if (previous === next) return;
+    if (reduced.matches || !motion()) {
+      price.textContent = next;
+      return;
+    }
+    const reel = document.createElement('span');
+    reel.className = 'price-reel';
+    const current = document.createElement('span');
+    current.textContent = next.slice(0, next.lastIndexOf(' '));
+    const old = document.createElement('span');
+    old.textContent = previous.slice(0, previous.lastIndexOf(' '));
+    old.setAttribute('aria-hidden', 'true');
+    reel.append(old, current);
+    price.replaceChildren(reel, next.slice(current.textContent.length));
+    const shift = increasing ? 100 : -100;
+    const move = y => ({transform:'translateY(' + y + '%)'});
+    animate(old, [move(0), move(-shift)], 'enter');
+    const roll = animate(current, [move(shift), move(0)], 'enter');
+    const finish = () => {
+      if (price.firstChild === reel) price.textContent = next;
     };
+    if (roll) roll.onfinish = finish;
+    else finish();
+  }
+
+  let photoRequest = 0;
+  async function changePhoto(image, src, initial = false) {
+    const request = ++photoRequest;
+    const frame = image.parentElement;
+    if (initial || reduced.matches || !motion() || !image.naturalWidth) {
+      frame.querySelector('.photo-outgoing')?.remove();
+      image.src = src;
+      return;
+    }
+    if (image.getAttribute('src') === src) return;
+    const incoming = new Image();
+    incoming.src = src;
+    try { await incoming.decode(); }
+    catch { return; }
+    if (request !== photoRequest) return;
+    frame.querySelector('.photo-outgoing')?.remove();
+    const old = image.cloneNode(false);
+    old.removeAttribute('id');
+    old.setAttribute('aria-hidden', 'true');
+    old.classList.add('photo-outgoing');
+    image.after(old);
     image.src = src;
+    const fade = animate(old, [{opacity:1}, {opacity:0}], 'photo');
+    if (fade) fade.onfinish = () => old.remove();
+    else old.remove();
   }
 
   // Storefront replaces all rows. Compare stable line IDs before and after rendering.
@@ -157,7 +227,7 @@
       }
     };
   }
-  window.GentUI = {switchView, added, changePhoto, beforeCart};
+  window.GentUI = {switchView, added, changePhoto, changePrice, switchLanguage, beforeCart};
 
   const panel = document.querySelector('.gf-product-detail');
   if (panel) {

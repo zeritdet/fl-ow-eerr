@@ -72,7 +72,15 @@
   form.addEventListener('submit',e=>{e.preventDefault();lookup({id:fields.orderId.value,phone:fields.phone.value},fields.remember.checked);});
   $('forgetAll').addEventListener('click',()=>remove(null));
   function localize(){document.documentElement.lang=language;document.title=t('title')+' — Gent Flowers';document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===language)));button.textContent=t(busy?'loading':'check');setNotice(notice);renderSaved();if(currentOrder)render(currentOrder);}
-  document.querySelectorAll('[data-lang]').forEach(el=>el.addEventListener('click',()=>{language=el.dataset.lang;try{localStorage.setItem('gent-language',language);}catch{}localize();}));
+  document.querySelectorAll('[data-lang]').forEach(el=>el.addEventListener('click',()=>{
+    const apply=()=>{
+      language=el.dataset.lang;
+      try{localStorage.setItem('gent-language',language);}catch{}
+      localize();
+    };
+    if(window.GentUI) window.GentUI.switchLanguage(el.dataset.lang,apply);
+    else apply();
+  }));
   localize();
   if(new URLSearchParams(location.search).get('latest')==='1'){
     const r=latest();try{const url=new URL(location.href);url.searchParams.delete('latest');history.replaceState(null,'',url);}catch{}
