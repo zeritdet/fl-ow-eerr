@@ -547,3 +547,29 @@ body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cook
 #modalPrice .price-reel {display:inline-grid;overflow:hidden;vertical-align:bottom}
 #modalPrice .price-reel > span {grid-area:1/1;text-align:right}
 #modalZoom .photo-outgoing {position:absolute;inset:0;pointer-events:none}
+
+/* The panel opens through the bounds of the selected card photo. */
+#productModal.gf-morph {
+  --travel:420ms cubic-bezier(.22,.8,.24,1);
+  visibility:visible;opacity:1;transition:none;
+  background-color:transparent;backdrop-filter:blur(0);
+}
+#productModal.gf-morph .gf-product-detail {
+  transform-origin:0 0;transform:var(--card-transform);
+  clip-path:var(--card-clip);transition:none;
+}
+#productModal.gf-morph #modalZoom::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--card-photo) center/cover no-repeat;
+}
+#productModal.gf-expanded {
+  background-color:rgb(36 33 31 / .48);backdrop-filter:blur(6px);
+}
+#productModal.gf-expanded .gf-product-detail {
+  transform:translate(0,0) scale(1);clip-path:inset(0 round var(--panel));
+}
+#productModal.gf-expanded #modalZoom::after {opacity:0}
+#productModal.gf-moving {transition:background-color var(--travel),backdrop-filter var(--travel)}
+#productModal.gf-moving .gf-product-detail {transition:transform var(--travel),clip-path var(--travel)}
+#productModal.gf-moving #modalZoom::after {transition:opacity 260ms ease}
+#productModal.gf-moving.gf-expanded #modalZoom::after {transition-delay:70ms}

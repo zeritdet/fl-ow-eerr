@@ -673,6 +673,49 @@
     };
   }
 
+  // Map the visible photo window to its card without changing layout.
+  function moveProduct(opening) {
+    if (!modal.classList.contains("gf-morph")) {
+      const photo = activeCard?.querySelector(".product-photo");
+      const thumb = photo?.querySelector("img");
+      const target = photo?.getBoundingClientRect();
+      if (!thumb?.naturalWidth || !target.width || target.bottom <= 0 || target.top >= innerHeight ||
+          target.right <= 0 || target.left >= innerWidth) return;
+      // Return scrolled content to the photo as the panel contracts.
+      const offset = opening ? 0 : modalScroll?.scrollTop;
+      if (offset) modalScroll.scrollTop = 0;
+      modal.classList.add("gf-morph");
+      modal.classList.toggle("gf-expanded", !opening);
+      const box = modalPanel.getBoundingClientRect();
+      const image = modalImage.getBoundingClientRect();
+      if (offset) {
+        for (const child of modalScroll.children) {
+          child.animate([{translate:`0 -${offset}px`}, {translate:"0 0"}], {duration:320, easing:"ease-out"});
+        }
+      }
+      const scale = Math.max(target.width / image.width, target.height / image.height);
+      const x = image.left - box.left + (image.width - target.width / scale) / 2;
+      const y = image.top - box.top + (image.height - target.height / scale) / 2;
+      const dx = target.left - box.left - x * scale;
+      const dy = target.top - box.top - y * scale;
+      const right = box.width - x - target.width / scale;
+      const bottom = box.height - y - target.height / scale;
+      modal.style.setProperty("--card-transform", `translate(${dx}px,${dy}px) scale(${scale})`);
+      modal.style.setProperty("--card-clip", `inset(${y}px ${right}px ${bottom}px ${x}px round ${12 / scale}px)`);
+      modal.style.setProperty("--card-photo", `url("${thumb.currentSrc || thumb.src}")`);
+      modalPanel.getBoundingClientRect();
+      modal.classList.add("gf-moving");
+    }
+    modal.classList.toggle("gf-expanded", opening);
+    const travel = modalPanel.getAnimations().find(a => a.transitionProperty === "clip-path");
+    if (travel) travel.onfinish = finishProductMove;
+    else finishProductMove();
+  }
+
+  function finishProductMove() {
+    modal.classList.remove("gf-morph", "gf-moving", "gf-expanded");
+    for (const name of ["--card-transform", "--card-clip", "--card-photo"]) modal.style.removeProperty(name);
+  }
   function openProduct(card, saved) {
     if (
       !modal ||
@@ -686,6 +729,7 @@
 
     lastFocus = document.activeElement;
     priorOverflow = document.body.style.overflow;
+    if (card !== activeCard && modal.classList.contains("gf-morph")) finishProductMove();
     activeCard = card;
     localizeModal();
     closeZoom(false);
@@ -824,20 +868,22 @@
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     if(modalScroll)modalScroll.scrollTop=0;
-    modalPanel.focus();
+    moveProduct(true);
+    modalPanel.focus({preventScroll:true});
   }
 
   function closeProduct() {
     if (!modal) return;
 
+    moveProduct(false);
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     selectedQuantityVariant = null;
     closeZoom(false);
     document.body.style.overflow = priorOverflow;
 
-    if(lastFocus?.isConnected && activeCard?.contains(lastFocus))lastFocus.focus();
-    else if (activeCard?.isConnected) $(".quick", activeCard)?.focus();
+    if(lastFocus?.isConnected && activeCard?.contains(lastFocus))lastFocus.focus({preventScroll:true});
+    else if (activeCard?.isConnected) $(".quick", activeCard)?.focus({preventScroll:true});
   }
 
   function addToCart() {
