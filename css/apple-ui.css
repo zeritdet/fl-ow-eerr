@@ -238,10 +238,6 @@ body .ui-track button:focus-visible,#modalConfig button:focus-visible {outline-o
     .product-modal.is-open .product-detail {transition-timing-function:var(--ease)}
   }
 }
-@media (prefers-reduced-motion:reduce) {
-  body :is(button,.button,.text-link,.legal-back,.back-link,.gf-mobile-nav a,.footer-social-link) {transition:none}
-  body :is(button,.button,.text-link,.legal-back,.back-link,.gf-mobile-nav a,.footer-social-link):active:not(:disabled,[aria-disabled=true]) {filter:brightness(.9)}
-}
 :where(html:not(.motion-ready)) {
   &,.products.view-carousel {scroll-behavior:auto}
   body :is(button,.button,.text-link,.gf-mobile-nav a):active:enabled {opacity:.75}
@@ -536,20 +532,16 @@ body :is(.button,.quick,.primary,.cart-checkout-open,#cartSubmitOrder):is(:disab
   content:"";position:absolute;left:12px;width:13px;height:13px;
   border:2px solid #e1b4be;border-top-color:currentColor;border-radius:50%;
 }
-@media(prefers-reduced-motion:no-preference) {
-  #cartSubmitOrder:disabled::before {animation:gf-sending .8s linear infinite}
-}
+#cartSubmitOrder:disabled::before {animation:gf-sending .8s linear infinite}
 @keyframes gf-sending {to {transform:rotate(1turn)}}
 
-@media (prefers-reduced-motion:no-preference) {
-  @media (hover:hover) and (pointer:fine) {
-    body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cookie-panel button:first-of-type):hover:not(:disabled,[aria-disabled=true],[aria-busy=true],[data-added]) {
-      scale:1.03;
-    }
+@media (hover:hover) and (pointer:fine) {
+  body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cookie-panel button:first-of-type):hover:not(:disabled,[aria-disabled=true],[aria-busy=true],[data-added]) {
+    scale:1.03;
   }
-  body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cookie-panel button:first-of-type):active:not(:disabled,[aria-disabled=true],[aria-busy=true],[data-added]) {
-    scale:.96;
-  }
+}
+body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cookie-panel button:first-of-type):active:not(:disabled,[aria-disabled=true],[aria-busy=true],[data-added]) {
+  scale:.96;
 }
 
 #modalPrice .price-reel {display:inline-grid;overflow:hidden;vertical-align:bottom}

@@ -106,7 +106,6 @@
     }
     animate(document.querySelector('#gfMobileCart svg'), [{transform:'none'},{transform:'translateY(-4px)'},{transform:'none'}], 'enter');
   }
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let pendingLanguage;
   function switchLanguage(next, apply) {
     if (pendingLanguage) {
@@ -114,7 +113,7 @@
       return;
     }
     if (next === root.lang) return;
-    if (reduced.matches || !motion()) return apply();
+    if (!motion()) return apply();
     if (document.startViewTransition) {
       pendingLanguage = {next, apply};
       const transition = document.startViewTransition(() => {
@@ -134,7 +133,7 @@
 
   function changePrice(price, previous, next, increasing) {
     if (previous === next) return;
-    if (reduced.matches || !motion()) {
+    if (!motion()) {
       price.textContent = next;
       return;
     }
@@ -162,7 +161,7 @@
   async function changePhoto(image, src, initial = false) {
     const request = ++photoRequest;
     const frame = image.parentElement;
-    if (initial || reduced.matches || !motion() || !image.naturalWidth) {
+    if (initial || !motion() || !image.naturalWidth) {
       frame.querySelector('.photo-outgoing')?.remove();
       image.src = src;
       return;
