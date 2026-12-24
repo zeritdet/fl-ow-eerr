@@ -138,6 +138,8 @@
       a.href = GentCollections.url(item);
       const img = el("img");
       const assigned=(data.products||[]).find(p=>p.availability!=="hidden"&&(p.collections||[]).includes(GentCollections.key(item)));
+      img.loading = "lazy";
+      img.decoding = "async";
       setImage(img, item.image || assigned?.image, item.alt || assigned?.alt);
       a.append(img);
       const title = el("span", "", tr(item.title));
@@ -183,12 +185,25 @@
     if (next) next.disabled = index >= cards.length - 1;
   }
 
+  const cardThumbnails = {
+    "/media/gf-5bab947a-f3c0-46dd-8813-5a7bf85af50f.webp": "/assets/preview/small-gf-5bab947a-f3c0-46dd-8813-5a7bf85af50f.webp",
+    "/media/gf-6d77fbaf-82fc-4139-9fd3-ee0e92ff25dd.webp": "/assets/preview/small-gf-6d77fbaf-82fc-4139-9fd3-ee0e92ff25dd.webp",
+    "/media/gf-09304839-e4f0-4948-bc19-d6349bb1d581.webp": "/assets/preview/small-gf-09304839-e4f0-4948-bc19-d6349bb1d581.webp",
+    "/media/gf-c1266284-540c-4adc-a93f-5e10ea1e2df8.webp": "/assets/preview/small-gf-c1266284-540c-4adc-a93f-5e10ea1e2df8.webp",
+    "/media/gf-cd563a9a-ad19-4de3-8cc4-0a703b082e4f.webp": "/assets/preview/small-gf-cd563a9a-ad19-4de3-8cc4-0a703b082e4f.webp"
+};
+
   function productCard(item, index) {
     const article = el("article", "product");
     const photo = el("div", "product-photo");
     const img = el("img");
     img.decoding = 'async';
     if (index >= 4) img.loading = 'lazy';
+    const small = cardThumbnails[item.image];
+    if (small && !window.GentPreviewImages?.[item.image]) {
+      img.sizes = "(max-width: 600px) 46vw, 300px";
+      img.srcset = small + " 480w, " + item.image + " 1254w";
+    }
     setImage(img, item.image, item.alt);
     photo.append(img);
 
@@ -214,7 +229,7 @@
 
     const info = el("div", "product-info");
     const head = el("div");
-    const name = el("div", "product-name", tr(item.name));
+    const name = el("h3", "product-name", tr(item.name));
     const sub = el("div", "product-sub", tr(item.subtitle));
     head.append(name, sub);
 
@@ -713,7 +728,7 @@
       const cover = Math.max(target.width / thumb.naturalWidth, target.height / thumb.naturalHeight);
       const fit = Math.min(image.width / thumb.naturalWidth, image.height / thumb.naturalHeight);
       modal.style.setProperty("--card-zoom", cover * hover / (scale * fit));
-      modal.classList.toggle("gf-same-photo", thumb.currentSrc === modalImage.src);
+      modal.classList.toggle("gf-same-photo", thumb.src === modalImage.src);
       const x = image.left - box.left + (image.width - target.width / scale) / 2;
       const y = image.top - box.top + (image.height - target.height / scale) / 2;
       const dx = target.left - box.left - x * scale;

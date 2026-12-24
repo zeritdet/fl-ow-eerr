@@ -662,3 +662,16 @@ html {-webkit-tap-highlight-color:transparent;accent-color:var(--wine)}
   .page-home #home.hero::before {width:84%;height:78%;bottom:0;left:4%}
   .page-home #home.hero::after {animation:none;top:-22%;right:22%;width:96%;height:78%}
 }
+
+/* Keep compact labels centred inside touch targets. */
+body .footer-pages a, body .footer-legal a {min-width:44px;justify-content:center}
+body :is(.nav,.footer) .brand {min-height:44px;display:flex;align-items:center}
+body .gf-delivery-info h2 {margin:0 0 16px}
+.gf-delivery-info details {border-top:1px solid var(--line)}
+.gf-delivery-info summary {cursor:pointer;padding:14px 0;font-weight:700;line-height:1.4}
+.gf-delivery-info summary::marker {color:var(--wine)}
+.gf-delivery-info details p {margin:0 0 18px;max-width:66ch;line-height:1.6}
+.gf-delivery-info address,.gf-city {display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;font-style:normal}
+.gf-delivery-info address {border-top:1px solid var(--line);padding-top:12px}
+.gf-delivery-info address a,.gf-city a {display:inline-flex;align-items:center;min-height:44px;color:var(--wine);text-underline-offset:4px}
+body .product h3.product-name {margin:0}
