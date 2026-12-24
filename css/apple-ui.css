@@ -590,3 +590,10 @@ body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cook
 #productModal.gf-moving.gf-expanded :is(.modal-copy,.gf-product-actions,.modal-close,.gf-photo-hint,.ui-handle) {
   opacity:1;transition:opacity 170ms ease 90ms;
 }
+
+/* Cover delegated taps on cards as well as native controls. */
+html {-webkit-tap-highlight-color:transparent;accent-color:var(--wine)}
+:where(button,.button,[role="button"],summary,.product-photo,.collection img,.language,.languages) {
+  -webkit-user-select:none;user-select:none;
+}
+::selection {background-color:var(--rose);color:var(--ink)}
