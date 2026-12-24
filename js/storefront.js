@@ -87,7 +87,7 @@
   if (links) {
     for (const [url,pl,en] of [["delivery","Dostawa i płatność","Delivery and payment"],["contacts","Kontakt","Contact"]]) {
       const link = document.createElement("a");
-      link.href = "./" + url + ".html";
+      link.href = "./" + url;
       link.className = "gf-menu-extra";
       link.dataset.gfPl = pl;
       link.dataset.gfEn = en;
@@ -211,7 +211,7 @@
   searchButton?.addEventListener("click", () => {
     if (!searchPanel) return;
     if (!document.body.classList.contains("page-shop") && !(document.body.classList.contains("page-collection") && grid?.getClientRects().length && grid.children.length)) {
-      location.href = "./shop.html?search=1";
+      location.href = "./shop?search=1";
       return;
     }
     searchPanel.hidden = !searchPanel.hidden;
@@ -254,7 +254,7 @@
     confirmationPanel.hidden = true;
     confirmationPanel.setAttribute("role", "status");
     confirmationPanel.setAttribute("aria-live", "polite");
-    confirmationPanel.innerHTML = `<div class="order-confirmation-icon" aria-hidden="true">✓</div><h3>${label("Dziękujemy za zamówienie!", "Thank you for your order!")}</h3><p>${label("Twoje zamówienie zostało wysłane. Status możesz sprawdzić bez ponownego wpisywania danych.", "Your order has been sent. You can check its status without re-entering your details.")}</p><p class="order-confirmation-number-label">${label("Twój numer zamówienia:", "Your order number:")}</p><p class="order-confirmation-number" id="confirmationOrderNumber"></p><p class="order-confirmation-hint">${label("Na innym urządzeniu użyj numeru zamówienia i telefonu.", "On another device, use your order number and phone.")}</p><button class="order-copy-number" id="copyOrderNumber" type="button">${label("Kopiuj numer", "Copy order number")}</button><a class="button order-track-link" href="./tracking.html?latest=1">${label("Śledź zamówienie", "Track your order")} →</a>`;
+    confirmationPanel.innerHTML = `<div class="order-confirmation-icon" aria-hidden="true">✓</div><h3>${label("Dziękujemy za zamówienie!", "Thank you for your order!")}</h3><p>${label("Twoje zamówienie zostało wysłane. Status możesz sprawdzić bez ponownego wpisywania danych.", "Your order has been sent. You can check its status without re-entering your details.")}</p><p class="order-confirmation-number-label">${label("Twój numer zamówienia:", "Your order number:")}</p><p class="order-confirmation-number" id="confirmationOrderNumber"></p><p class="order-confirmation-hint">${label("Na innym urządzeniu użyj numeru zamówienia i telefonu.", "On another device, use your order number and phone.")}</p><button class="order-copy-number" id="copyOrderNumber" type="button">${label("Kopiuj numer", "Copy order number")}</button><a class="button order-track-link" href="./tracking?latest=1">${label("Śledź zamówienie", "Track your order")} →</a>`;
     cartDrawer.append(confirmationPanel);
   }
   confirmationPanel?.addEventListener("click", async event => {
@@ -537,7 +537,7 @@
     const bar=document.createElement("nav"); bar.className="gf-mobile-nav"; bar.setAttribute("aria-label",text("Szybka nawigacja","Quick navigation"));
     const icons={home:'<path d="M3 10 12 3l9 7v10h-6v-7H9v7H3z"/>',shop:'<path d="M4 7h16l-1 14H5zM8 8V6a4 4 0 0 1 8 0v2"/>',heart:'<path d="M12 21 4 13C-2 6 7 1 12 8c5-7 14-2 8 5z"/>',cart:'<path d="M3 5h2l3 11h11l3-9H6M9 20h.01M18 20h.01"/>'};
     const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]}</svg>`;
-    bar.innerHTML=`<a href="./index.html">${icon('home')}<span data-gf-pl="Start" data-gf-en="Home">Start</span></a><a href="./shop.html">${icon('shop')}<span data-gf-pl="Katalog" data-gf-en="Shop">Katalog</span></a><a href="./shop.html?favorites=1#shop">${icon('heart')}<span data-gf-pl="Ulubione" data-gf-en="Favorites">Ulubione</span></a><button type="button" id="gfMobileCart">${icon('cart')}<span data-gf-pl="Koszyk" data-gf-en="Cart">Koszyk</span><small id="mobileCartCount"></small></button>`;
+    bar.innerHTML=`<a href="./">${icon('home')}<span data-gf-pl="Start" data-gf-en="Home">Start</span></a><a href="./shop">${icon('shop')}<span data-gf-pl="Katalog" data-gf-en="Shop">Katalog</span></a><a href="./shop?favorites=1#shop">${icon('heart')}<span data-gf-pl="Ulubione" data-gf-en="Favorites">Ulubione</span></a><button type="button" id="gfMobileCart">${icon('cart')}<span data-gf-pl="Koszyk" data-gf-en="Cart">Koszyk</span><small id="mobileCartCount"></small></button>`;
     document.body.append(bar); $("#gfMobileCart").addEventListener("click",openCart); document.body.classList.add("gf-mobile-enabled");
   }
   document.addEventListener("gf-language", () => {

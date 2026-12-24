@@ -4,6 +4,6 @@ globalThis.GentCollections = {
     return new URL(collection.url || '', 'https://gentflowers.com/').searchParams.get('id') || '';
   },
   url(collection) {
-    return './collection.html?id=' + encodeURIComponent(this.key(collection));
+    return './collection?id=' + encodeURIComponent(this.key(collection));
   }
 };

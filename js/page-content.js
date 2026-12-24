@@ -2,7 +2,7 @@
   const S=PageSchema;
   function render(data,lang) {
     const file=window.GentPreviewPage||location.pathname.split('/').pop()||'index.html';
-    const page=S.pages.find(p=>p.id!=='shared'&&p.url==='./'+file);
+    const page=S.pages.find(p=>p.id!=='shared'&&p.url==='./'+(file.endsWith('.html')?file:file+'.html'));
     if(!page)return;
     const tr=value=>typeof value==='string'?value:(value?.[lang]||value?.pl||value?.en||'');
     if(['terms','privacy'].includes(page.id)) {

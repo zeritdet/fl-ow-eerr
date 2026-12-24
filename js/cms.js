@@ -11,7 +11,7 @@
   const formatPrice = n => `${Number(n).toLocaleString(lang === "en" ? "en-GB" : "pl-PL", {maximumFractionDigits:2})} zł`;
   const validVariants = item => (Array.isArray(item.quantity_variants) ? item.quantity_variants : []).filter(v => Number.isInteger(Number(v.count)) && Number(v.count)>0 && Number.isFinite(Number(v.price)) && Number(v.price)>0);
   const cardPrice = item => {const variants=validVariants(item); if(!variants.length)return formatPrice(item.price); const prices=variants.map(v=>Number(v.price)); return (Math.min(...prices)!==Math.max(...prices)?(lang==='en'?'From ':'Od '):'')+formatPrice(Math.min(...prices));};
-  const safeUrl = value => /^(https?:\/\/|mailto:|tel:|\/|#|\.{1,2}\/)/i.test(String(value||"")) ? value : "#";
+  const safeUrl = value => /^(https?:\/\/|mailto:|tel:|\/|#|\.{1,2}\/)/i.test(String(value||"")) ? String(value).replace(/^(\.?\/)(shop|about|contacts|collection|delivery|tracking|regulamin|polityka-prywatnosci)\.html(?=[?#]|$)/, "$1$2") : "#";
 
   const getImageUrl = value => {
     if (!value) return "";
@@ -36,12 +36,13 @@
     if (node) {
       node.hidden = !src;
       if (!src) { node.removeAttribute('src'); return; }
-      node.src = getImageUrl(preview(src));
+      const url = getImageUrl(preview(src));
+      if (node.src !== new URL(url, document.baseURI).href) node.src = url;
       node.alt = tr(alt);
     }
   };
 
-  document.title = data.brand?.name || "Gent Flowers";
+
   const logo = data.brand?.logo || "./gent-flowers-logo.png";
   $$(".brand-logo").forEach(img => {
     img.src = getImageUrl(preview(logo));
@@ -90,10 +91,10 @@
     about: ["O nas", "About us"]
   };
   const navFallbacks = {
-    home: { label: { pl: "Start", en: "Home" }, url: "./index.html" },
-    bouquets: { label: { pl: "Katalog", en: "Catalog" }, url: "./shop.html" },
-    collections: { label: { pl: "Kolekcje", en: "Collections" }, url: "./collection.html" },
-    about: { label: { pl: "O nas", en: "About us" }, url: "./about.html" }
+    home: { label: { pl: "Start", en: "Home" }, url: "./" },
+    bouquets: { label: { pl: "Katalog", en: "Catalog" }, url: "./shop" },
+    collections: { label: { pl: "Kolekcje", en: "Collections" }, url: "./collection" },
+    about: { label: { pl: "O nas", en: "About us" }, url: "./about" }
   };
   const navItemsByKey = {};
   Object.entries(navAliases).forEach(([key, aliases], index) => {
@@ -105,10 +106,10 @@
   });
 
   const canonicalNavUrls = {
-    home: "./index.html",
-    bouquets: "./shop.html",
-    collections: "./collection.html",
-    about: "./about.html"
+    home: "./",
+    bouquets: "./shop",
+    collections: "./collection",
+    about: "./about"
   };
   navLinks.forEach(a => {
     const item = navItemsByKey[a.dataset.i18n];
@@ -129,7 +130,7 @@
     if (!isCollectionPage && $("#collections")) $("#collections").hidden = !visible.length;
     if (isCollectionPage && !visible.length) {
       const link = el("a", "button", lang === "en" ? "Browse bouquets" : "Zobacz bukiety");
-      link.href = "./shop.html";
+      link.href = "./shop";
       collectionRoot.append(link);
     }
     (isCollectionPage ? visible : visible.slice(0,3)).forEach(item => {
@@ -267,7 +268,7 @@
       if (!all) {
         all = el("a", "text-link");
         all.id = "allBouquets";
-        all.href = "./shop.html";
+        all.href = "./shop";
         $("#shop").append(all);
       }
       all.textContent = lang === "en" ? "Browse all bouquets →" : "Wszystkie bukiety →";
@@ -288,10 +289,16 @@
   function renderCollectionPage(){
     if(!isCollectionPage)return;
     const overview=!collectionId;
+    if (!overview && $('#collectionOverview h1')) {
+      const title = $('#collectionOverview h1');
+      title.removeAttribute('data-i18n');
+      title.id = 'collectionTitle';
+      $('.collection-hero #collectionTitle').replaceWith(title);
+    }
     $('#collectionOverview').hidden=!overview;
     $('.collection-hero').hidden=overview;
     $('#shop').hidden=overview;
-    if(overview){document.title=lang==='en'?'Collections — Gent Flowers':'Kolekcje — Gent Flowers';return;}
+    if(overview){document.title=lang==='en'?'Collections — Gent Flowers':'Kolekcje kwiatowe — Gent Flowers Wrocław';return;}
     $('#collectionTitle').textContent=activeCollection?tr(activeCollection.title):(lang==='en'?'Collection not found':'Nie znaleziono kolekcji');
     $('#collectionDescription').textContent=activeCollection?tr(activeCollection.description||activeCollection.subtitle):(lang==='en'?'Choose a collection from the list.':'Wybierz kolekcję z listy.');
     const assigned=(data.products||[]).find(p=>p.availability!=='hidden'&&(p.collections||[]).includes(collectionId));
@@ -303,14 +310,14 @@
     empty.hidden = grid.children.length > 0;
     if (!empty.hidden) {
       const link = el("a", "button", lang === "en" ? "Browse bouquets" : "Zobacz bukiety");
-      link.href = "./shop.html";
+      link.href = "./shop";
       empty.replaceChildren(lang === "en" ? "No bouquets in this collection right now. " : "Obecnie nie ma bukietów w tej kolekcji. ", link);
     }
     if(activeCollection)document.title=tr(activeCollection.title)+' — Gent Flowers';
   }
 
   setText("#shop .section-head .eyebrow", data.texts?.pickedForYou);
-  setText("#shop h2", data.texts?.favoriteBouquets);
+  setText("#shop [data-i18n=favoriteBouquets]", data.texts?.favoriteBouquets);
   setText("#shop .section-head p", data.texts?.freshDaily);
 
   let storyIndex=0;
@@ -354,7 +361,7 @@
   }
 
   setText("#story .eyebrow", data.texts?.ourStudio);
-  setText("#story h2", data.texts?.storyTitle);
+  setText("#story [data-i18n=storyTitle]", data.texts?.storyTitle);
   setText("#story p", data.texts?.storyText);
 
   const storyLink = $("#story .text-link");
@@ -520,7 +527,8 @@
       const links = $$("a", nav);
       const keys={"index.html":"footerHome","shop.html":"footerCatalog","collection.html":"footerCollections","about.html":"footerAbout","delivery.html":"footerDelivery","contacts.html":"footerContact"};
       links.forEach((link, index) => {
-        const key=keys[new URL(link.href).pathname.split("/").pop()];
+        const slug=new URL(link.href).pathname.split("/").pop() || "index";
+        const key=keys[slug.replace(/\.html$/, "")+".html"];
         if(sharedLabels[key])link.textContent=sharedLabels[key];
       });
     });
@@ -859,7 +867,7 @@
     if(bouquetOptions.length)modalConfig.insertBefore(bouquetPicker,picker);
     updateVariantImage(true);
     const terms = el("a", "gf-terms", lang === "en" ? "Wrocław delivery · Pay on delivery · Details ↗" : "Dostawa we Wrocławiu · Płatność przy odbiorze · Szczegóły ↗");
-    terms.href = "./delivery.html";
+    terms.href = "./delivery";
     terms.target = "_blank";
     terms.rel = "noopener";
     modalConfig.append(terms);
