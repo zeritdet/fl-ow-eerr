@@ -675,3 +675,19 @@ body .gf-delivery-info h2 {margin:0 0 16px}
 .gf-delivery-info address {border-top:1px solid var(--line);padding-top:12px}
 .gf-delivery-info address a,.gf-city a {display:inline-flex;align-items:center;min-height:44px;color:var(--wine);text-underline-offset:4px}
 body .product h3.product-name {margin:0}
+
+body .footer-pages a { opacity:1; color:var(--wine); }
+.product-name a { color:inherit; text-decoration:none; }
+.product-name a:hover { text-decoration:underline; }
+#bouquet-page { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,72px); align-items:center; }
+#bouquet-page > img { display:block; width:100%; height:auto; max-height:70vh; object-fit:contain; border-radius:18px; }
+#bouquet-page h1 { font:600 clamp(32px,4vw,56px)/1.1 "Cormorant Garamond",serif; margin:24px 0 12px; }
+#bouquet-page p { line-height:1.65; margin:16px 0; }
+#bouquet-page a { color:var(--wine); }
+#bouquet-page .quick { position:static; opacity:1; visibility:visible; pointer-events:auto; }
+@media(max-width:760px) {
+  #bouquet-page { grid-template-columns:1fr; }
+  #bouquet-page > img { max-height:46vh; }
+}
+#bouquet-page details { margin:16px 0; }
+#bouquet-page summary { cursor:pointer; }

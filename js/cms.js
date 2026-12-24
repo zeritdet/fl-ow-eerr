@@ -4,7 +4,9 @@
   const data = await response.json();
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
-  let lang = localStorage.getItem("gent-language") || "pl";
+  const routes = JSON.parse(document.getElementById("gf-routes")?.textContent || "null");
+  const localPath = path => (lang === "en" ? "/en" : "") + path;
+  let lang = routes ? document.documentElement.lang : localStorage.getItem("gent-language") || "pl";
   const tr = value => value && typeof value === "object" ? (value[lang] ?? value.pl ?? value.en ?? "") : (value ?? "");
   const addLabel = () => lang === "en" ? "Add to cart" : "Dodaj do koszyka";
   const addedLabel = () => lang === "en" ? "Added to cart" : "Dodano do koszyka";
@@ -36,9 +38,22 @@
     if (node) {
       node.hidden = !src;
       if (!src) { node.removeAttribute('src'); return; }
+      if (window.GentPreviewPage) node.removeAttribute("srcset");
+      const asset = routes?.images[src];
+      if (node.closest("#story")) {
+        node.removeAttribute("srcset");
+        node.removeAttribute("width");
+        node.removeAttribute("height");
+      }
+      if (asset && !node.closest(".hero-image")) {
+        node.width = asset.width;
+        node.height = asset.height;
+        node.sizes = node.id === "collectionCover" ? "(max-width:760px) 90vw, 480px" : node.sizes || "(max-width:760px) 90vw, 360px";
+        node.srcset = asset.srcset;
+      }
       const url = getImageUrl(preview(src));
       if (node.src !== new URL(url, document.baseURI).href) node.src = url;
-      node.alt = tr(alt);
+      node.alt = tr(alt) || (node.closest("#story") ? "Gent Flowers · Wrocław" : "Gent Flowers");
     }
   };
 
@@ -119,7 +134,7 @@
   });
 
   const isCollectionPage=document.body.classList.contains("page-collection");
-  const collectionId=new URLSearchParams(window.GentPreviewSearch??location.search).get("id");
+  const collectionId=routes?.collection || new URLSearchParams(window.GentPreviewSearch??location.search).get("id");
   const activeCollection=(data.collections||[]).find(c=>GentCollections.key(c)===collectionId);
   const collectionRoot = $(".collections");
   function renderCollections() {
@@ -135,7 +150,8 @@
     }
     (isCollectionPage ? visible : visible.slice(0,3)).forEach(item => {
       const a = el("a", "collection");
-      a.href = GentCollections.url(item);
+      const path = routes?.groups[GentCollections.key(item)];
+      a.href = path ? localPath(path) : GentCollections.url(item);
       const img = el("img");
       const assigned=(data.products||[]).find(p=>p.availability!=="hidden"&&(p.collections||[]).includes(GentCollections.key(item)));
       img.loading = "lazy";
@@ -198,9 +214,11 @@
     const photo = el("div", "product-photo");
     const img = el("img");
     img.decoding = 'async';
+    if (!index && routes?.path === "/shop") img.fetchPriority = "high";
     if (index >= 4) img.loading = 'lazy';
     const small = cardThumbnails[item.image];
-    if (small && !window.GentPreviewImages?.[item.image]) {
+    if (routes?.images[item.image]) img.sizes = "(max-width:600px) 46vw, 300px";
+    else if (small && !window.GentPreviewImages?.[item.image]) {
       img.sizes = "(max-width: 600px) 46vw, 300px";
       img.srcset = small + " 480w, " + item.image + " 1254w";
     }
@@ -230,6 +248,12 @@
     const info = el("div", "product-info");
     const head = el("div");
     const name = el("h3", "product-name", tr(item.name));
+    const path = routes?.products[item.product_key || item.name.pl];
+    if (path) {
+      const link = el("a", "", tr(item.name));
+      link.href = localPath(path);
+      name.replaceChildren(link);
+    }
     const sub = el("div", "product-sub", tr(item.subtitle));
     head.append(name, sub);
 
@@ -313,7 +337,7 @@
     $('#collectionOverview').hidden=!overview;
     $('.collection-hero').hidden=overview;
     $('#shop').hidden=overview;
-    if(overview){document.title=lang==='en'?'Collections — Gent Flowers':'Kolekcje kwiatowe — Gent Flowers Wrocław';return;}
+    if(overview){if(!routes)document.title=lang==='en'?'Collections — Gent Flowers':'Kolekcje kwiatowe — Gent Flowers Wrocław';return;}
     $('#collectionTitle').textContent=activeCollection?tr(activeCollection.title):(lang==='en'?'Collection not found':'Nie znaleziono kolekcji');
     $('#collectionDescription').textContent=activeCollection?tr(activeCollection.description||activeCollection.subtitle):(lang==='en'?'Choose a collection from the list.':'Wybierz kolekcję z listy.');
     const assigned=(data.products||[]).find(p=>p.availability!=='hidden'&&(p.collections||[]).includes(collectionId));
@@ -328,7 +352,7 @@
       link.href = "./shop";
       empty.replaceChildren(lang === "en" ? "No bouquets in this collection right now. " : "Obecnie nie ma bukietów w tej kolekcji. ", link);
     }
-    if(activeCollection)document.title=tr(activeCollection.title)+' — Gent Flowers';
+    if(!routes && activeCollection)document.title=tr(activeCollection.title)+' — Gent Flowers';
   }
 
   setText("#shop .section-head .eyebrow", data.texts?.pickedForYou);
@@ -346,7 +370,7 @@
     if(!photos.length)return;
     gallery.setAttribute('role','region');gallery.setAttribute('aria-roledescription',lang==='en'?'carousel':'karuzela');
     gallery.setAttribute('aria-label',lang==='en'?'Our studio photos':'Zdjęcia naszej pracowni');gallery.tabIndex=0;
-    const photo=el('img');photo.loading='lazy';photo.draggable=false;gallery.append(photo);
+    const photo=el('img');photo.loading=routes?.path==='/about'?'eager':'lazy';photo.draggable=false;gallery.append(photo);
     const controls=el('div','story-gallery-controls'),previous=el('button','','‹'),next=el('button','','›'),count=el('span');
     previous.type=next.type='button';previous.setAttribute('aria-label',lang==='en'?'Previous photo':'Poprzednie zdjęcie');next.setAttribute('aria-label',lang==='en'?'Next photo':'Następne zdjęcie');
     count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');controls.append(previous,count,next);controls.hidden=photos.length<2;gallery.append(controls);
@@ -379,10 +403,14 @@
   setText("#story [data-i18n=storyTitle]", data.texts?.storyTitle);
   setText("#story p", data.texts?.storyText);
 
+  const about = document.body.classList.contains("page-about");
+  const storyLabel = () => tr(data.texts?.meetGent) || (about
+    ? (lang === "en" ? "Browse bouquets →" : "Zobacz bukiety →")
+    : (lang === "en" ? "About Gent →" : "Poznaj Gent →"));
   const storyLink = $("#story .text-link");
   if (storyLink) {
-    storyLink.textContent = tr(data.texts?.meetGent);
-    storyLink.href = safeUrl(data.story?.button_url);
+    storyLink.textContent = storyLabel();
+    storyLink.href = safeUrl(data.story?.button_url || (about ? "./shop" : "./about"));
   }
 
   // Page-specific content is managed from the same Pages CMS document.
@@ -398,7 +426,7 @@
     const body = $("[data-page-copy]", pageSection);
     if (eyebrow) eyebrow.textContent = tr(pageData.eyebrow);
     if (title) title.textContent = tr(pageData.title);
-    if (body) body.textContent = tr(pageData.body);
+    if (body) body.textContent = tr(pageData.body).replace(/^PL — /, "");
 
     if (pageKey === "contacts") {
       const links = $(".page-extra-copy p a", pageSection);
@@ -505,7 +533,7 @@
       ourStudio: data.texts?.ourStudio,
       storyTitle: data.texts?.storyTitle,
       storyText: data.texts?.storyText,
-      meetGent: data.texts?.meetGent,
+      meetGent: storyLabel(),
       footerLine: data.texts?.footerLine,
       hours: data.texts?.hours,
       palette: data.texts?.palette,
@@ -588,6 +616,10 @@
   languageButtons.forEach(button => {
     button.addEventListener("click", () => {
       const next = button.dataset.lang;
+      if (routes) {
+        if (next !== lang) location.assign((next === "en" ? "/en" : "") + routes.path + location.search + location.hash);
+        return;
+      }
       if (window.GentUI) window.GentUI.switchLanguage(next, () => setLanguage(next));
       else setLanguage(next);
     });
@@ -889,7 +921,7 @@
     if(bouquetOptions.length)modalConfig.insertBefore(bouquetPicker,picker);
     updateVariantImage(true);
     const terms = el("a", "gf-terms", lang === "en" ? "Wrocław delivery · Pay on delivery · Details ↗" : "Dostawa we Wrocławiu · Płatność przy odbiorze · Szczegóły ↗");
-    terms.href = "./delivery";
+    terms.href = routes ? localPath("/delivery") : "./delivery";
     terms.target = "_blank";
     terms.rel = "noopener";
     modalConfig.append(terms);
@@ -909,8 +941,8 @@
   }
 
   function closeProduct() {
-    if (!modal) return;
-
+    if (!modal?.classList.contains("is-open")) return;
+    if (grid && history.state?.gfProduct) history.back();
     moveProduct(false, cardBounds(activeCard));
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
@@ -944,10 +976,25 @@
       if(card._productData?.availability && card._productData.availability!=="available" && target.closest("button"))return;
 
       if(target.closest(".gf-favorite"))return;
+      if (!card._productData || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const url = card.querySelector(".product-name a")?.pathname;
+      if (url) history.pushState({gfProduct:url}, "", url);
       openProduct(card);
     });
   }
 
+  if (routes && grid) window.addEventListener("popstate", event => {
+    if (!event.state?.gfProduct) return closeProduct();
+    const card = [...grid.querySelectorAll(".product")].find(el =>
+      el.querySelector(".product-name a")?.pathname === event.state.gfProduct);
+    if (card) openProduct(card);
+  });
+  const detail = $("#bouquet-page");
+  if (detail && routes?.product) {
+    detail._productData = data.products.find(p => (p.product_key || p.name.pl) === routes.product);
+    $("#choose-bouquet").addEventListener("click", () => openProduct(detail));
+  }
   $("#modalClose")?.addEventListener("click", closeProduct);
 
   modal?.addEventListener("click", event => {

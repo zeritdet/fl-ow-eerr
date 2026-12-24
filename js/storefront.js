@@ -7,7 +7,8 @@
   let buyNowBackup = null;
   let editSelection = null;
   try { cart = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { cart = []; }
-  const lang = () => localStorage.getItem("gent-language") || document.documentElement.lang || "pl";
+  const routed = !!document.getElementById("gf-routes");
+  const lang = () => routed ? document.documentElement.lang : localStorage.getItem("gent-language") || document.documentElement.lang || "pl";
   const text = (pl, en) => lang() === "en" ? en : pl;
   const label = (pl,en) => `<span data-gf-pl="${pl}" data-gf-en="${en}">${text(pl,en)}</span>`;
   const money = n => `${Number(n || 0).toLocaleString(lang() === "pl" ? "pl-PL" : "en-GB")} zł`;
@@ -211,7 +212,7 @@
   searchButton?.addEventListener("click", () => {
     if (!searchPanel) return;
     if (!document.body.classList.contains("page-shop") && !(document.body.classList.contains("page-collection") && grid?.getClientRects().length && grid.children.length)) {
-      location.href = "./shop?search=1";
+      location.href = routed && lang()==="en" ? "/en/shop?search=1" : "./shop?search=1";
       return;
     }
     searchPanel.hidden = !searchPanel.hidden;
@@ -540,7 +541,17 @@
     bar.innerHTML=`<a href="./">${icon('home')}<span data-gf-pl="Start" data-gf-en="Home">Start</span></a><a href="./shop">${icon('shop')}<span data-gf-pl="Katalog" data-gf-en="Shop">Katalog</span></a><a href="./shop?favorites=1#shop">${icon('heart')}<span data-gf-pl="Ulubione" data-gf-en="Favorites">Ulubione</span></a><button type="button" id="gfMobileCart">${icon('cart')}<span data-gf-pl="Koszyk" data-gf-en="Cart">Koszyk</span><small id="mobileCartCount"></small></button>`;
     document.body.append(bar); $("#gfMobileCart").addEventListener("click",openCart); document.body.classList.add("gf-mobile-enabled");
   }
+  function localizeLinks() {
+    if (!routed) return;
+    for (const a of document.querySelectorAll("a[href]")) {
+      if (a.origin !== location.origin) continue;
+      if (a.getAttribute("href").startsWith("#")) a.href = location.pathname + location.search + a.hash;
+      else if (lang() === "en" && ["/","/shop","/about","/contacts","/collection","/delivery"].includes(a.pathname)) a.pathname = "/en" + a.pathname;
+    }
+  }
+  localizeLinks();
   document.addEventListener("gf-language", () => {
+    localizeLinks();
     localizeExtras();
     searchInput.placeholder = text("Szukaj według nazwy lub opisu", "Search by name or description");
     fields.address.placeholder = text("Ulica, numer domu/mieszkania, miasto", "Street, building/apartment number, city");

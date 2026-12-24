@@ -1,27 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://gentflowers.com/</loc>
-  </url>
-  <url>
-    <loc>https://gentflowers.com/shop</loc>
-  </url>
-  <url>
-    <loc>https://gentflowers.com/collection</loc>
-  </url>
-  <url>
-    <loc>https://gentflowers.com/about</loc>
-  </url>
-  <url>
-    <loc>https://gentflowers.com/delivery</loc>
-  </url>
-  <url>
-    <loc>https://gentflowers.com/contacts</loc>
-  </url>
-  <url>
-    <loc>https://gentflowers.com/regulamin</loc>
-  </url>
-  <url>
-    <loc>https://gentflowers.com/polityka-prywatnosci</loc>
-  </url>
+<url><loc>https://gentflowers.com/</loc></url>
+<url><loc>https://gentflowers.com/shop</loc></url>
+<url><loc>https://gentflowers.com/collection</loc></url>
+<url><loc>https://gentflowers.com/about</loc></url>
+<url><loc>https://gentflowers.com/contacts</loc></url>
+<url><loc>https://gentflowers.com/delivery</loc></url>
+<url><loc>https://gentflowers.com/bukiet/pink-cloud</loc></url>
+<url><loc>https://gentflowers.com/bukiet/quiet-tenderness</loc></url>
+<url><loc>https://gentflowers.com/bukiet/first-kiss</loc></url>
+<url><loc>https://gentflowers.com/bukiet/winter-vibe</loc></url>
+<url><loc>https://gentflowers.com/bukiet/student-classic</loc></url>
+<url><loc>https://gentflowers.com/bukiet/cute-date</loc></url>
+<url><loc>https://gentflowers.com/bukiet/pink-harmony</loc></url>
+<url><loc>https://gentflowers.com/bukiet/red-love</loc></url>
+<url><loc>https://gentflowers.com/kolekcja/noworoczna</loc></url>
+<url><loc>https://gentflowers.com/kolekcja/romantyczna</loc></url>
+<url><loc>https://gentflowers.com/en/</loc></url>
+<url><loc>https://gentflowers.com/en/shop</loc></url>
+<url><loc>https://gentflowers.com/en/collection</loc></url>
+<url><loc>https://gentflowers.com/en/about</loc></url>
+<url><loc>https://gentflowers.com/en/contacts</loc></url>
+<url><loc>https://gentflowers.com/en/delivery</loc></url>
+<url><loc>https://gentflowers.com/en/bukiet/pink-cloud</loc></url>
+<url><loc>https://gentflowers.com/en/bukiet/quiet-tenderness</loc></url>
+<url><loc>https://gentflowers.com/en/bukiet/first-kiss</loc></url>
+<url><loc>https://gentflowers.com/en/bukiet/winter-vibe</loc></url>
+<url><loc>https://gentflowers.com/en/bukiet/student-classic</loc></url>
+<url><loc>https://gentflowers.com/en/bukiet/cute-date</loc></url>
+<url><loc>https://gentflowers.com/en/bukiet/pink-harmony</loc></url>
+<url><loc>https://gentflowers.com/en/bukiet/red-love</loc></url>
+<url><loc>https://gentflowers.com/en/kolekcja/noworoczna</loc></url>
+<url><loc>https://gentflowers.com/en/kolekcja/romantyczna</loc></url>
+<url><loc>https://gentflowers.com/regulamin</loc></url>
+<url><loc>https://gentflowers.com/polityka-prywatnosci</loc></url>
 </urlset>

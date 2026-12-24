@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/shop",
+    "/about",
+    "/delivery",
+    "/contacts",
+    "/collection",
+    "/en",
+    "/en/*",
+    "/bukiet/*",
+    "/kolekcja/*",
+    "/sitemap.xml"
+  ],
+  "exclude": []
+}

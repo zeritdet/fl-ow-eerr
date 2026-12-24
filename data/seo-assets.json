@@ -1,0 +1,103 @@
+{
+  "images": {
+    "/media/gf-5a308fd8-3f20-4551-a0e6-7ab39d5b5ba2.webp": {
+      "width": 1536,
+      "height": 1024,
+      "srcset": "/assets/preview/gf-0-480.webp 480w, /assets/preview/gf-0-768.webp 768w, /assets/preview/gf-0-1200.webp 1200w",
+      "src": "/media/gf-5a308fd8-3f20-4551-a0e6-7ab39d5b5ba2.webp"
+    },
+    "/media/gf-be19aff2-0f9c-455a-b48a-fbd28fa7b249.webp": {
+      "width": 1254,
+      "height": 1254,
+      "srcset": "/assets/preview/gf-1-480.webp 480w, /assets/preview/gf-1-800.webp 800w, /media/gf-be19aff2-0f9c-455a-b48a-fbd28fa7b249.webp 1254w",
+      "src": "/media/gf-be19aff2-0f9c-455a-b48a-fbd28fa7b249.webp"
+    },
+    "/media/gf-fbf59b88-d6b3-4500-804f-78019564eef0.webp": {
+      "width": 1448,
+      "height": 1086,
+      "srcset": "/assets/preview/gf-2-480.webp 480w, /assets/preview/gf-2-800.webp 800w, /media/gf-fbf59b88-d6b3-4500-804f-78019564eef0.webp 1448w",
+      "src": "/media/gf-fbf59b88-d6b3-4500-804f-78019564eef0.webp"
+    },
+    "/media/gf-97d0d248-082e-46fa-80bf-e3b536d10e69.webp": {
+      "width": 1254,
+      "height": 1254,
+      "srcset": "/assets/preview/gf-3-480.webp 480w, /assets/preview/gf-3-800.webp 800w, /media/gf-97d0d248-082e-46fa-80bf-e3b536d10e69.webp 1254w",
+      "src": "/media/gf-97d0d248-082e-46fa-80bf-e3b536d10e69.webp"
+    },
+    "/media/gf-5bab947a-f3c0-46dd-8813-5a7bf85af50f.webp": {
+      "width": 1254,
+      "height": 1254,
+      "srcset": "/assets/preview/small-gf-5bab947a-f3c0-46dd-8813-5a7bf85af50f.webp 480w, /media/gf-5bab947a-f3c0-46dd-8813-5a7bf85af50f.webp 1254w",
+      "src": "/media/gf-5bab947a-f3c0-46dd-8813-5a7bf85af50f.webp"
+    },
+    "/media/gf-6d77fbaf-82fc-4139-9fd3-ee0e92ff25dd.webp": {
+      "width": 1254,
+      "height": 1254,
+      "srcset": "/assets/preview/small-gf-6d77fbaf-82fc-4139-9fd3-ee0e92ff25dd.webp 480w, /media/gf-6d77fbaf-82fc-4139-9fd3-ee0e92ff25dd.webp 1254w",
+      "src": "/media/gf-6d77fbaf-82fc-4139-9fd3-ee0e92ff25dd.webp"
+    },
+    "/media/gf-09304839-e4f0-4948-bc19-d6349bb1d581.webp": {
+      "width": 1254,
+      "height": 1254,
+      "srcset": "/assets/preview/small-gf-09304839-e4f0-4948-bc19-d6349bb1d581.webp 480w, /media/gf-09304839-e4f0-4948-bc19-d6349bb1d581.webp 1254w",
+      "src": "/media/gf-09304839-e4f0-4948-bc19-d6349bb1d581.webp"
+    },
+    "/media/Зимовий букет із білими трояндами та ягодами.png": {
+      "width": 1199,
+      "height": 1312,
+      "srcset": "/assets/preview/gf-7-480.webp 480w, /assets/preview/bouquet-5.webp 820w",
+      "src": "/assets/preview/bouquet-5.webp"
+    },
+    "/media/Елегантний букет білих троянд.png": {
+      "width": 1086,
+      "height": 1448,
+      "srcset": "/assets/preview/gf-8-480.webp 480w, /assets/preview/bouquet-6.webp 820w",
+      "src": "/assets/preview/bouquet-6.webp"
+    },
+    "/media/photo_2026-12-07_20-06-27.jpg": {
+      "width": 1170,
+      "height": 1280,
+      "srcset": "/assets/preview/gf-9-480.webp 480w, /assets/preview/bouquet-7.webp 820w",
+      "src": "/assets/preview/bouquet-7.webp"
+    },
+    "/media/gf-c1266284-540c-4adc-a93f-5e10ea1e2df8.webp": {
+      "width": 1254,
+      "height": 1254,
+      "srcset": "/assets/preview/small-gf-c1266284-540c-4adc-a93f-5e10ea1e2df8.webp 480w, /media/gf-c1266284-540c-4adc-a93f-5e10ea1e2df8.webp 1254w",
+      "src": "/media/gf-c1266284-540c-4adc-a93f-5e10ea1e2df8.webp"
+    },
+    "/media/gf-cd563a9a-ad19-4de3-8cc4-0a703b082e4f.webp": {
+      "width": 1254,
+      "height": 1254,
+      "srcset": "/assets/preview/small-gf-cd563a9a-ad19-4de3-8cc4-0a703b082e4f.webp 480w, /media/gf-cd563a9a-ad19-4de3-8cc4-0a703b082e4f.webp 1254w",
+      "src": "/media/gf-cd563a9a-ad19-4de3-8cc4-0a703b082e4f.webp"
+    },
+    "/media/photo_2026-11-08_07-07-04.jpg": {
+      "width": 960,
+      "height": 1280,
+      "src": "/media/photo_2026-11-08_07-07-04.jpg",
+      "srcset": "/media/photo_2026-11-08_07-07-04.jpg 960w"
+    },
+    "/media/gf-e575e295-58bf-46da-9fc0-461bbe7af621.webp": {
+      "width": 1089,
+      "height": 1444,
+      "src": "/media/gf-e575e295-58bf-46da-9fc0-461bbe7af621.webp",
+      "srcset": "/media/gf-e575e295-58bf-46da-9fc0-461bbe7af621.webp 1089w"
+    }
+  },
+  "products": {
+    "Różowa chmurka": "pink-cloud",
+    "Cicha delikatność": "quiet-tenderness",
+    "Pierwszy pocałunek": "first-kiss",
+    "Winter vibe": "winter-vibe",
+    "Student Classic": "student-classic",
+    "Urocza randka": "cute-date",
+    "Pink Harmony — Bukiet różowych goździków i białej gipsówki": "pink-harmony",
+    "42fca4f3-9d37-4b9f-9197-7dd37465ed05": "red-love"
+  },
+  "collections": {
+    "collection-07f4d1cf-1122-4413-8c94-cff4a7d26a9e": "noworoczna",
+    "collection-113ac226-dd92-4d29-8b4c-25eb1b81673e": "romantyczna",
+    "sezonowa": "sezonowa"
+  }
+}
