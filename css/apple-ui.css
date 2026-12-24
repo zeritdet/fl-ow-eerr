@@ -597,3 +597,37 @@ html {-webkit-tap-highlight-color:transparent;accent-color:var(--wine)}
   -webkit-user-select:none;user-select:none;
 }
 ::selection {background-color:var(--rose);color:var(--ink)}
+
+/* Keep touch transitions on composited layers. */
+@media (pointer:coarse), (max-width:760px) {
+  #productModal, #productModal.gf-morph {
+    background:transparent;backdrop-filter:none;
+  }
+  #productModal::before {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:rgb(36 33 31 / .48);
+  }
+  #productModal.gf-morph {
+    --travel:var(--tap) cubic-bezier(.3,.12,.25,1);
+    transition:none;
+  }
+  #productModal.gf-morph .gf-product-detail {
+    background:transparent;clip-path:none;box-shadow:none;outline:none;
+  }
+  #productModal.gf-morph .gf-product-detail::before {
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:var(--surface);border-radius:inherit;pointer-events:none;
+  }
+  #productModal.gf-morph:not(.gf-expanded)::before,
+  #productModal.gf-morph:not(.gf-expanded) .gf-product-detail::before {opacity:0}
+  #productModal.gf-moving::before,
+  #productModal.gf-moving .gf-product-detail::before {transition:opacity var(--travel)}
+  #productModal.gf-moving .gf-product-detail {transition:transform var(--travel)}
+  #productModal.gf-expanded:not(.gf-moving) :is(.modal-copy,.gf-product-actions,.modal-close,.gf-photo-hint,.ui-handle) {
+    opacity:1;
+  }
+  #productModal.gf-morph #modalConfig button {transition:none}
+  #productModal.gf-morph:not(.gf-expanded) #modalZoom {opacity:0}
+  #productModal.gf-moving #modalZoom {transition:opacity 110ms ease}
+  #productModal.gf-moving:not(.gf-expanded) #modalZoom {transition-delay:150ms}
+}

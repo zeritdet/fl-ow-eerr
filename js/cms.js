@@ -681,14 +681,21 @@
     };
   }
 
-  // Map the visible photo window to its card without changing layout.
-  function moveProduct(opening) {
+  function cardBounds(card) {
+    const photo = card?.querySelector(".product-photo");
+    const thumb = photo?.querySelector("img");
+    if (!thumb?.naturalWidth) return null;
+    const target = photo.getBoundingClientRect();
+    if (!target.width || target.bottom <= 0 || target.top >= innerHeight ||
+        target.right <= 0 || target.left >= innerWidth) return null;
+    return {thumb, target, hover:thumb.getBoundingClientRect().width / target.width};
+  }
+
+  // Read the card before building the dialog so we only lay out its content once.
+  function moveProduct(opening, bounds) {
     if (!modal.classList.contains("gf-morph")) {
-      const photo = activeCard?.querySelector(".product-photo");
-      const thumb = photo?.querySelector("img");
-      const target = photo?.getBoundingClientRect();
-      if (!thumb?.naturalWidth || !target.width || target.bottom <= 0 || target.top >= innerHeight ||
-          target.right <= 0 || target.left >= innerWidth) return;
+      if (!bounds) return;
+      const {thumb, target, hover} = bounds;
       // Return scrolled content to the photo as the panel contracts.
       const offset = opening ? 0 : modalScroll?.scrollTop;
       if (offset) modalScroll.scrollTop = 0;
@@ -705,7 +712,6 @@
       // The grid crops (cover), while the dialog fits the whole photo (contain).
       const cover = Math.max(target.width / thumb.naturalWidth, target.height / thumb.naturalHeight);
       const fit = Math.min(image.width / thumb.naturalWidth, image.height / thumb.naturalHeight);
-      const hover = thumb.getBoundingClientRect().width / target.width;
       modal.style.setProperty("--card-zoom", cover * hover / (scale * fit));
       modal.classList.toggle("gf-same-photo", thumb.currentSrc === modalImage.src);
       const x = image.left - box.left + (image.width - target.width / scale) / 2;
@@ -721,7 +727,7 @@
       modal.classList.add("gf-moving");
     }
     modal.classList.toggle("gf-expanded", opening);
-    const travel = modalPanel.getAnimations().find(a => a.transitionProperty === "clip-path");
+    const travel = modalPanel.getAnimations().find(a => a.transitionProperty === "transform");
     if (travel) travel.onfinish = finishProductMove;
     else finishProductMove();
   }
@@ -741,6 +747,7 @@
       !modalSwatches
     ) return;
 
+    const bounds = cardBounds(card);
     lastFocus = document.activeElement;
     priorOverflow = document.body.style.overflow;
     if (card !== activeCard && modal.classList.contains("gf-morph")) finishProductMove();
@@ -882,14 +889,14 @@
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     if(modalScroll)modalScroll.scrollTop=0;
-    moveProduct(true);
+    moveProduct(true, bounds);
     modalPanel.focus({preventScroll:true});
   }
 
   function closeProduct() {
     if (!modal) return;
 
-    moveProduct(false);
+    moveProduct(false, cardBounds(activeCard));
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     selectedQuantityVariant = null;
