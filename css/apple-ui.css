@@ -550,7 +550,7 @@ body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cook
 
 /* The panel opens through the bounds of the selected card photo. */
 #productModal.gf-morph {
-  --travel:420ms cubic-bezier(.22,.8,.24,1);
+  --travel:310ms cubic-bezier(.33,.08,.28,1);
   visibility:visible;opacity:1;transition:none;
   background-color:transparent;backdrop-filter:blur(0);
 }
@@ -558,18 +558,35 @@ body :is(.button,.quick,.primary,.cart-checkout-open,.cart-submit-order,#gf-cook
   transform-origin:0 0;transform:var(--card-transform);
   clip-path:var(--card-clip);transition:none;
 }
-#productModal.gf-morph #modalZoom::after {
+#productModal.gf-morph:not(.gf-same-photo) #modalZoom::after {
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:var(--card-photo) center/cover no-repeat;
+  background:var(--paper) var(--card-photo) center/contain no-repeat;
 }
 #productModal.gf-expanded {
+  --travel:350ms cubic-bezier(.3,.12,.25,1);
   background-color:rgb(36 33 31 / .48);backdrop-filter:blur(6px);
 }
 #productModal.gf-expanded .gf-product-detail {
   transform:translate(0,0) scale(1);clip-path:inset(0 round var(--panel));
 }
+#productModal.gf-morph.gf-same-photo #modalImage,
+#productModal.gf-morph #modalZoom::after {transform:scale(var(--card-zoom))}
+#productModal.gf-expanded.gf-same-photo #modalImage,
+#productModal.gf-expanded #modalZoom::after {transform:scale(1)}
 #productModal.gf-expanded #modalZoom::after {opacity:0}
 #productModal.gf-moving {transition:background-color var(--travel),backdrop-filter var(--travel)}
-#productModal.gf-moving .gf-product-detail {transition:transform var(--travel),clip-path var(--travel)}
-#productModal.gf-moving #modalZoom::after {transition:opacity 260ms ease}
-#productModal.gf-moving.gf-expanded #modalZoom::after {transition-delay:70ms}
+#productModal.gf-morph:not(.gf-expanded) .gf-product-detail {background-color:transparent}
+#productModal.gf-moving .gf-product-detail {
+  transition:transform var(--travel),clip-path var(--travel),background-color 190ms ease;
+}
+#productModal.gf-moving.gf-same-photo #modalImage,
+#productModal.gf-moving #modalZoom::after {transition:transform var(--travel),opacity 150ms ease 60ms}
+#productModal.gf-morph :is(.modal-copy,.gf-product-actions,.modal-close,.gf-photo-hint,.ui-handle) {
+  opacity:0;transition:none;
+}
+#productModal.gf-moving:not(.gf-expanded) :is(.modal-copy,.gf-product-actions,.modal-close,.gf-photo-hint,.ui-handle) {
+  transition:opacity 150ms ease;
+}
+#productModal.gf-moving.gf-expanded :is(.modal-copy,.gf-product-actions,.modal-close,.gf-photo-hint,.ui-handle) {
+  opacity:1;transition:opacity 170ms ease 90ms;
+}

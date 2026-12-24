@@ -694,6 +694,12 @@
         }
       }
       const scale = Math.max(target.width / image.width, target.height / image.height);
+      // The grid crops (cover), while the dialog fits the whole photo (contain).
+      const cover = Math.max(target.width / thumb.naturalWidth, target.height / thumb.naturalHeight);
+      const fit = Math.min(image.width / thumb.naturalWidth, image.height / thumb.naturalHeight);
+      const hover = thumb.getBoundingClientRect().width / target.width;
+      modal.style.setProperty("--card-zoom", cover * hover / (scale * fit));
+      modal.classList.toggle("gf-same-photo", thumb.currentSrc === modalImage.src);
       const x = image.left - box.left + (image.width - target.width / scale) / 2;
       const y = image.top - box.top + (image.height - target.height / scale) / 2;
       const dx = target.left - box.left - x * scale;
@@ -713,8 +719,8 @@
   }
 
   function finishProductMove() {
-    modal.classList.remove("gf-morph", "gf-moving", "gf-expanded");
-    for (const name of ["--card-transform", "--card-clip", "--card-photo"]) modal.style.removeProperty(name);
+    modal.classList.remove("gf-morph", "gf-moving", "gf-expanded", "gf-same-photo");
+    for (const name of ["--card-transform", "--card-clip", "--card-photo", "--card-zoom"]) modal.style.removeProperty(name);
   }
   function openProduct(card, saved) {
     if (
